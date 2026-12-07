@@ -3728,10 +3728,9 @@ pub fn run(opts: StartupOpts) {
                 if let Ok(icon) = tauri::image::Image::from_bytes(icon_bytes) {
                     let _ = window.set_icon(icon);
                 }
-                #[cfg(target_os = "macos")]
+                #[cfg(not(target_os = "macos"))]
                 {
-                    let _ = window.set_decorations(true);
-                    let _ = window.set_title_bar_style(tauri::TitleBarStyle::Overlay);
+                    let _ = window.set_decorations(false);
                 }
             }
 
