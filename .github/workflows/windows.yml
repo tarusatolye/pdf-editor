@@ -30,6 +30,6 @@ jobs:
         with:
           name: pdf-editor-windows
           path: |
-            open-pdf-studio/src-tauri/target/release/bundle/nsis/*.exe
-            open-pdf-studio/src-tauri/target/release/bundle/nsis/*.exe.sig
+            target/release/bundle/nsis/*.exe
+            target/release/bundle/nsis/*.exe.sig
           if-no-files-found: error
