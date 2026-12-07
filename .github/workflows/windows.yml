@@ -1,0 +1,35 @@
+name: windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: open-pdf-studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: open-pdf-studio/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: open-pdf-studio/src-tauri
+      - run: npm ci
+      - run: npm run typecheck
+      - env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: npm run tauri build -- --bundles nsis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-editor-windows
+          path: |
+            open-pdf-studio/src-tauri/target/release/bundle/nsis/*.exe
+            open-pdf-studio/src-tauri/target/release/bundle/nsis/*.exe.sig
+          if-no-files-found: error
