@@ -6,5 +6,5 @@ export function initialLanguage(stored, browser, supported) {
     const base = candidate.trim().split('-')[0].toLowerCase();
     if (base !== 'auto' && supported.includes(base)) return base;
   }
-  return 'en';
+  return supported.includes('tr') ? 'tr' : 'en';
 }

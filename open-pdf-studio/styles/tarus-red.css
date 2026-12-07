@@ -1,0 +1,684 @@
+/* ==========================================================================
+   PDF Editor — Modern PDF-XChange / Fluent UI & Kırmızı Vurgu Teması
+   ========================================================================== */
+
+:root,
+[data-theme="default"],
+[data-theme="dark"] {
+  --theme-bg: #141417;
+  --theme-surface: #1c1c21;
+  --theme-border: rgba(255, 255, 255, 0.08);
+  --theme-text: #f4f4f5;
+  --theme-text-secondary: #a1a1aa;
+  --theme-accent: #dc2626;
+  --theme-accent-hover: #b91c1c;
+  --theme-hover: rgba(255, 255, 255, 0.07);
+  --theme-active: #dc2626;
+
+  /* Titlebar */
+  --theme-titlebar-bg-start: #18181b;
+  --theme-titlebar-bg-end: #18181b;
+  --theme-titlebar-border: rgba(255, 255, 255, 0.07);
+  --theme-titlebar-text: #f4f4f5;
+  --theme-titlebar-text-secondary: #a1a1aa;
+  --theme-titlebar-btn-color: #e4e4e7;
+  --theme-titlebar-btn-hover: rgba(255, 255, 255, 0.08);
+  --theme-titlebar-btn-active: rgba(220, 38, 38, 0.22);
+  --theme-titlebar-btn-disabled: #52525b;
+  --theme-window-btn-color: #e4e4e7;
+  --theme-window-btn-hover: rgba(255, 255, 255, 0.1);
+
+  /* File tab */
+  --theme-file-tab-bg: #dc2626;
+  --theme-file-tab-hover: #b91c1c;
+  --theme-file-tab-text: #ffffff;
+
+  /* Ribbon */
+  --theme-ribbon-bg-start: #1f1f24;
+  --theme-ribbon-bg-end: #1f1f24;
+  --theme-ribbon-border: rgba(255, 255, 255, 0.08);
+  --theme-ribbon-tabs-bg-start: #18181b;
+  --theme-ribbon-tabs-bg-end: #18181b;
+  --theme-ribbon-content-bg: #1f1f24;
+  --theme-ribbon-text: #a1a1aa;
+  --theme-ribbon-text-hover: #fafafa;
+  --theme-ribbon-tab-hover: rgba(255, 255, 255, 0.06);
+  --theme-ribbon-tab-active-bg: #1f1f24;
+  --theme-ribbon-tab-active-border: rgba(255, 255, 255, 0.08);
+  --theme-ribbon-btn-hover: rgba(255, 255, 255, 0.06);
+  --theme-ribbon-btn-hover-border: transparent;
+  --theme-ribbon-btn-active-bg: #2c2c34;
+  --theme-ribbon-btn-active-border: transparent;
+  --theme-ribbon-btn-active-text: #fafafa;
+  --theme-ribbon-icon-stroke: #d4d4d8;
+  --theme-ribbon-group-label: #71717a;
+  --theme-ribbon-group-border: rgba(255, 255, 255, 0.08);
+  --theme-ribbon-input-bg: #141417;
+  --theme-ribbon-input-border: rgba(255, 255, 255, 0.12);
+  --theme-ribbon-input-text: #f4f4f5;
+  --theme-ribbon-input-focus-border: #dc2626;
+  --theme-ribbon-input-focus-bg: #141417;
+  --theme-ribbon-input-label: #71717a;
+  --theme-ribbon-dropdown-arrow: #71717a;
+
+  /* Contextual tabs */
+  --theme-ctx-tab-border: #dc2626;
+  --theme-ctx-tab-text: #f87171;
+  --theme-ctx-tab-hover-bg: rgba(220, 38, 38, 0.14);
+  --theme-ctx-tab-active-text: #fca5a5;
+
+  /* App Menu */
+  --theme-app-menu-bg: #1f1f24;
+  --theme-app-menu-sidebar: #18181b;
+  --theme-app-menu-sidebar-border: rgba(255, 255, 255, 0.08);
+  --theme-app-menu-text: #f4f4f5;
+  --theme-app-menu-item-hover: rgba(220, 38, 38, 0.14);
+  --theme-app-menu-item-hover-text: #ffffff;
+  --theme-app-menu-icon: #a1a1aa;
+  --theme-app-menu-shortcut: #71717a;
+  --theme-app-menu-shortcut-hover: #a1a1aa;
+  --theme-app-menu-divider: rgba(255, 255, 255, 0.08);
+
+  /* Document tabs */
+  --theme-tab-bg: #16161a;
+  --theme-tab-border: rgba(255, 255, 255, 0.07);
+  --theme-tab-hover: #222228;
+  --theme-tab-active-bg: #1f1f24;
+  --theme-tab-active-accent: #dc2626;
+  --theme-tab-text: #a1a1aa;
+  --theme-tab-active-text: #f4f4f5;
+  --theme-tab-close-color: #a1a1aa;
+  --theme-tab-modified: #f87171;
+  --theme-tab-empty-text: #71717a;
+  --theme-tab-add-color: #a1a1aa;
+  --theme-tab-add-border: rgba(255, 255, 255, 0.1);
+  --theme-tab-add-hover: rgba(255, 255, 255, 0.08);
+
+  /* Content desk */
+  --theme-content-bg: #121215;
+
+  /* Side panels & thumbnails */
+  --theme-panel-bg: #19191e;
+  --theme-panel-border: rgba(255, 255, 255, 0.08);
+  --theme-panel-tab-bg: #141418;
+  --theme-panel-tab-text: #a1a1aa;
+  --theme-panel-tab-hover: rgba(255, 255, 255, 0.06);
+  --theme-panel-tab-hover-text: #f4f4f5;
+  --theme-panel-tab-active-bg: #1f1f24;
+  --theme-panel-tab-active-text: #f4f4f5;
+  --theme-panel-accent: #dc2626;
+  --theme-panel-header-text: #f4f4f5;
+  --theme-panel-toggle-bg: #27272d;
+  --theme-panel-toggle-hover: #32323a;
+  --theme-panel-toggle-text: #f4f4f5;
+  --theme-panel-resize: rgba(255, 255, 255, 0.08);
+  --theme-panel-resize-hover: #dc2626;
+
+  --theme-thumbnail-bg: #141418;
+  --theme-thumbnail-hover: #222228;
+  --theme-thumbnail-active-bg: #24242b;
+  --theme-thumbnail-active-border: #dc2626;
+  --theme-thumbnail-selected-bg: rgba(220, 38, 38, 0.16);
+  --theme-thumbnail-selected-border: #ef4444;
+  --theme-thumbnail-selected-label: #fecaca;
+  --theme-thumbnail-label: #a1a1aa;
+  --theme-thumbnail-active-label: #fafafa;
+
+  /* Status bar */
+  --theme-status-bg: #18181b;
+  --theme-status-border: rgba(255, 255, 255, 0.08);
+  --theme-status-text: #a1a1aa;
+  --theme-status-text-label: #a1a1aa;
+  --theme-status-text-value: #f4f4f5;
+  --theme-status-hover: rgba(255, 255, 255, 0.08);
+  --theme-status-separator: rgba(255, 255, 255, 0.12);
+  --theme-status-nav-text: #f4f4f5;
+  --theme-status-nav-hover: rgba(255, 255, 255, 0.1);
+
+  --theme-placeholder-text: #71717a;
+  --theme-placeholder-heading: #e4e4e7;
+  --theme-bookmarks-empty: #71717a;
+}
+
+[data-theme="light"] {
+  --theme-bg: #eef1f5;
+  --theme-surface: #ffffff;
+  --theme-border: #e2e8f0;
+  --theme-text: #0f172a;
+  --theme-text-secondary: #64748b;
+  --theme-accent: #dc2626;
+  --theme-accent-hover: #b91c1c;
+  --theme-hover: #f1f5f9;
+  --theme-active: #dc2626;
+
+  --theme-titlebar-bg-start: #f8fafc;
+  --theme-titlebar-bg-end: #f8fafc;
+  --theme-titlebar-border: #e2e8f0;
+  --theme-titlebar-text: #0f172a;
+  --theme-titlebar-text-secondary: #64748b;
+  --theme-titlebar-btn-color: #334155;
+  --theme-titlebar-btn-hover: #e2e8f0;
+  --theme-titlebar-btn-active: rgba(220, 38, 38, 0.14);
+  --theme-titlebar-btn-disabled: #94a3b8;
+  --theme-window-btn-color: #334155;
+  --theme-window-btn-hover: rgba(15, 23, 42, 0.07);
+
+  --theme-file-tab-bg: #dc2626;
+  --theme-file-tab-hover: #b91c1c;
+  --theme-file-tab-text: #ffffff;
+
+  --theme-ribbon-bg-start: #ffffff;
+  --theme-ribbon-bg-end: #ffffff;
+  --theme-ribbon-border: #e2e8f0;
+  --theme-ribbon-tabs-bg-start: #f8fafc;
+  --theme-ribbon-tabs-bg-end: #f8fafc;
+  --theme-ribbon-content-bg: #ffffff;
+  --theme-ribbon-text: #475569;
+  --theme-ribbon-text-hover: #0f172a;
+  --theme-ribbon-tab-hover: #f1f5f9;
+  --theme-ribbon-tab-active-bg: #ffffff;
+  --theme-ribbon-tab-active-border: #e2e8f0;
+  --theme-ribbon-btn-hover: rgba(15, 23, 42, 0.05);
+  --theme-ribbon-btn-hover-border: transparent;
+  --theme-ribbon-btn-active-bg: rgba(15, 23, 42, 0.08);
+  --theme-ribbon-btn-active-border: transparent;
+  --theme-ribbon-btn-active-text: #0f172a;
+  --theme-ribbon-icon-stroke: #334155;
+  --theme-ribbon-group-label: #94a3b8;
+  --theme-ribbon-group-border: #e2e8f0;
+  --theme-ribbon-input-bg: #f8fafc;
+  --theme-ribbon-input-border: #cbd5e1;
+  --theme-ribbon-input-text: #0f172a;
+  --theme-ribbon-input-focus-border: #dc2626;
+  --theme-ribbon-input-focus-bg: #ffffff;
+  --theme-ribbon-input-label: #64748b;
+  --theme-ribbon-dropdown-arrow: #64748b;
+
+  --theme-ctx-tab-border: #dc2626;
+  --theme-ctx-tab-text: #b91c1c;
+  --theme-ctx-tab-hover-bg: rgba(220, 38, 38, 0.08);
+  --theme-ctx-tab-active-text: #b91c1c;
+
+  --theme-tab-bg: #f1f5f9;
+  --theme-tab-border: #e2e8f0;
+  --theme-tab-hover: #e2e8f0;
+  --theme-tab-active-bg: #ffffff;
+  --theme-tab-active-accent: #dc2626;
+  --theme-tab-text: #64748b;
+  --theme-tab-active-text: #0f172a;
+  --theme-tab-close-color: #64748b;
+  --theme-tab-modified: #dc2626;
+  --theme-tab-empty-text: #94a3b8;
+  --theme-tab-add-color: #64748b;
+  --theme-tab-add-border: #cbd5e1;
+  --theme-tab-add-hover: #e2e8f0;
+
+  --theme-content-bg: #e8ecf1;
+
+  --theme-panel-bg: #f8fafc;
+  --theme-panel-border: #e2e8f0;
+  --theme-panel-tab-bg: #f1f5f9;
+  --theme-panel-tab-text: #64748b;
+  --theme-panel-tab-hover: #e2e8f0;
+  --theme-panel-tab-hover-text: #0f172a;
+  --theme-panel-tab-active-bg: #ffffff;
+  --theme-panel-tab-active-text: #0f172a;
+  --theme-panel-accent: #dc2626;
+  --theme-panel-header-text: #0f172a;
+  --theme-panel-toggle-bg: #e2e8f0;
+  --theme-panel-toggle-hover: #cbd5e1;
+  --theme-panel-toggle-text: #0f172a;
+  --theme-panel-resize: #e2e8f0;
+  --theme-panel-resize-hover: #dc2626;
+
+  --theme-thumbnail-bg: #f1f5f9;
+  --theme-thumbnail-hover: #e2e8f0;
+  --theme-thumbnail-active-bg: #ffffff;
+  --theme-thumbnail-active-border: #dc2626;
+  --theme-thumbnail-selected-bg: rgba(220, 38, 38, 0.08);
+  --theme-thumbnail-selected-border: #dc2626;
+  --theme-thumbnail-selected-label: #b91c1c;
+  --theme-thumbnail-label: #64748b;
+  --theme-thumbnail-active-label: #0f172a;
+
+  --theme-status-bg: #f8fafc;
+  --theme-status-border: #e2e8f0;
+  --theme-status-text: #475569;
+  --theme-status-text-label: #64748b;
+  --theme-status-text-value: #0f172a;
+  --theme-status-hover: rgba(15, 23, 42, 0.06);
+  --theme-status-separator: #e2e8f0;
+  --theme-status-nav-text: #0f172a;
+  --theme-status-nav-hover: rgba(15, 23, 42, 0.08);
+
+  --theme-placeholder-text: #94a3b8;
+  --theme-placeholder-heading: #475569;
+  --theme-bookmarks-empty: #94a3b8;
+}
+
+/* --- Modern PDF-XChange Geometri & Yüzey İnce Ayarları --- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.title-bar {
+  height: 34px;
+  padding: 0 8px;
+}
+
+.title-bar.is-macos .title-bar-left {
+  padding-left: 72px;
+}
+
+.app-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.quick-access-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  transition: background-color 0.12s ease;
+}
+
+.ribbon-tabs {
+  height: 34px;
+  padding: 4px 10px 0 10px;
+  gap: 4px;
+  align-items: center;
+}
+
+.ribbon-tab {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  border: none;
+  margin-bottom: 2px;
+  position: relative;
+}
+
+.ribbon-tab.file-tab {
+  border-radius: 6px;
+  padding: 4px 14px;
+  margin: 0 8px 2px 0;
+}
+
+.ribbon-tab.active {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+[data-theme="light"] .ribbon-tab.active {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.ribbon-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  background: var(--theme-accent);
+  border-radius: 2px;
+}
+
+.ribbon-content {
+  height: 92px;
+  padding: 6px 12px 4px;
+}
+
+.ribbon-btn,
+.ribbon-small-btn {
+  border-radius: 6px;
+  border: 1px solid transparent;
+  position: relative;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ribbon-btn.active,
+.ribbon-small-btn.active {
+  background: var(--theme-ribbon-btn-active-bg);
+  border-color: transparent;
+  border-radius: 6px;
+  color: var(--theme-ribbon-btn-active-text);
+  box-shadow: none;
+  border-bottom: none;
+}
+
+.ribbon-btn.active::after,
+.ribbon-small-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--theme-accent);
+  border-radius: 2px;
+}
+
+.document-tabs {
+  height: 32px;
+  min-height: 32px;
+  padding: 3px 6px 0;
+  gap: 3px;
+}
+
+.document-tab {
+  border-radius: 6px 6px 0 0;
+  padding: 0 8px 0 10px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  transition: background-color 0.12s ease;
+}
+
+.document-tab.active {
+  border-color: var(--theme-tab-border);
+  border-bottom: 2px solid var(--theme-accent);
+}
+
+.thumbnail-item,
+.thumbnail-wrapper {
+  border-radius: 6px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.status-bar {
+  height: 26px;
+  padding: 0 12px;
+}
+
+.pdf-page-wrapper,
+.page-container {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 4px;
+}
+
+/* --- Sol & Sağ Paneller (Modern Flat Fluent) --- */
+.left-panel {
+  background: var(--theme-panel-bg);
+  border-right: 1px solid var(--theme-panel-border);
+}
+
+.left-panel-tabs {
+  background: var(--theme-panel-tab-bg);
+  border-right: 1px solid var(--theme-panel-border);
+  padding: 6px 4px;
+  gap: 4px;
+}
+
+.left-panel-tab {
+  border-radius: 6px;
+  border: 1px solid transparent;
+  position: relative;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.left-panel-tab:hover {
+  background: var(--theme-panel-tab-hover);
+  color: var(--theme-panel-tab-hover-text);
+}
+
+.left-panel-tab.active {
+  background: var(--theme-panel-tab-active-bg);
+  color: var(--theme-panel-tab-active-text);
+  border: none;
+  box-shadow: none;
+}
+
+.left-panel-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--theme-accent);
+  border-radius: 2px;
+}
+
+.left-panel-toggle {
+  border-radius: 6px;
+  transition: background-color 0.12s ease;
+}
+
+.properties-panel-outer {
+  background: var(--theme-panel-bg);
+  border-left: 1px solid var(--theme-panel-border);
+}
+
+.properties-panel-header,
+.properties-header {
+  border-bottom: 1px solid var(--theme-panel-border);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.properties-section {
+  border-bottom: 1px solid var(--theme-panel-border);
+}
+
+.properties-panel input,
+.properties-panel select,
+.properties-panel textarea {
+  border-radius: 6px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.properties-panel input:focus,
+.properties-panel select:focus,
+.properties-panel textarea:focus {
+  border-color: var(--theme-accent);
+  outline: none;
+}
+
+/* --- Genel Yumuşak Köşeler (Diyalog, Menü, Açılır Liste, Butonlar) --- */
+.dialog,
+.modal-dialog,
+.crop-margins-dialog,
+.about-dialog,
+.preferences-dialog {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.context-menu,
+.annotations-menu,
+.ribbon-split-btn-menu,
+.app-menu-panel {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.context-menu-item,
+.annotations-menu-item,
+.ribbon-split-btn-menu-item,
+.app-menu-item,
+.pref-btn,
+.ribbon-split-btn,
+.status-nav-btn,
+.annotations-toolbar-btn,
+.window-btn {
+  border-radius: 6px;
+}
+
+/* --- Yeni Dosya Menüsü (Backstage) Tasarımı --- */
+.app-menu-overlay {
+  top: 34px;
+}
+
+.app-menu-sidebar {
+  width: 240px;
+}
+
+.app-menu-back {
+  margin: 12px 12px 6px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.app-menu-items {
+  padding: 6px 8px;
+  gap: 2px;
+}
+
+.app-menu-item {
+  border-radius: 7px;
+  padding: 9px 12px;
+  position: relative;
+}
+
+.app-menu-item.active {
+  border-left: none;
+  padding-left: 12px;
+  background: var(--theme-app-menu-item-hover);
+  font-weight: 500;
+}
+
+.app-menu-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--theme-accent);
+  border-radius: 2px;
+}
+
+.app-menu-recent-item,
+.app-menu-export-item,
+.app-menu-card {
+  border-radius: 8px;
+  border: 1px solid var(--theme-border);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.app-menu-recent-item:hover,
+.app-menu-export-item:hover {
+  border-color: var(--theme-accent);
+}
+
+/* --- Yeni Ayarlar (Preferences) Penceresi Tasarımı --- */
+.preferences-dialog {
+  width: 680px;
+  height: 540px;
+  border-radius: 12px;
+}
+
+.pref-tabs {
+  width: 176px;
+  padding: 12px 8px;
+  gap: 3px;
+}
+
+.pref-tab {
+  border-radius: 7px;
+  border-right: none;
+  padding: 8px 12px;
+  font-size: 12px;
+  position: relative;
+}
+
+.pref-tab.active {
+  border-right: none;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-weight: 500;
+}
+
+.pref-tab.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--theme-accent);
+  border-radius: 2px;
+}
+
+.preferences-dialog input[type="text"],
+.preferences-dialog input[type="number"],
+.preferences-dialog select {
+  border-radius: 6px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.preferences-dialog input:focus,
+.preferences-dialog select:focus {
+  border-color: var(--theme-accent);
+  outline: none;
+}
+
+.pref-btn-primary {
+  background: var(--theme-accent);
+  border-color: var(--theme-accent);
+  color: #ffffff;
+}
+
+.pref-btn-primary:hover {
+  background: var(--theme-accent-hover);
+  border-color: var(--theme-accent-hover);
+}
+
+/* --- Genel Tema Tutarlılığı (Mavi/Sabit Renk Düzeltmeleri) --- */
+html {
+  accent-color: var(--theme-accent);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+.dialog,
+.modal-dialog,
+.preferences-dialog,
+.about-dialog {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+}
+
+.dialog-header,
+.crop-margins-header,
+.preferences-header {
+  background: var(--theme-panel-tab-bg);
+  color: var(--theme-text);
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.dialog-footer,
+.crop-margins-footer,
+.preferences-footer {
+  background: var(--theme-panel-tab-bg);
+  border-top: 1px solid var(--theme-border);
+}
+
+.loading-spinner {
+  border-top-color: var(--theme-accent);
+}

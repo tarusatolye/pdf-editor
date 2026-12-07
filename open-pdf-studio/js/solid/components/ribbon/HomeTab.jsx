@@ -10,28 +10,24 @@ import { openFindBar } from '../../../search/find-bar.js';
 import {
   handIcon, selectTextIcon, screenshotIcon,
   zoomInIcon, zoomOutIcon, fitWidthIcon, actualSizeIcon, fitPageIcon,
-  editTextIcon, addTextIcon, cropMarginsIcon,
   firstPageIcon, prevPageIcon, nextPageIcon, lastPageIcon, findIcon,
-  preferencesIcon, previousVersionIcon
+  preferencesIcon, rotateLeftIcon, rotateRightIcon
 } from '../../data/ribbonIcons.js';
 import { openDialog } from '../../stores/dialogStore.js';
 import { lastCaptureAvailable } from '../../stores/screenshotStore.js';
 import { showPreferencesDialog } from '../../../core/preferences.js';
 import { useTranslation } from '../../../i18n/useTranslation.js';
-import { rotateLeftIcon, rotateRightIcon } from '../../data/ribbonIcons.js';
 import { draaiVanafKnop } from '../../../pdf/pagina-draaien.js';
 import { isPdfAReadOnly } from '../../../pdf/loader.js';
+import { thinLinesOn, toggleThinLines } from '../../../pdf/thin-lines.js';
 
-// New-document icon (blank sheet with a plus)
+const thinLinesIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1" d="M3 7h18M3 12h18M3 17h18"/></svg>`;
 const newDocIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`;
-// IFC-report export icon (box with outgoing arrow)
 const ifcExportIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11v9M4 8.5 12 11l8-2.5"/></svg>`;
-// CAD-export icon (sheet with a polyline and an outgoing arrow, #400)
 const cadExportIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h10v16H4z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6.5 16l2.5-5 2 3"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 12h7m-3-3 3 3-3 3"/></svg>`;
-// E-mail icon (envelope)
 const emailIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`;
-// Raster-PDF icon (document with an embedded image glyph)
 const rasterPdfIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3v6h6"/><circle cx="9" cy="13" r="1.1" fill="currentColor" stroke="none"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 18l2.5-2.5L13 18l2-2 2 2.5"/></svg>`;
+const svgExportIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3v6h6"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 16l4-4 4 4"/></svg>`;
 
 export default function HomeTab() {
   const { t } = useTranslation('ribbon');
@@ -40,48 +36,16 @@ export default function HomeTab() {
   return (
     <div class="ribbon-content active" id="tab-home">
       <AdaptiveGroups>
-        <RibbonGroup label={t('home.document') || 'Document'}>
-          <RibbonButton id="btn-home-new" title={t('home.newDocument') || 'Nieuw document (kader of blanco)'}
-            icon={newDocIcon} label={t('home.new') || 'Nieuw'}
-            onClick={() => openDialog('new-doc')} />
-          <RibbonButton id="btn-home-ifc-export" title={t('home.ifcExport')}
-            icon={ifcExportIcon} label="IFC-report" disabled={noPdf()}
-            onClick={async () => {
-              const m = await import('../../../pdf/ifc-export.js');
-              m.exportIfcReport();
-            }} />
-          <RibbonButton id="btn-home-cad-export" title={t('home.cadExportTitle')}
-            icon={cadExportIcon} label={t('home.cadExport')} disabled={noPdf()}
-            onClick={() => openDialog('cad-export')} />
-          <RibbonButton id="btn-home-email" title={t('home.emailPdf')}
-            icon={emailIcon} label="E-mail" disabled={noPdf()}
-            onClick={async () => {
-              const m = await import('../../../pdf/email-pdf.js');
-              m.emailCurrentPdf();
-            }} />
-          <RibbonButton id="btn-home-raster-pdf" title={tMenu('exportPanel.exportRaster') || 'Exporteren als raster-PDF'}
-            icon={rasterPdfIcon} label="Raster-PDF" disabled={noPdf()}
-            onClick={async () => {
-              const doc = getActiveDocument();
-              const total = doc?.pdfDoc?.numPages || 0;
-              if (!total) return;
-              const pages = [];
-              for (let i = 1; i <= total; i++) pages.push(i);
-              const m = await import('../../../pdf/exporter.js');
-              await m.exportAsRasterPdf({ dpi: 300, pages, doc });
-            }} />
-        </RibbonGroup>
-
         <RibbonGroup label={t('home.tools')}>
           <RibbonButton id="tool-hand" title={t('home.handTool')} icon={handIcon} label={t('home.hand')}
             disabled={noPdf()} active={state.currentTool === 'hand'} onClick={() => setTool('hand')} />
           <RibbonButton id="tool-select" title={t('home.select') || 'Select'} icon={selectTextIcon} label={t('home.select') || 'Select'}
             disabled={noPdf()} active={state.currentTool === 'select' && !state.textHighlightMode} onClick={() => {
               setTool('select');
-              // Arm the marquee so the next pointerdown anywhere on the canvas
-              // starts a rubber-band selection — including landing on an annotation.
               state.armedMarquee = true;
             }} />
+          <RibbonButton id="ribbon-find" title={t('home.findCtrlF')} icon={findIcon} label={t('home.find')}
+            disabled={noPdf()} onClick={() => openFindBar()} />
           <SplitButton
             id="screenshot-split-btn"
             mainIcon={screenshotIcon}
@@ -158,20 +122,10 @@ export default function HomeTab() {
               disabled={noPdf()} onClick={() => actualSize()} />
             <RibbonButton size="small" id="fit-page-ribbon" title={t('home.fitPage')} icon={fitPageIcon} label={t('home.fitPageLabel')}
               disabled={noPdf()} onClick={() => fitPage()} />
+            <RibbonButton size="small" id="thin-lines-ribbon" title="İnce Çizgiler (Ctrl+5)" icon={thinLinesIcon} label="İnce Çizgi"
+              active={thinLinesOn()} disabled={noPdf()} onClick={() => toggleThinLines()} />
           </RibbonButtonStack>
         </RibbonGroup>
-
-        {/* Pagina draaien (bewerkt het document, #200): ook op Start, als
-            grote knoppen. Dezelfde actie als op "PDF bewerken & samenvoegen";
-            eigen ids, want een id komt maar één keer in het lint voor. */}
-        <RibbonGroup label={t('home.rotatePages')}>
-          <RibbonButton id="home-rotate-left" title={t('home.rotateLeft')} icon={rotateLeftIcon} label={t('home.rotateLeft')}
-            disabled={noPdf() || isPdfAReadOnly()} onClick={() => draaiVanafKnop(-90)} />
-          <RibbonButton id="home-rotate-right" title={t('home.rotateRight')} icon={rotateRightIcon} label={t('home.rotateRight')}
-            disabled={noPdf() || isPdfAReadOnly()} onClick={() => draaiVanafKnop(90)} />
-        </RibbonGroup>
-
-        {/* Edit group moved to the "PDF bewerken & samenvoegen" tab. */}
 
         <RibbonGroup label={t('home.navigate')}>
           <RibbonButtonStack>
@@ -188,18 +142,55 @@ export default function HomeTab() {
           </RibbonButtonStack>
         </RibbonGroup>
 
-        <RibbonGroup label={t('home.find')}>
-          <RibbonButton id="ribbon-find" title={t('home.findCtrlF')} icon={findIcon} label={t('home.find')}
-            disabled={noPdf()} onClick={() => openFindBar()} />
+        <RibbonGroup label={t('home.rotatePages')}>
+          <RibbonButton id="home-rotate-left" title={t('home.rotateLeft')} icon={rotateLeftIcon} label={t('home.rotateLeft')}
+            disabled={noPdf() || isPdfAReadOnly()} onClick={() => draaiVanafKnop(-90)} />
+          <RibbonButton id="home-rotate-right" title={t('home.rotateRight')} icon={rotateRightIcon} label={t('home.rotateRight')}
+            disabled={noPdf() || isPdfAReadOnly()} onClick={() => draaiVanafKnop(90)} />
+        </RibbonGroup>
+
+        <RibbonGroup label={t('home.document') || 'Document'}>
+          <RibbonButton id="btn-home-new" title={t('home.newDocument') || 'Yeni Belge'}
+            icon={newDocIcon} label={t('home.new') || 'Yeni'}
+            onClick={() => openDialog('new-doc')} />
+          <RibbonButton id="btn-home-raster-pdf" title={tMenu('exportPanel.exportRaster') || 'Raster PDF'}
+            icon={rasterPdfIcon} label="Raster-PDF" disabled={noPdf()}
+            onClick={async () => {
+              const doc = getActiveDocument();
+              const total = doc?.pdfDoc?.numPages || 0;
+              if (!total) return;
+              const pages = [];
+              for (let i = 1; i <= total; i++) pages.push(i);
+              const m = await import('../../../pdf/exporter.js');
+              await m.exportAsRasterPdf({ dpi: 300, pages, doc });
+            }} />
+          <RibbonButton id="btn-home-cad-export" title={t('home.cadExportTitle')}
+            icon={cadExportIcon} label={t('home.cadExport')} disabled={noPdf()}
+            onClick={() => openDialog('cad-export')} />
+          <RibbonButton id="btn-home-svg-export" title="Sayfayı SVG Vektör Olarak Dışa Aktar"
+            icon={svgExportIcon} label="SVG" disabled={noPdf()}
+            onClick={async () => {
+              const m = await import('../../../pdf/svg-export.js');
+              await m.exportCurrentPageAsSvg();
+            }} />
+          <RibbonButton id="btn-home-ifc-export" title={t('home.ifcExport')}
+            icon={ifcExportIcon} label="IFC-report" disabled={noPdf()}
+            onClick={async () => {
+              const m = await import('../../../pdf/ifc-export.js');
+              m.exportIfcReport();
+            }} />
+          <RibbonButton id="btn-home-email" title={t('home.emailPdf')}
+            icon={emailIcon} label="E-mail" disabled={noPdf()}
+            onClick={async () => {
+              const m = await import('../../../pdf/email-pdf.js');
+              m.emailCurrentPdf();
+            }} />
         </RibbonGroup>
 
         <RibbonGroup label={t('help.settings')}>
           <RibbonButton id="ribbon-preferences" title={t('help.preferencesTitle')}
             icon={preferencesIcon} label={t('help.preferences')}
             onClick={() => showPreferencesDialog()} />
-          <RibbonButton id="ribbon-previous-version" title={t('help.previousVersionTitle')}
-            icon={previousVersionIcon} label={t('help.previousVersion')}
-            onClick={() => import('../../../help/previous-version.js').then((m) => m.installPreviousVersion())} />
         </RibbonGroup>
       </AdaptiveGroups>
     </div>

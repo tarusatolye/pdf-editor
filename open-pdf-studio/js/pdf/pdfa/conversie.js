@@ -84,6 +84,7 @@ const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 export async function converteerNaarPdfA(bytes, opties) {
   const deel = Number(opties?.deel);
   if (![1, 2, 3].includes(deel)) throw new Error('PDFA_PART');
+  const conf = (String(opties?.conformance || 'B').toUpperCase() === 'U' && deel >= 2) ? 'U' : 'B';
   const nu = opties.nu || new Date();
   const pdf = await PDFDocument.load(bytes, { updateMetadata: false, ignoreEncryption: true, throwOnInvalidObject: false });
   if (pdf.context.trailerInfo.Encrypt) throw new Error('PDFA_ENCRYPTED');
@@ -493,8 +494,8 @@ export async function converteerNaarPdfA(bytes, opties) {
   }
 
   // ── 9. Metadata, ID, kop ──
-  schrijfMetadata(pdf, deel, nu);
-  wijzig('change.metadataWritten', null, { part: `${deel}B` });
+  schrijfMetadata(pdf, deel, nu, conf);
+  wijzig('change.metadataWritten', null, { part: `${deel}${conf}` });
   const oudId = zoek(pdf, ctx.trailerInfo.ID);
   const eerste = oudId instanceof PDFArray && oudId.size() === 2 ? zoek(pdf, oudId.get(0)) : null;
   const tweede = PDFHexString.of(hex(opties.id || willekeurigId()));
@@ -837,7 +838,7 @@ function pruneVelden(pdf) {
 }
 
 /** /Info opschonen en het XMP met pdfaid schrijven, met dezelfde waarden. */
-export function schrijfMetadata(pdf, deel, nu) {
+export function schrijfMetadata(pdf, deel, nu, conformance = 'B') {
   const ctx = pdf.context;
   let info = zoek(pdf, ctx.trailerInfo.Info);
   const oud = {};
@@ -864,7 +865,7 @@ export function schrijfMetadata(pdf, deel, nu) {
   if (ctx.trailerInfo.Info instanceof PDFRef) ctx.assign(ctx.trailerInfo.Info, nieuw);
   else ctx.trailerInfo.Info = ctx.register(nieuw);
   const xml = bouwPdfAXmp({
-    part: deel, conformance: 'B', title: oud.Title, author: oud.Author, subject: oud.Subject, keywords: oud.Keywords,
+    part: deel, conformance, title: oud.Title, author: oud.Author, subject: oud.Subject, keywords: oud.Keywords,
     creator: oud.Creator, producer: PRODUCER, createDate: aangemaakt, modifyDate: nu,
   });
   const stream = ctx.stream(new TextEncoder().encode(xml), { Type: 'Metadata', Subtype: 'XML' });

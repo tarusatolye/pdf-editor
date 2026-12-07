@@ -5,11 +5,11 @@
   gap: 10px;
   padding: 3px 32px 3px 12px;
   position: relative;
-  background: var(--theme-surface, #f3f3f3);
-  border-bottom: 1px solid var(--theme-border, #d4d4d4);
+  background: var(--theme-surface, #dc2626);
+  border-bottom: 1px solid var(--theme-border, #dc2626);
   border-left: 3px solid #9e9e9e;
   font-size: 12px;
-  color: var(--theme-text, #1a1a1a);
+  color: var(--theme-text, #dc2626);
   flex-shrink: 0;
   user-select: none;
 }
@@ -89,17 +89,17 @@
 }
 
 .handtekening-bar .handtekening-bar-actie {
-  background: var(--theme-bg, #ffffff);
-  border: 1px solid var(--theme-border, #d4d4d4);
+  background: var(--theme-bg, #dc2626);
+  border: 1px solid var(--theme-border, #dc2626);
   font-size: 11px;
-  color: var(--theme-text, #1a1a1a);
+  color: var(--theme-text, #dc2626);
   padding: 2px 10px;
   line-height: 1.4;
   flex-shrink: 0;
 }
 
 .handtekening-bar .handtekening-bar-actie:hover {
-  background: var(--theme-hover, #e5e5e5);
+  background: var(--theme-hover, #dc2626);
 }
 
 .handtekening-bar .handtekening-bar-close {
@@ -109,7 +109,7 @@
   background: none;
   border: none;
   font-size: 16px;
-  color: var(--theme-text-secondary, #666666);
+  color: var(--theme-text-secondary, #dc2626);
   padding: 0 4px;
   line-height: 1;
 }
@@ -138,14 +138,14 @@
   margin: 2px 0;
   margin-inline-start: 150px;
   font-size: 12px;
-  color: var(--theme-text, #1a1a1a);
+  color: var(--theme-text, #dc2626);
   overflow-wrap: anywhere;
 }
 
 .handtekening-detail-technisch {
   margin: 6px 0 0 0;
   font-size: 11px;
-  color: var(--theme-text-secondary, #666666);
+  color: var(--theme-text-secondary, #dc2626);
 }
 
 .handtekening-detail-technisch summary {
@@ -172,5 +172,5 @@
 .handtekening-detail-intrekking {
   margin: 4px 0 0 0;
   font-size: 11px;
-  color: var(--theme-text-secondary, #666666);
+  color: var(--theme-text-secondary, #dc2626);
 }

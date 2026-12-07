@@ -143,7 +143,7 @@
 .ribbon-signin-icon {
   width: 36px;
   height: 36px;
-  color: var(--theme-accent, #0078d4);
+  color: var(--theme-accent, #dc2626);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -160,12 +160,12 @@
 .ribbon-signin-title {
   font-size: 13px;
   font-weight: 600;
-  color: var(--theme-text, #1f1f1f);
+  color: var(--theme-text, #dc2626);
   line-height: 1.25;
 }
 .ribbon-signin-sub {
   font-size: 11px;
-  color: var(--theme-text-secondary, #6b6b6b);
+  color: var(--theme-text-secondary, #dc2626);
   line-height: 1.35;
   margin-top: 2px;
   overflow: hidden;
@@ -177,14 +177,14 @@
 .ribbon-signin-btn {
   flex-shrink: 0;
   padding: 6px 18px;
-  background: var(--theme-accent, #0078d4);
+  background: var(--theme-accent, #dc2626);
   color: #fff;
-  border: 1px solid var(--theme-accent, #0078d4);
+  border: 1px solid var(--theme-accent, #dc2626);
   font-size: 12px;
   font-weight: 500;
   cursor: default;
 }
-.ribbon-signin-btn:hover { background: var(--theme-accent-hover, #106ebe); }
+.ribbon-signin-btn:hover { background: var(--theme-accent-hover, #dc2626); }
 .ribbon-signin-hint {
   flex-shrink: 0;
   font-size: 11px;
@@ -973,8 +973,8 @@
      top/left here — same fix already used for the overflow flyout. */
   position: fixed;
   z-index: 1000;
-  background: var(--theme-surface, #fff);
-  border: 1px solid var(--theme-border, #ccc);
+  background: var(--theme-surface, #dc2626);
+  border: 1px solid var(--theme-border, #dc2626);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   padding: 6px;
   min-width: 170px;
@@ -1015,7 +1015,7 @@
   gap: 4px;
   margin-top: 6px;
   padding-top: 6px;
-  border-top: 1px solid var(--theme-border, #ddd);
+  border-top: 1px solid var(--theme-border, #dc2626);
 }
 
 .ribbon-color-none-btn,
@@ -1023,15 +1023,15 @@
   flex: 1;
   padding: 3px 6px;
   font-size: 11px;
-  background: var(--theme-surface, #fff);
-  border: 1px solid var(--theme-border, #ccc);
-  color: var(--theme-text, #333);
+  background: var(--theme-surface, #dc2626);
+  border: 1px solid var(--theme-border, #dc2626);
+  color: var(--theme-text, #dc2626);
   cursor: pointer;
 }
 
 .ribbon-color-none-btn:hover,
 .ribbon-color-custom-btn:hover {
-  background: var(--theme-ribbon-btn-hover, #e8e8e8);
+  background: var(--theme-ribbon-btn-hover, #dc2626);
 }
 
 /* Generic ribbon dropdown menu (arr-align-to, fmt-style-tools) */
@@ -1054,8 +1054,8 @@
      ribbon-popup.js (#617). */
   position: fixed;
   z-index: 1000;
-  background: var(--theme-surface, #fff);
-  border: 1px solid var(--theme-border, #ccc);
+  background: var(--theme-surface, #dc2626);
+  border: 1px solid var(--theme-border, #dc2626);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   padding: 2px;
   min-width: 180px;
@@ -1075,13 +1075,13 @@
   text-align: left;
   background: transparent;
   border: none;
-  color: var(--theme-text, #333);
+  color: var(--theme-text, #dc2626);
   cursor: default;
   white-space: nowrap;
 }
 
 .ribbon-menu-item:hover:not(:disabled) {
-  background: var(--theme-ribbon-btn-hover, #e8e8e8);
+  background: var(--theme-ribbon-btn-hover, #dc2626);
 }
 
 .ribbon-menu-item:disabled {
@@ -1090,7 +1090,7 @@
 
 .ribbon-menu-sep {
   height: 1px;
-  background: var(--theme-border, #ddd);
+  background: var(--theme-border, #dc2626);
   margin: 2px 0;
 }
 
@@ -1119,8 +1119,8 @@
      ribbon-popup.js (#617). */
   position: fixed;
   z-index: 1000;
-  background: var(--theme-surface, #fff);
-  border: 1px solid var(--theme-border, #ccc);
+  background: var(--theme-surface, #dc2626);
+  border: 1px solid var(--theme-border, #dc2626);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   padding: 6px;
   width: 300px;
@@ -1223,17 +1223,17 @@
 .measure-hint-text {
   font-size: 9px;
   height: 12px;
-  color: var(--theme-ribbon-text-secondary, var(--theme-text-secondary, #888));
+  color: var(--theme-ribbon-text-secondary, var(--theme-text-secondary, #dc2626));
 }
 
 .measure-label-text {
   font-size: 9px;
-  color: var(--theme-ribbon-text-secondary, var(--theme-text-secondary, #888));
+  color: var(--theme-ribbon-text-secondary, var(--theme-text-secondary, #dc2626));
 }
 
 .measure-value-text {
   font-size: 10px;
-  color: var(--theme-ribbon-text, var(--theme-text, #333));
+  color: var(--theme-ribbon-text, var(--theme-text, #dc2626));
 }
 
 .measure-section-divider {
@@ -1241,7 +1241,7 @@
   flex-direction: column;
   gap: 2px;
   margin-left: 4px;
-  border-left: 1px solid var(--theme-ribbon-separator, var(--theme-border, #d4d4d4));
+  border-left: 1px solid var(--theme-ribbon-separator, var(--theme-border, #dc2626));
   padding-left: 4px;
 }
 
@@ -1249,9 +1249,9 @@
   height: 20px;
   font-size: 10px;
   cursor: default;
-  background: var(--theme-accent, #0078d4);
+  background: var(--theme-accent, #dc2626);
   color: #fff;
-  border: 1px solid var(--theme-accent, #006cc1);
+  border: 1px solid var(--theme-accent, #dc2626);
 }
 
 .measure-apply-btn:hover {
@@ -1260,9 +1260,9 @@
 
 .measure-apply-btn:disabled {
   opacity: 0.4;
-  background: var(--theme-ribbon-btn-bg, var(--theme-bg, #e0e0e0));
-  color: var(--theme-text-secondary, #888);
-  border-color: var(--theme-border, #ccc);
+  background: var(--theme-ribbon-btn-bg, var(--theme-bg, #dc2626));
+  color: var(--theme-text-secondary, #dc2626);
+  border-color: var(--theme-border, #dc2626);
 }
 
 /* De statustinten van extensietabbladen (#551) gebruiken dezelfde kleuren. */
@@ -1281,7 +1281,7 @@
 .measure-status-warning,
 .ribbon-ext-tone-warning {
   font-size: 9px;
-  color: var(--theme-accent, #d97706);
+  color: var(--theme-accent, #dc2626);
 }
 
 /* Theme picker - custom dropdown with color swatches */
@@ -1295,9 +1295,9 @@
   align-items: center;
   gap: 6px;
   padding: 3px 8px;
-  border: 1px solid var(--theme-ribbon-input-border, #d4d4d4);
-  background: var(--theme-ribbon-input-bg, #ffffff);
-  color: var(--theme-ribbon-input-text, #333);
+  border: 1px solid var(--theme-ribbon-input-border, #dc2626);
+  background: var(--theme-ribbon-input-bg, #dc2626);
+  color: var(--theme-ribbon-input-text, #dc2626);
   font-size: 11px;
   cursor: pointer;
   min-width: 130px;
@@ -1331,13 +1331,13 @@
   position: fixed;
   z-index: 1000;
   min-width: 170px;
-  border: 1px solid var(--theme-ribbon-input-border, #d4d4d4);
+  border: 1px solid var(--theme-ribbon-input-border, #dc2626);
   /* De lijst zweeft boven het lint en moet dekkend zijn. --theme-ribbon-
      input-bg is in het standaardthema, Amber donker en Warme gloed een kleur
      met 5% dekking: de lijst was doorzichtig en de tekst eronder schemerde
      door de opties. De dekkende inhoudskleur van het lint eronder, de
      invoerkleur er licht overheen. */
-  background-color: var(--theme-ribbon-content-bg, #ffffff);
+  background-color: var(--theme-ribbon-content-bg, #dc2626);
   background-image: linear-gradient(var(--theme-ribbon-input-bg, transparent), var(--theme-ribbon-input-bg, transparent));
   padding: 2px 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -1525,7 +1525,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 2px;
-  color: var(--theme-ribbon-text, #333);
+  color: var(--theme-ribbon-text, #dc2626);
   cursor: pointer;
 }
 .ribbon-collapse-toggle:hover {
@@ -1559,13 +1559,13 @@
   border: 1px solid transparent;
   cursor: default;
   font-size: 11px;
-  color: var(--theme-text, #1f1f1f);
+  color: var(--theme-text, #dc2626);
   gap: 2px;
 }
 .ribbon-overflow-btn:hover,
 .ribbon-overflow-btn.open {
-  background: var(--theme-ribbon-btn-hover-bg, #e5f1fb);
-  border-color: var(--theme-ribbon-btn-hover-border, #b8d6ef);
+  background: var(--theme-ribbon-btn-hover-bg, #dc2626);
+  border-color: var(--theme-ribbon-btn-hover-border, #dc2626);
 }
 .ribbon-overflow-btn-icon { display: flex; align-items: center; justify-content: center; height: 22px; }
 .ribbon-overflow-btn-label { font-size: 11px; line-height: 1.1; }
@@ -1580,8 +1580,8 @@
 .ribbon-overflow-flyout {
   position: fixed;
   z-index: 1000;
-  background: var(--theme-ribbon-content-bg, #fff);
-  border: 1px solid var(--theme-ribbon-group-border, #d4d4d4);
+  background: var(--theme-ribbon-content-bg, #dc2626);
+  border: 1px solid var(--theme-ribbon-group-border, #dc2626);
   box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.18);
   padding: 6px 8px;
   min-width: 120px;
@@ -1595,7 +1595,7 @@
 /* Inside the flyout, give every group its full appearance even though
    the rightmost normally has no border in the inline ribbon. */
 .ribbon-overflow-flyout-inner > .ribbon-group {
-  border-right: 1px solid var(--theme-ribbon-group-border, #d4d4d4);
+  border-right: 1px solid var(--theme-ribbon-group-border, #dc2626);
   height: 86px;
 }
 .ribbon-overflow-flyout-inner > .ribbon-group:last-child { border-right: none; }
@@ -1609,7 +1609,7 @@
   padding: 2px 4px;
   align-self: center;
   font-size: 11px;
-  color: var(--theme-ribbon-group-label, #333);
+  color: var(--theme-ribbon-group-label, #dc2626);
   white-space: nowrap;
   cursor: default;
   user-select: none;

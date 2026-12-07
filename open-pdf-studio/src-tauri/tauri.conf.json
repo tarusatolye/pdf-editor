@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Open PDF Studio",
+  "productName": "PDF Editor",
   "version": "2026.49.4",
-  "identifier": "org.openaec.openpdfstudio",
+  "identifier": "tr.tarus.pdf-studio",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:3041",
@@ -13,7 +13,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Open PDF Studio",
+        "title": "PDF Editor",
         "width": 1200,
         "height": 800,
         "minWidth": 800,
@@ -21,6 +21,7 @@
         "resizable": true,
         "fullscreen": false,
         "decorations": false,
+        "hiddenTitle": true,
         "transparent": false,
         "visible": true,
         "backgroundColor": "#f5f5f5",
@@ -41,7 +42,7 @@
       "deb",
       "appimage"
     ],
-    "createUpdaterArtifacts": "v1Compatible",
+    "createUpdaterArtifacts": true,
     "icon": [
       "icons/icon.png",
       "icons/32x32.png",
@@ -100,7 +101,7 @@
           "pdf"
         ],
         "mimeType": "application/pdf",
-        "name": "OpenPDFStudio.pdf",
+        "name": "PDFEditor.pdf",
         "description": "Portable Document Format",
         "role": "Editor"
       }
@@ -115,9 +116,9 @@
     },
     "updater": {
       "endpoints": [
-        "https://github.com/OpenAEC-Foundation/OpenPDFStudio/releases/latest/download/latest.json"
+        "https://github.com/tarusatolye/pdf-editor/releases/latest/download/latest.json"
       ],
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU4N0ZBNjRBREVFNDE2M0EKUldRNkZ1VGVTcVovV0xkNk53STYvdXExbWtkTThIdDdzS0JFdG5VTXBqUlpFOUYrcm1rYTA0eTYK"
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY2OEFEMEI0NEU2OUVDODYKUldTRzdHbE90TkNLOW9zS2YvU0xIQndXSjB3U3VNVVVoMUNUREpPejZJQ2xVWEhQRVJlQ3NEbmsK"
     },
     "deep-link": {
       "mobile": [
@@ -130,7 +131,7 @@
       ],
       "desktop": {
         "schemes": [
-          "openpdfstudio"
+          "pdfeditor"
         ]
       }
     }

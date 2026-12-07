@@ -18,8 +18,8 @@
   align-items: center;
   gap: 3px;
   padding: 4px 8px;
-  border-bottom: 1px solid var(--theme-border, #d4d4d4);
-  background: var(--theme-bg, #f5f5f5);
+  border-bottom: 1px solid var(--theme-border, #dc2626);
+  background: var(--theme-bg, #dc2626);
   flex-wrap: wrap;
 }
 
@@ -30,16 +30,16 @@
   padding: 2px 7px;
   font-size: 12px;
   font-family: inherit;
-  border: 1px solid var(--theme-border, #acacac);
+  border: 1px solid var(--theme-border, #dc2626);
   border-radius: 0;
-  background: var(--theme-surface, #fff);
-  color: var(--theme-text, #333);
+  background: var(--theme-surface, #dc2626);
+  color: var(--theme-text, #dc2626);
   cursor: default;
 }
 
 .page-organizer-btn:hover:not(:disabled) {
-  background: var(--theme-hover, #e5f1fb);
-  border-color: #0078d7;
+  background: var(--theme-hover, #dc2626);
+  border-color: var(--theme-accent, #dc2626);
 }
 
 .page-organizer-btn:disabled {
@@ -57,7 +57,7 @@
   width: 1px;
   height: 18px;
   margin: 0 3px;
-  background: var(--theme-border, #d4d4d4);
+  background: var(--theme-border, #dc2626);
 }
 
 .page-organizer-zoom {
@@ -75,9 +75,9 @@
 .page-organizer-hint {
   padding: 2px 8px;
   font-size: 11px;
-  color: var(--theme-text-secondary, #666);
-  border-bottom: 1px solid var(--theme-border, #d4d4d4);
-  background: var(--theme-bg, #f5f5f5);
+  color: var(--theme-text-secondary, #dc2626);
+  border-bottom: 1px solid var(--theme-border, #dc2626);
+  background: var(--theme-bg, #dc2626);
 }
 
 .page-organizer-grid {
@@ -87,15 +87,15 @@
   overflow: auto;
   outline: none;
   direction: ltr;
-  background: var(--theme-bg, #f5f5f5);
+  background: var(--theme-bg, #dc2626);
 }
 
 .page-organizer-grid:focus-visible {
-  box-shadow: inset 0 0 0 1px #0078d7;
+  box-shadow: inset 0 0 0 1px var(--theme-accent, #dc2626);
 }
 
 .page-organizer-grid.files-over {
-  box-shadow: inset 0 0 0 2px #0078d7;
+  box-shadow: inset 0 0 0 2px var(--theme-accent, #dc2626);
 }
 
 /* Tiles are placed by organizer-grid.js; only the rows in view exist. */
@@ -126,12 +126,12 @@
 }
 
 .page-organizer-tile.selected .page-organizer-frame {
-  background: var(--theme-thumbnail-selected-bg, #cce4f7);
-  border-color: var(--theme-thumbnail-selected-border, #0078d7);
+  background: var(--theme-thumbnail-selected-bg, #dc2626);
+  border-color: var(--theme-thumbnail-selected-border, #dc2626);
 }
 
 .page-organizer-tile.focused .page-organizer-frame {
-  outline: 1px dotted var(--theme-text, #333);
+  outline: 1px dotted var(--theme-text, #dc2626);
   outline-offset: 1px;
 }
 
@@ -188,10 +188,10 @@
   width: 20px;
   height: 20px;
   padding: 2px;
-  border: 1px solid var(--theme-border, #acacac);
+  border: 1px solid var(--theme-border, #dc2626);
   border-radius: 0;
-  background: var(--theme-surface, #fff);
-  color: var(--theme-text, #333);
+  background: var(--theme-surface, #dc2626);
+  color: var(--theme-text, #dc2626);
   cursor: default;
 }
 
@@ -202,8 +202,8 @@
 }
 
 .page-organizer-action:hover {
-  background: var(--theme-hover, #e5f1fb);
-  border-color: #0078d7;
+  background: var(--theme-hover, #dc2626);
+  border-color: var(--theme-accent, #dc2626);
 }
 
 .page-organizer-action-delete:hover {
@@ -220,11 +220,11 @@
   white-space: nowrap;
   font-size: 11px;
   line-height: 16px;
-  color: var(--theme-thumbnail-label, #333);
+  color: var(--theme-thumbnail-label, #dc2626);
 }
 
 .page-organizer-pos {
-  color: var(--theme-text-secondary, #888);
+  color: var(--theme-text-secondary, #dc2626);
 }
 
 /* Gap between two tiles: insert (+) on top, split (scissors) below it. */
@@ -246,7 +246,7 @@
   border: 1px solid transparent;
   border-radius: 0;
   background: transparent;
-  color: var(--theme-text-secondary, #777);
+  color: var(--theme-text-secondary, #dc2626);
   cursor: default;
 }
 
@@ -257,9 +257,9 @@
 }
 
 .page-organizer-gap-btn:hover {
-  background: var(--theme-surface, #fff);
-  border-color: #0078d7;
-  color: #0078d7;
+  background: var(--theme-surface, #dc2626);
+  border-color: var(--theme-accent, #dc2626);
+  color: var(--theme-accent, #dc2626);
 }
 
 .page-organizer-split-btn.on {
@@ -285,7 +285,7 @@
   bottom: 0;
   left: calc(50% - 2px);
   width: 4px;
-  background: #0078d7;
+  background: var(--theme-accent, #dc2626);
   pointer-events: none;
 }
 
@@ -296,8 +296,8 @@
   flex-direction: column;
   min-width: 150px;
   padding: 2px;
-  border: 1px solid var(--theme-border, #acacac);
-  background: var(--theme-surface, #fff);
+  border: 1px solid var(--theme-border, #dc2626);
+  background: var(--theme-surface, #dc2626);
   box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
@@ -306,7 +306,7 @@
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--theme-text, #333);
+  color: var(--theme-text, #dc2626);
   font-size: 12px;
   font-family: inherit;
   text-align: left;
@@ -314,12 +314,12 @@
 }
 
 .page-organizer-menu-item:hover {
-  background: var(--theme-hover, #e5f1fb);
+  background: var(--theme-hover, #dc2626);
 }
 
 .page-organizer-status {
   font-size: 12px;
-  color: var(--theme-text-secondary, #666);
+  color: var(--theme-text-secondary, #dc2626);
 }
 
 /* Blank page setup (#846): a split button with a compact drop-down panel. */
@@ -347,10 +347,10 @@
   min-width: 230px;
   margin-top: 1px;
   padding: 6px 8px;
-  border: 1px solid var(--theme-border, #acacac);
+  border: 1px solid var(--theme-border, #dc2626);
   border-radius: 0;
-  background: var(--theme-surface, #fff);
-  color: var(--theme-text, #333);
+  background: var(--theme-surface, #dc2626);
+  color: var(--theme-text, #dc2626);
   box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
   font-size: 12px;
 }
@@ -373,10 +373,10 @@
   padding: 1px 4px;
   font-size: 12px;
   font-family: inherit;
-  border: 1px solid var(--theme-border, #acacac);
+  border: 1px solid var(--theme-border, #dc2626);
   border-radius: 0;
-  background: var(--theme-surface, #fff);
-  color: var(--theme-text, #333);
+  background: var(--theme-surface, #dc2626);
+  color: var(--theme-text, #dc2626);
   box-sizing: border-box;
 }
 
@@ -390,5 +390,5 @@
 
 .page-organizer-setup-summary {
   min-height: 14px;
-  color: var(--theme-text-secondary, #666);
+  color: var(--theme-text-secondary, #dc2626);
 }

@@ -105,7 +105,7 @@
 [dir="rtl"] .app-menu-item.active {
   border-left: none;
   padding-left: 20px;
-  border-right: 3px solid #3b82f6;
+  border-right: 3px solid var(--theme-accent, #dc2626);
   padding-right: 17px;
 }
 
@@ -250,7 +250,7 @@
 }
 [dir="rtl"] .pref-tab.active {
   border-right: none;
-  border-left-color: var(--theme-active, #0078d7);
+  border-left-color: var(--theme-active, #dc2626);
 }
 
 /* Print dialog: swap directional margins/padding */

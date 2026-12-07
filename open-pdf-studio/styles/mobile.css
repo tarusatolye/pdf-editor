@@ -2,11 +2,11 @@
 
 .mobile-app {
   /* Map mobile CSS vars to theme system variables */
-  --bg-primary: var(--theme-surface, #ffffff);
-  --bg-secondary: var(--theme-bg, #f5f5f5);
-  --text-primary: var(--theme-text, #1a1a1a);
-  --text-secondary: var(--theme-text-secondary, #666);
-  --border-color: var(--theme-border, #d4d4d4);
+  --bg-primary: var(--theme-surface, #dc2626);
+  --bg-secondary: var(--theme-bg, #dc2626);
+  --text-primary: var(--theme-text, #dc2626);
+  --text-secondary: var(--theme-text-secondary, #dc2626);
+  --border-color: var(--theme-border, #dc2626);
   --hover-bg: var(--theme-hover, rgba(0, 0, 0, 0.08));
 
   /* Safe area insets for Android status bar / navigation bar */
@@ -98,7 +98,7 @@
   padding: 12px 32px;
   font-size: 16px;
   font-weight: 500;
-  background: #0078d4;
+  background: var(--theme-accent, #dc2626);
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -288,7 +288,7 @@
 }
 
 .mobile-tools-item.active {
-  color: #0078d4;
+  color: var(--theme-accent, #dc2626);
 }
 
 .mobile-drawer-item:disabled,
@@ -496,7 +496,7 @@
 }
 
 .mobile-goto-dialog input:focus {
-  border-color: #0078d4;
+  border-color: var(--theme-accent, #dc2626);
 }
 
 .mobile-goto-buttons {
@@ -521,9 +521,9 @@
 }
 
 .mobile-goto-buttons button.primary {
-  background: #0078d4;
+  background: var(--theme-accent, #dc2626);
   color: #fff;
-  border-color: #0078d4;
+  border-color: var(--theme-accent, #dc2626);
 }
 
 .mobile-goto-buttons button.primary:active {
@@ -540,7 +540,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  background: #0078d4;
+  background: var(--theme-accent, #dc2626);
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -666,7 +666,7 @@
 
 .mobile-prefs-section > input:focus,
 .mobile-prefs-section > select:focus {
-  border-color: #0078d4;
+  border-color: var(--theme-accent, #dc2626);
   outline: none;
 }
 

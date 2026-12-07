@@ -15,7 +15,10 @@ export default function PdfADialog() {
   const doc = getActiveDocument();
   const geclaimd = doc?.pdfaCompliance || null;
   const startDeel = [1, 2, 3].includes(Number(geclaimd?.part)) ? Number(geclaimd.part) : 2;
-  const [deel, setDeel] = createSignal(startDeel);
+  const startConf = (String(geclaimd?.conformance || 'b').toLowerCase() === 'u' && startDeel >= 2) ? 'u' : 'b';
+  const [secim, setSecim] = createSignal(`${startDeel}${startConf}`);
+  const deel = () => Number(secim().slice(0, 1));
+  const conformance = () => secim().slice(1).toUpperCase();
   const [bezig, setBezig] = createSignal('');
   const [rapport, setRapport] = createSignal(null);
   const [conversie, setConversie] = createSignal(null);
@@ -26,7 +29,7 @@ export default function PdfADialog() {
   onCleanup(() => controller?.abort());
 
   const close = () => closeDialog('pdfa');
-  const label = () => pdfaLabel(deel());
+  const label = () => pdfaLabel(deel(), conformance());
 
   const valideer = async () => {
     const d = getActiveDocument();
@@ -58,7 +61,7 @@ export default function PdfADialog() {
     setBezig(t('pdfa.converting', { label: label() }));
     try {
       const { slaOpAlsPdfA } = await import('../../../pdf/pdfa/pdfa-service.js');
-      const r = await slaOpAlsPdfA(d, deel(), { signal: controller.signal });
+      const r = await slaOpAlsPdfA(d, deel(), { conformance: conformance(), signal: controller.signal });
       if (!r) return;
       rapportDoc = { doc: d, pdf: d.pdfDoc };
       setConversie(r.resultaat);
@@ -105,11 +108,13 @@ export default function PdfADialog() {
       <div class="crop-margins-form">
         <div class="crop-margins-row">
           <label class="crop-margins-label pdfa-label">{t('pdfa.part')}</label>
-          <select class="crop-margins-select" value={deel()} disabled={!!bezig()}
-            onChange={(e) => { setDeel(Number(e.currentTarget.value)); setRapport(null); setConversie(null); }}>
-            <option value="1">{t('pdfa.part1')}</option>
-            <option value="2">{t('pdfa.part2')}</option>
-            <option value="3">{t('pdfa.part3')}</option>
+          <select class="crop-margins-select" value={secim()} disabled={!!bezig()}
+            onChange={(e) => { setSecim(e.currentTarget.value); setRapport(null); setConversie(null); }}>
+            <option value="1b">{t('pdfa.part1')}</option>
+            <option value="2b">{t('pdfa.part2')}</option>
+            <option value="2u">PDF/A-2u (ISO 19005-2 Unicode)</option>
+            <option value="3b">{t('pdfa.part3')}</option>
+            <option value="3u">PDF/A-3u (ISO 19005-3 Unicode + Ekler)</option>
           </select>
         </div>
         <div class="crop-margins-info">

@@ -58,6 +58,7 @@ const ResizePagesDialog = lazy(() => import('./dialogs/ResizePagesDialog.jsx'));
 const CompressDialog = lazy(() => import('./dialogs/CompressDialog.jsx'));
 const PdfAEditDialog = lazy(() => import('./dialogs/PdfAEditDialog.jsx'));
 const PdfADialog = lazy(() => import('./dialogs/PdfADialog.jsx'));
+const RedactionDialog = lazy(() => import('./dialogs/RedactionDialog.jsx'));
 const ScreenshotDialog = lazy(() => import('./dialogs/ScreenshotDialog.jsx'));
 const FeedbackDialog = lazy(() => import('./dialogs/FeedbackDialog.jsx'));
 const AboutDialog = lazy(() => import('./dialogs/AboutDialog.jsx'));
@@ -204,6 +205,7 @@ const DIALOG_MAP = {
   'workspaces': WorkspaceDialog,
   'pdf-password': PasswordDialog,
   'recovery': RecoveryDialog,
+  'redaction': RedactionDialog,
 };
 
 export default function DialogHost() {

@@ -78,7 +78,7 @@
 .app-menu-item.active {
   background: var(--theme-app-menu-item-hover);
   color: var(--theme-app-menu-item-hover-text);
-  border-left: 3px solid #3b82f6;
+  border-left: 3px solid var(--theme-accent, #dc2626);
   padding-left: 17px;
 }
 
@@ -211,7 +211,7 @@
   gap: 6px;
   padding: 4px 8px;
   border: 1px solid var(--theme-app-menu-divider);
-  background: var(--theme-bg, #fff);
+  background: var(--theme-bg, #dc2626);
   margin-bottom: 8px;
   max-width: 600px;
 }
@@ -377,7 +377,7 @@
   flex: 1;
   padding: 4px 8px;
   border: 1px solid var(--theme-app-menu-divider);
-  background: var(--theme-bg, #fff);
+  background: var(--theme-bg, #dc2626);
   color: var(--theme-app-menu-text);
   font-size: 12px;
   outline: none;
@@ -464,7 +464,7 @@
   flex: 1;
   padding: 4px 8px;
   border: 1px solid var(--theme-app-menu-divider);
-  background: var(--theme-bg, #fff);
+  background: var(--theme-bg, #dc2626);
   color: var(--theme-app-menu-text);
   font-size: 12px;
   outline: none;
@@ -628,7 +628,7 @@
 /* Nog niet beschikbaar ("Binnenkort"): grijs, zonder hover. */
 .app-menu-item.app-menu-item-binnenkort,
 .app-menu-item.app-menu-item-binnenkort:hover {
-  color: var(--theme-text-secondary, #888);
+  color: var(--theme-text-secondary, #dc2626);
   background: transparent;
 }
 

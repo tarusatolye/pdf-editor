@@ -49,12 +49,12 @@
   font-size: 10px;
   padding: 2px 6px;
   border: 1px solid var(--theme-panel-border);
-  background: var(--theme-panel-toggle-bg, #f0f0f0);
+  background: var(--theme-panel-toggle-bg, #dc2626);
   color: var(--theme-panel-header-text);
   cursor: pointer;
 }
 
-.ev-panel-reset:hover { background: var(--theme-panel-toggle-hover, #e5e5e5); }
+.ev-panel-reset:hover { background: var(--theme-panel-toggle-hover, #dc2626); }
 
 .ev-panel-close {
   width: 18px;
@@ -161,7 +161,7 @@
   line-height: 14px;
   text-align: center;
   border: 1px solid var(--theme-panel-border);
-  background: var(--theme-panel-toggle-bg, #f0f0f0);
+  background: var(--theme-panel-toggle-bg, #dc2626);
   cursor: pointer;
   font-size: 11px;
 }
@@ -232,7 +232,7 @@
 
 .al-tool:hover:not(:disabled) {
   border-color: var(--theme-panel-border);
-  background: var(--theme-panel-toggle-hover, #e5e5e5);
+  background: var(--theme-panel-toggle-hover, #dc2626);
 }
 
 .al-tool:disabled { opacity: 0.4; }
@@ -276,7 +276,7 @@
   color: var(--theme-panel-header-text);
 }
 
-.al-row-selected { background: var(--theme-panel-toggle-hover, #e5e5e5); }
+.al-row-selected { background: var(--theme-panel-toggle-hover, #dc2626); }
 .al-row-current .al-name { font-weight: 600; }
 .al-row-hidden .al-name { opacity: 0.5; }
 
@@ -317,7 +317,7 @@
   padding: 0 3px;
   font-size: 11px;
   border: 1px solid var(--theme-panel-border);
-  background: var(--theme-bg, #fff);
+  background: var(--theme-bg, #dc2626);
   color: inherit;
 }
 
@@ -637,13 +637,13 @@
 }
 .thumbnail-scale.own {
   opacity: 1;
-  background: color-mix(in srgb, var(--theme-accent, #0078d7) 16%, transparent);
+  background: color-mix(in srgb, var(--theme-accent, #dc2626) 16%, transparent);
 }
 .thumbnail-scale.none { opacity: 0; }
 .thumbnail-item:hover .thumbnail-scale.none { opacity: 0.45; }
-.thumbnail-scale:hover { outline: 1px solid var(--theme-accent, #0078d7); }
+.thumbnail-scale:hover { outline: 1px solid var(--theme-accent, #dc2626); }
 .thumbnail-scale-input { max-width: 80px; text-align: center; }
-.thumbnail-scale-input.invalid { border-color: var(--theme-error, #c42b1c); }
+.thumbnail-scale-input.invalid { border-color: var(--theme-error, #dc2626); }
 
 .thumbnail-label-input {
   margin-top: 4px;
@@ -652,10 +652,10 @@
   padding: 1px 4px;
   font-size: 11px;
   font-family: inherit;
-  border: 1px solid var(--theme-accent, #0078d7);
+  border: 1px solid var(--theme-accent, #dc2626);
   border-radius: 0;
-  background: var(--theme-surface, #fff);
-  color: var(--theme-text, #333);
+  background: var(--theme-surface, #dc2626);
+  color: var(--theme-text, #dc2626);
   outline: none;
 }
 
@@ -695,20 +695,20 @@
 }
 
 .thumbnail-item.drop-before:not(.drop-side) {
-  border-top: 3px solid #0078d7;
+  border-top: 3px solid var(--theme-accent, #dc2626);
 }
 
 .thumbnail-item.drop-after:not(.drop-side) {
-  border-bottom: 3px solid #0078d7;
+  border-bottom: 3px solid var(--theme-accent, #dc2626);
 }
 
 /* In meerdere kolommen staan de buren naast elkaar: streep links of rechts */
 .thumbnail-item.drop-side.drop-before {
-  border-left: 3px solid #0078d7;
+  border-left: 3px solid var(--theme-accent, #dc2626);
 }
 
 .thumbnail-item.drop-side.drop-after {
-  border-right: 3px solid #0078d7;
+  border-right: 3px solid var(--theme-accent, #dc2626);
 }
 
 /* Bookmarks Panel */
@@ -873,7 +873,7 @@
 
 .split-host.split-aan > .split-divider:hover,
 .split-host.split-aan > .split-divider.split-divider-slepen {
-  background: var(--theme-accent, #0078d4);
+  background: var(--theme-accent, #dc2626);
 }
 
 /* Het actieve paneel: een kader eroverheen (niet erin, dan zou de viewer
@@ -882,7 +882,7 @@
   display: block;
   position: absolute;
   box-sizing: border-box;
-  border: 2px solid var(--theme-accent, #0078d4);
+  border: 2px solid var(--theme-accent, #dc2626);
   pointer-events: none;
   z-index: 35;
 }
@@ -1184,7 +1184,7 @@ body.pdf-cursor-override #canvas-container * {
 .pdf-text-editor {
   box-sizing: border-box;
   border: 0;
-  outline: 1px solid #0078d7;
+  outline: 1px solid var(--theme-accent, #dc2626);
   /* Doorzichtig (#698): de pagina eronder blijft zichtbaar; het canvas dekt
      de oude tekst af (rendering.js, tekstEditorOpCanvas). */
   background: transparent;
@@ -1298,8 +1298,8 @@ body.pdf-cursor-override #canvas-container * {
   z-index: 900;
   box-sizing: border-box;
   pointer-events: none;
-  border: 1px solid var(--theme-accent, #0078d7);
-  background: color-mix(in srgb, var(--theme-accent, #0078d7) 16%, transparent);
+  border: 1px solid var(--theme-accent, #dc2626);
+  background: color-mix(in srgb, var(--theme-accent, #dc2626) 16%, transparent);
 }
 
 .thumbnail-columns-control { display: flex; align-items: center; gap: 6px; padding: 4px 8px; color: var(--theme-text); font-size: 11px; }
@@ -1312,7 +1312,7 @@ body.pdf-cursor-override #canvas-container * {
 #canvas-wrapper .formLayer {
   filter: var(--pdf-content-filter, none);
 }
-.ev-content-view { color: var(--theme-text, #222); margin: 0 0 12px; padding: 8px; border: 1px solid var(--theme-border, #999); }
+.ev-content-view { color: var(--theme-text, #dc2626); margin: 0 0 12px; padding: 8px; border: 1px solid var(--theme-border, #dc2626); }
 .ev-content-view > label { display: flex; align-items: center; gap: 6px; margin: 5px 0; }
 .ev-content-view input[type="range"] { min-width: 40px; flex: 1; }
 

@@ -156,7 +156,7 @@
   background: none;
   border: none;
   font-size: 11px;
-  color: var(--theme-text-secondary, #666);
+  color: var(--theme-text-secondary, #dc2626);
   cursor: pointer;
   padding: 0 4px;
   margin-right: 12px;
@@ -165,7 +165,7 @@
   transition: color 0.15s;
 }
 .send-feedback-btn:hover {
-  color: var(--theme-active, #0078d7);
+  color: var(--theme-active, #dc2626);
 }
 
 /* Window Controls */
@@ -199,7 +199,7 @@
 /* Als gast staat feedback uit (#548): gedimd, geen hover-kleur. */
 .send-feedback-btn:disabled {
   opacity: 0.5;
-  color: var(--theme-text-secondary, #666);
+  color: var(--theme-text-secondary, #dc2626);
 }
 
 /* Save alternatives share one compact title-bar split button. */
@@ -213,9 +213,9 @@
   min-width: 190px;
   max-width: calc(100vw - 8px);
   padding: 3px;
-  border: 1px solid var(--theme-border, #acacac);
-  background: var(--theme-surface, #fff);
-  color: var(--theme-text, #333);
+  border: 1px solid var(--theme-border, #dc2626);
+  background: var(--theme-surface, #dc2626);
+  color: var(--theme-text, #dc2626);
   box-shadow: 2px 3px 6px #0003;
   -webkit-app-region: no-drag;
 }
@@ -236,11 +236,11 @@
   cursor: default;
 }
 .quick-save-menu button:hover, .quick-save-menu button:focus-visible {
-  background: var(--theme-hover, #e8e8e8);
-  outline: 1px solid var(--theme-accent, #0078d7);
+  background: var(--theme-hover, #dc2626);
+  outline: 1px solid var(--theme-accent, #dc2626);
   outline-offset: -1px;
 }
-.quick-save-shortcut { color: var(--theme-text-secondary, #666); white-space: nowrap; }
+.quick-save-shortcut { color: var(--theme-text-secondary, #dc2626); white-space: nowrap; }
 
 /* The OpenAEC account: button in the title bar. */
 .account-titlebar-btn {
@@ -251,7 +251,7 @@
   border: none;
   font-size: 11px;
   font-family: inherit;
-  color: var(--theme-text-secondary, #666);
+  color: var(--theme-text-secondary, #dc2626);
   padding: 0 6px;
   margin-inline-end: 8px;
   align-self: stretch;
@@ -259,7 +259,7 @@
 }
 
 .account-titlebar-btn:hover {
-  color: var(--theme-active, #0078d7);
+  color: var(--theme-active, #dc2626);
 }
 
 .title-bar.dialogs-open .account-titlebar-btn {
@@ -276,11 +276,11 @@
   font-size: 9px;
   font-weight: 600;
   color: #ffffff;
-  background: var(--theme-active, #0078d7);
+  background: var(--theme-active, #dc2626);
 }
 
 .account-avatar-empty {
-  color: var(--theme-text-secondary, #666);
+  color: var(--theme-text-secondary, #dc2626);
   background: none;
-  border: 1px solid var(--theme-border, #d4d4d4);
+  border: 1px solid var(--theme-border, #dc2626);
 }

@@ -18,8 +18,9 @@ export default function UpdateDialog(props) {
   const [showLater, setShowLater] = createSignal(true);
 
   const update = () => props.data?.update;
-  const currentVersion = () => update()?.currentVersion || '-';
-  const newVersion = () => update()?.version || 'Unknown';
+  const sade = (v) => String(v || '').replace(/^v/i, '');
+  const currentVersion = () => sade(update()?.currentVersion) || '-';
+  const newVersion = () => sade(update()?.version) || 'Unknown';
   const releaseNotes = () => update()?.body || t('update.noReleaseNotes');
 
   const close = () => closeDialog('update');

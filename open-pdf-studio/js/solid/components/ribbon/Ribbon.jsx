@@ -204,18 +204,18 @@ export default function Ribbon() {
         <RibbonTab label={t('tabs.home')} dataTab="home"
           isActive={activeTab() === 'home'}
           onClick={() => kiesTab('home')} />
-        <RibbonTab label={t('tabs.view')} dataTab="view"
-          isActive={activeTab() === 'view'}
-          onClick={() => kiesTab('view')} />
-        <RibbonTab label={t('tabs.drawing')} dataTab="drawing"
-          isActive={activeTab() === 'drawing'}
-          onClick={() => kiesTab('drawing')} />
-        <RibbonTab label={t('tabs.comment')} dataTab="comment"
-          isActive={commentActive()}
-          onClick={() => kiesTab('comment')} />
         <RibbonTab label={t('tabs.organize')} dataTab="organize"
           isActive={activeTab() === 'organize'}
           onClick={() => kiesTab('organize')} />
+        <RibbonTab label={t('tabs.comment')} dataTab="comment"
+          isActive={commentActive()}
+          onClick={() => kiesTab('comment')} />
+        <RibbonTab label={t('tabs.drawing')} dataTab="drawing"
+          isActive={activeTab() === 'drawing'}
+          onClick={() => kiesTab('drawing')} />
+        <RibbonTab label={t('tabs.view')} dataTab="view"
+          isActive={activeTab() === 'view'}
+          onClick={() => kiesTab('view')} />
         <RibbonTab label={t('tabs.help')} dataTab="help"
           isActive={activeTab() === 'help'}
           onClick={() => kiesTab('help')} />

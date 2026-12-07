@@ -76,7 +76,7 @@ export async function converteerBytes(bytes, deel, opties = {}) {
   const { converteerNaarPdfA } = await import('./conversie.js');
   const rasteriseer = maakRasteriseerder(bytes);
   try {
-    return await converteerNaarPdfA(bytes, { deel, laadFont: laadLiberation, rasteriseer, signal: opties.signal });
+    return await converteerNaarPdfA(bytes, { deel, conformance: opties.conformance, laadFont: laadLiberation, rasteriseer, signal: opties.signal });
   } finally {
     await rasteriseer.sluit();
   }
@@ -119,7 +119,8 @@ export async function slaOpAlsPdfA(doc, deel, opties = {}) {
   if (!resultaat.ok) return { pad: null, resultaat };
   const basis = String(doc.fileName || 'document').replace(/\.pdf$/i, '');
   const achtervoegsel = i18next.t('pdfa.fileSuffix', { ns: 'dialogs', defaultValue: '_PDFA' });
-  const voorstel = `${basis}${achtervoegsel}-${deel}b.pdf`;
+  const conf = (String(opties.conformance || 'B').toUpperCase() === 'U' && Number(deel) >= 2) ? 'u' : 'b';
+  const voorstel = `${basis}${achtervoegsel}-${deel}${conf}.pdf`;
   let pad = voorstel;
   if (isTauri()) {
     const map = doc.filePath && !doc.isUntitled ? doc.filePath.replace(/[^\\/]*$/, '') : '';

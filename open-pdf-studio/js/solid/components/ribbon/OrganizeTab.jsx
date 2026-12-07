@@ -29,6 +29,8 @@ const scanTextIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 // Scanner en map-OCR (#382).
 const scanIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 14h18v5H3z"/><path d="M6 14V5h9l3 3v6" /><path d="M15 5v3h3"/><path d="M6 16.5h4" stroke-linecap="round"/></svg>`;
 const batchOcrIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/><path d="M8 12h8M8 15h5" stroke-linecap="round"/></svg>`;
+const batesIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h4M11 16h5" stroke-linecap="round"/></svg>`;
+const redactIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6" y="9" width="12" height="5" fill="currentColor"/><path d="M6 17h7" stroke-linecap="round"/></svg>`;
 
 export default function OrganizeTab() {
   const { t } = useTranslation('ribbon');
@@ -156,6 +158,8 @@ export default function OrganizeTab() {
               disabled={noPdf() || isPdfAReadOnly()} onClick={async () => { const { showWatermarkDialog } = await import('../../../watermark/watermark-dialog.js'); showWatermarkDialog(); }} />
             <RibbonButton size="small" id="add-header-footer" title={t('organize.addHeaderFooter')} icon={headerFooterIcon} label={t('organize.headerFooter')}
               disabled={noPdf() || isPdfAReadOnly()} onClick={async () => { const { showHeaderFooterDialog } = await import('../../../watermark/watermark-dialog.js'); showHeaderFooterDialog(); }} />
+            <RibbonButton size="small" id="add-bates-number" title="Bates Numaralandırma" icon={batesIcon} label="Bates"
+              disabled={noPdf() || isPdfAReadOnly()} onClick={async () => { const { showHeaderFooterDialog } = await import('../../../watermark/watermark-dialog.js'); showHeaderFooterDialog(); }} />
             <RibbonButton size="small" id="manage-watermarks" title={t('organize.manageWatermarks')} icon={manageWatermarksIcon} label={t('organize.manage')}
               disabled={noPdf() || isPdfAReadOnly()} onClick={async () => { const { showManageWatermarksDialog } = await import('../../../watermark/watermark-dialog.js'); showManageWatermarksDialog(); }} />
           </RibbonButtonStack>
@@ -166,6 +170,8 @@ export default function OrganizeTab() {
         <RibbonGroup label={t('organize.protect')}>
           <RibbonButton id="document-security" title={t('organize.securityTitle')} icon={securityIcon} label={t('organize.security')}
             disabled={noPdf()} onClick={() => showSecurityDialog()} />
+          <RibbonButton id="permanent-redaction" title="Kalıcı Redaksiyon (Hassas verileri kalıcı olarak sil)" icon={redactIcon} label="Redaksiyon"
+            disabled={noPdf() || isPdfAReadOnly()} onClick={() => openDialog('redaction', {})} />
         </RibbonGroup>
       </AdaptiveGroups>
     </div>

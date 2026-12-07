@@ -674,7 +674,7 @@ export function updateTabBar() {
  */
 export function updateWindowTitle() {
   const doc = getActiveDocument();
-  const baseTitle = `Open PDF Studio v${appVersion()}`;
+  const baseTitle = 'PDF Editor';
 
   // Update document.title (browser/OS window title)
   if (doc) {
