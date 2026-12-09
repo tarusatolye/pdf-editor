@@ -23,8 +23,9 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 5px;
-  cursor: default;
+  width: 4px;
+  background: var(--theme-panel-resize);
+  cursor: col-resize;
   z-index: 2;
 }
 .sp-resize-handle:hover,

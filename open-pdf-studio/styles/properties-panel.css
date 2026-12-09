@@ -29,7 +29,7 @@
    linkerpaneel, .panel-resize-handle in layout.css). */
 .properties-panel-outer > .properties-resize-handle {
   position: absolute;
-  cursor: default;
+  cursor: col-resize;
   left: 0;
   top: 0;
   bottom: 0;
