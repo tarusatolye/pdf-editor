@@ -40,9 +40,10 @@ test('the profile window is registered, loaded on first use, and a movable base 
 });
 
 test('the application menu and the Preferences window open it', () => {
-  const menu = source('../solid/components/app-menu/AppMenu.jsx');
-  assert.match(menu, /id="menu-export-profile"[^\n]*openDialog\('profile', \{ mode: 'export' \}\)/);
-  assert.match(menu, /id="menu-import-profile"[^\n]*openDialog\('profile', \{ mode: 'import' \}\)/);
+  const exportPanel = source('../solid/components/app-menu/ExportPanel.jsx');
+  const importPanel = source('../solid/components/app-menu/ImportPanel.jsx');
+  assert.match(exportPanel, /id="export-profile"[^\n]*openDialog\('profile', \{ mode: 'export' \}\)/);
+  assert.match(importPanel, /id="import-profile"[^\n]*openDialog\('profile', \{ mode: 'import' \}\)/);
   const general = source('../solid/components/preferences/GeneralTab.jsx');
   assert.match(general, /id="pref-profile-export"\s+onClick=\{\(\) => openDialog\('profile', \{ mode: 'export' \}\)\}/);
   assert.match(general, /id="pref-profile-import"\s+onClick=\{\(\) => openDialog\('profile', \{ mode: 'import' \}\)\}/);

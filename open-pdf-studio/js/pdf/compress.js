@@ -149,7 +149,7 @@ export async function compressPDF({ level = 'medium', dpi, quality } = {}) {
  * De bytes zoals opslaan ze zou schrijven: met de annotaties uit de app als het
  * document gewijzigd is, anders de bytes zoals ze geladen zijn.
  */
-async function currentDocumentBytes(doc) {
+export async function currentDocumentBytes(doc) {
   if (doc.modified) {
     const { bouwAnnotatieDocument } = await import('./saver.js');
     const { pdfDocLib } = await bouwAnnotatieDocument(doc);

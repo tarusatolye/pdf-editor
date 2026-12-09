@@ -1048,3 +1048,7 @@ js/help/feedback-contact.test.mjs
 js/pdf/weergave-geschiedenis.test.mjs
 js/annotations/spline-krommen.test.mjs
 js/annotations/hoekgrepen-verhouding.test.mjs
+js/pdf/optimize.test.mjs
+js/pdf/optimize-ayarlar.test.mjs
+js/pdf/optimize-resim-rust.test.mjs
+js/bim/mahal-kurallari.test.mjs

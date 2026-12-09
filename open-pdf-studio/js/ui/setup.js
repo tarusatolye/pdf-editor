@@ -12,7 +12,7 @@ import { installeerScrollPanVangnet } from '../tools/pan-handler.js';
 import { loadPDFIfNeeded, isPdfAReadOnly } from '../pdf/loader.js';
 import { cacheWebFile, isTauri } from '../core/platform.js';
 import { openGesleepteBestanden } from './setup/gesleept-bestand.js';
-import { createTab } from './chrome/tabs.js';
+import { createTab, switchToTab } from './chrome/tabs.js';
 import { addImageFromFile } from '../annotations/image-drop.js';
 import { maxPaneelBreedte } from './panels/miniatuur-maat.js';
 import { bewaarLayoutVoorkeur } from '../core/layout-voorkeur.js';
@@ -119,6 +119,9 @@ function setupTauriDragDrop() {
         if (ext === '.pdf') {
           const { index } = createTab(filePath);
           await loadPDFIfNeeded(filePath, index);
+          // Bırakılan dosya öne gelmeli; sekme değişimi bir nedenle
+          // atlandıysa (ör. bölünmüş görünüm) yeniden dene.
+          if (state.activeDocumentIndex !== index) switchToTab(index);
         } else if (ext === '.dwf' || ext === '.dwfx') {
           // Een DWF/DWFx wordt een nieuw PDF-document (#1367).
           const { openDwfBestand } = await import('../pdf/dwfx/dwf-openen.js');

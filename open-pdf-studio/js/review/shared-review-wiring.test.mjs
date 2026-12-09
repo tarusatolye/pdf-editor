@@ -62,7 +62,7 @@ test('menu item, lazy dialog, compact Windows-style CSS', () => {
   const host = bron('js/solid/components/DialogHost.jsx');
   assert.match(host, /const SharedReviewDialog = lazy\(\(\) => import\('\.\/dialogs\/SharedReviewDialog\.jsx'\)\)/);
   assert.match(host, /'shared-review': SharedReviewDialog/);
-  assert.match(bron('js/solid/components/app-menu/AppMenu.jsx'), /label=\{t\('sharedReview'\)\} onClick=\{\(\) => actionAndClose\(\(\) => openDialog\('shared-review'\)\)\}/);
+  assert.match(bron('js/solid/components/app-menu/ToolsPanel.jsx'), /id="tools-shared-review" onClick=\{\(\) => \{ closeAppMenu\(\); openDialog\('shared-review'\); \}\}/);
   const css = bron('styles/dialogs.css');
   const eigen = css.slice(css.indexOf('/* Gedeelde beoordeling via een map (#237). */'));
   assert.ok(eigen.includes('.shared-review-dialog'));

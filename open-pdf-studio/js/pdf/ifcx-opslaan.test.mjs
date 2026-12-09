@@ -28,6 +28,5 @@ test('the save button, the File menu and File > Export all start the same export
   const lees = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
   assert.match(lees('../solid/components/TitleBar.jsx'), /opslaanAlsIfcx/);
   assert.match(lees('../solid/components/SaveSplitButton.jsx'), /onSaveAsIfcx/);
-  assert.match(lees('../solid/components/app-menu/AppMenu.jsx'), /menu-save-as-ifcx/);
   assert.match(lees('../solid/components/app-menu/ExportPanel.jsx'), /opslaanAlsIfcx/);
 });

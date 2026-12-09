@@ -42,11 +42,14 @@ test('the new File menu items sit in the document group with their own icons', (
   const menu = source('./app-menu/AppMenu.jsx');
   const items = menu.slice(menu.indexOf('<div class="app-menu-items">'));
   const at = (label) => items.indexOf(`label={t('${label}')}`);
+  // The office tools sit behind one "Document tools" entry (ToolsPanel).
+  assert.ok(at('documentTools') > at('docProperties'), 'Document tools after Document properties');
+  assert.ok(at('documentTools') < at('preferences'), 'Document tools before Preferences');
+  const tools = source('./app-menu/ToolsPanel.jsx');
   for (const label of ['workflows', 'drawingSets', 'sheetLinks', 'approvalRouting']) {
-    assert.ok(at(label) > at('docProperties'), `${label} after Document properties`);
-    assert.ok(at(label) < at('preferences'), `${label} before Preferences`);
+    assert.ok(tools.includes(`t('${label}')`), `${label} is in the Document tools panel`);
   }
-  assert.ok(at('new') < at('workflows'), 'New/Open/Save stay first');
+  assert.ok(at('new') < at('documentTools'), 'New/Open/Save stay first');
   assert.equal((items.match(/icon=\{ICONS\.docProperties\}/g) || []).length, 1, 'one docProperties icon');
 });
 

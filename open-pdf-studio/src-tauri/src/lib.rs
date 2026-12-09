@@ -33,6 +33,7 @@ pub mod mcp_signaal;
 pub mod mcp_tool_meta;
 pub mod monochroom;
 pub mod beeld;
+pub mod optimeer_beeld;
 pub mod verscherpen;
 pub mod symbool_zoeken;
 pub mod openaec_omgeving;
@@ -4035,6 +4036,8 @@ pub fn run(opts: StartupOpts) {
             monochroom::monochroom_beeld,
             beeld::beeld_rust_beschikbaar,
             beeld::png_naar_xobject,
+            optimeer_beeld::optimize_reencode_available,
+            optimeer_beeld::optimize_reencode_image,
             herstel::herstel_lees,
             herstel::herstel_lees_tekst,
             herstel::herstel_lijst,

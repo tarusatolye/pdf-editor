@@ -55,6 +55,8 @@ const ProtectPdfDialog = lazy(() => import('./dialogs/ProtectPdfDialog.jsx'));
 const OcrLanguageDialog = lazy(() => import('./dialogs/OcrLanguageDialog.jsx'));
 const ResizePagesDialog = lazy(() => import('./dialogs/ResizePagesDialog.jsx'));
 const CompressDialog = lazy(() => import('./dialogs/CompressDialog.jsx'));
+const OptimizeDialog = lazy(() => import('./dialogs/OptimizeDialog.jsx'));
+const MahalListesiDialog = lazy(() => import('./dialogs/MahalListesiDialog.jsx'));
 const PdfAEditDialog = lazy(() => import('./dialogs/PdfAEditDialog.jsx'));
 const PdfADialog = lazy(() => import('./dialogs/PdfADialog.jsx'));
 const RedactionDialog = lazy(() => import('./dialogs/RedactionDialog.jsx'));
@@ -168,6 +170,8 @@ const DIALOG_MAP = {
   'scan': ScanDialog,
   'resize-pages': ResizePagesDialog,
   'compress': CompressDialog,
+  'optimize': OptimizeDialog,
+  'mahal-listesi': MahalListesiDialog,
   'pdfa': PdfADialog,
   'pdfa-edit': PdfAEditDialog,
   'screenshot': ScreenshotDialog,

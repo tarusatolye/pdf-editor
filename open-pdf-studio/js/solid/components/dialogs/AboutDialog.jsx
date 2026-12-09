@@ -1,7 +1,8 @@
-import { createSignal, onMount } from 'solid-js';
+import { createSignal, onMount, Show } from 'solid-js';
 import Dialog from '../Dialog.jsx';
 import { closeDialog } from '../../stores/dialogStore.js';
-import { getAppVersion } from '../../../core/platform.js';
+import { getAppVersion, isTauri } from '../../../core/platform.js';
+import { openVirusscannerMelding } from '../../../help/virusscanner-melding.js';
 import { openExtern } from '../../../core/extern-openen.js';
 import { useTranslation } from '../../../i18n/useTranslation.js';
 import appIcoon from '/icon.png';
@@ -82,6 +83,14 @@ export default function AboutDialog() {
             </svg>
             {t('aboutPanel.contact')}
           </a>
+          <Show when={isTauri()}>
+            <a href="#" id="about-virus-warning" class="bs-about-link" onClick={(e) => { e.preventDefault(); closeDialog('about'); openVirusscannerMelding(); }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/>
+              </svg>
+              {t('dialogs:virusNotice.menu')}
+            </a>
+          </Show>
           <a href="#" class="bs-about-link" onClick={(e) => { e.preventDefault(); import('../../../ui/chrome/updater.js').then((m) => m.checkForUpdates(false)); }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="23 4 23 10 17 10"/>

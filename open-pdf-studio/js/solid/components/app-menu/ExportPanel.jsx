@@ -349,6 +349,32 @@ export default function ExportPanel() {
           </div>
         </div>
 
+        <div class="bs-export-card" id="export-pdfa" onClick={() => { closeAppMenu(); openDialog('pdfa'); }}>
+          <div class="bs-export-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M8 13h8M8 17h5"/>
+            </svg>
+          </div>
+          <div class="bs-export-card-info">
+            <h3>{t('pdfa')}</h3>
+          </div>
+        </div>
+
+        <div class="bs-export-card" id="export-profile" onClick={() => { closeAppMenu(); openDialog('profile', { mode: 'export' }); }}>
+          <div class="bs-export-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M12 11v6M9 14l3-3 3 3"/>
+            </svg>
+          </div>
+          <div class="bs-export-card-info">
+            <h3>{t('exportProfile')}</h3>
+          </div>
+        </div>
+
         <div class="bs-export-card" onClick={handleExportIfcx}>
           <div class="bs-export-card-icon">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">

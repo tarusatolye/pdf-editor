@@ -6,11 +6,11 @@ import { openDialog } from '../../stores/dialogStore.js';
 const ImportPanel = lazy(() => import('./ImportPanel.jsx'));
 const ExportPanel = lazy(() => import('./ExportPanel.jsx'));
 const OpenPanel = lazy(() => import('./OpenPanel.jsx'));
+const ToolsPanel = lazy(() => import('./ToolsPanel.jsx'));
 import { openPDFFile } from '../../../pdf/loader.js';
 import { savePDF, savePDFAs } from '../../../pdf/save-commands.js';
-import { ifcxOpslaanLabel, opslaanAlsIfcx } from '../../../pdf/ifcx-opslaan.js';
 import { showPreferencesDialog } from '../../../core/preferences.js';
-import { showDocPropertiesDialog, showNewDocDialog, selectPrintArea, showPrintDialog } from '../../../ui/chrome/dialogs.js';
+import { showDocPropertiesDialog, showNewDocDialog, showPrintDialog } from '../../../ui/chrome/dialogs.js';
 import { hasUnsavedChanges, getUnsavedDocumentNames } from '../../../ui/chrome/tabs.js';
 import { closeWindow, isTauri } from '../../../core/platform.js';
 import { meldSchoonAfsluiten } from '../../../herstel/haken.js';
@@ -20,7 +20,6 @@ import i18next from '../../../i18n/config.js';
 import { state } from '../../../core/state.js';
 import { persistAllReaderPositions } from '../../../pdf/reader-mode-view.js';
 import { useTranslation } from '../../../i18n/useTranslation.js';
-import { openVirusscannerMelding } from '../../../help/virusscanner-melding.js';
 import {
   annotationsListIcon, annotationLayersIcon, facingPagesIcon, stampIcon,
 } from '../../data/ribbonIcons.js';
@@ -153,12 +152,8 @@ export default function AppMenu() {
             {/* Alleen-lezen van de site (een oudere versie, #712): opslaan staat uit, Opslaan als (een download) niet. */}
             <MenuItem icon={ICONS.save} label={t('save')} shortcut={sneltoetsVoor('file.save')} disabled={state.documents[state.activeDocumentIndex]?.hostAlleenLezen === true} onClick={() => actionAndClose(savePDF)} />
             <MenuItem icon={ICONS.saveAs} label={t('saveAs')} shortcut={sneltoetsVoor('file.saveAs')} onClick={() => actionAndClose(savePDFAs)} />
-            <MenuItem id="menu-save-as-ifcx" icon={ICONS.saveAs} label={ifcxOpslaanLabel(t('saveAs'))} disabled={!state.documents[state.activeDocumentIndex]} onClick={() => actionAndClose(opslaanAlsIfcx)} />
-            <MenuItem id="menu-pdfa" icon={ICONS.pdfa} label={t('pdfa')} disabled={!state.documents[state.activeDocumentIndex]} onClick={() => actionAndClose(() => openDialog('pdfa'))} />
+            <MenuItem id="menu-save-optimized" icon={ICONS.saveAs} label={t('saveOptimized')} disabled={!state.documents[state.activeDocumentIndex]?.pdfDoc} onClick={() => actionAndClose(() => openDialog('optimize'))} />
             <MenuItem id="menu-print" icon={ICONS.print} label={t('print')} shortcut={sneltoetsVoor('file.print')} onClick={() => actionAndClose(showPrintDialog)} />
-            <Show when={isTauri()}><MenuItem id="menu-print-area" icon={ICONS.print} label={t('dialogs:print.selectArea')} disabled={!state.documents[state.activeDocumentIndex]?.pdfDoc} onClick={() => actionAndClose(selectPrintArea)} /></Show>
-            <Divider />
-            <MenuItem icon={ICONS.annotateScreenshot} label={t('annotateScreenshot')} onClick={() => actionAndClose(() => import('../../../tools/screenshot-annotate.js').then((m) => m.annotateClipboardScreenshot()))} />
             <Divider />
             <MenuItem icon={ICONS.import} label={t('import')} active={getActivePanel() === 'import'} onClick={() => setActivePanel('import')} />
             <MenuItem icon={ICONS.export} label={t('export')} active={getActivePanel() === 'export'} onClick={() => setActivePanel('export')} />
@@ -166,26 +161,16 @@ export default function AppMenu() {
             <MenuItem id="menu-extensions" icon={ICONS.extensions} label={t('extensions')} onClick={() => { closeAppMenu(); openDialog('extensions'); }} />
             <Divider />
             <MenuItem icon={ICONS.docProperties} label={t('docProperties')} shortcut={sneltoetsVoor('file.properties')} onClick={() => actionAndClose(showDocPropertiesDialog)} />
-            <MenuItem icon={ICONS.workflows} label={t('workflows')} onClick={() => actionAndClose(() => openDialog('document-workflows'))} />
-            <MenuItem icon={ICONS.drawingSets} label={t('drawingSets')} onClick={() => actionAndClose(() => openDialog('drawing-sets'))} />
-            <MenuItem icon={ICONS.sheetLinks} label={t('sheetLinks')} onClick={() => actionAndClose(() => openDialog('sheet-links'))} />
-            <MenuItem icon={ICONS.approvalRouting} label={t('approvalRouting')} onClick={() => actionAndClose(() => openDialog('approval-routing'))} />
-            <MenuItem icon={ICONS.sharedReview} label={t('sharedReview')} onClick={() => actionAndClose(() => openDialog('shared-review'))} />
-            <Show when={isTauri()}><MenuItem icon={ICONS.sharedReview} label={t('dialogs:centralReview.title')} onClick={() => actionAndClose(() => openDialog('central-review'))} /></Show>
+            <MenuItem id="menu-tools" icon={ICONS.workflows} label={t('documentTools')} active={getActivePanel() === 'tools'} onClick={() => setActivePanel('tools')} />
             {/* Niet-opgeslagen werk dat nog bewaard is: hier terug te vinden nadat het venster is uitgesteld. */}
             <Show when={herstelAanbod().length > 0}>
               <MenuItem id="menu-recover-unsaved" icon={ICONS.about} label={t('dialogs:recovery.menu', { count: herstelAanbod().length })} onClick={() => actionAndClose(toonHerstelVenster)} />
             </Show>
             <Divider />
             <MenuItem icon={ICONS.preferences} label={t('preferences')} shortcut={sneltoetsVoor('app.preferences')} onClick={() => actionAndClose(showPreferencesDialog)} />
-            {/* User profile (#1358): settings, tool sets, layout and shortcuts in one file. */}
-            <MenuItem id="menu-export-profile" icon={ICONS.export} label={t('exportProfile')} onClick={() => actionAndClose(() => openDialog('profile', { mode: 'export' }))} />
-            <MenuItem id="menu-import-profile" icon={ICONS.import} label={t('importProfile')} onClick={() => actionAndClose(() => openDialog('profile', { mode: 'import' }))} />
             <Divider />
             <MenuItem icon={ICONS.about} label={t('about')} onClick={() => actionAndClose(() => openDialog('about'))} />
             <MenuItem id="menu-whats-new" icon={ICONS.about} label={t('whatsNew.title')} onClick={() => actionAndClose(() => import('../../../help/whats-new-trigger.js').then(m => m.openWhatsNewManual()))} />
-            {/* Alleen in de app: de webversie heeft geen installatieprogramma (#761). */}
-            <Show when={isTauri()}><MenuItem id="menu-virus-warning" icon={ICONS.about} label={t('dialogs:virusNotice.menu')} onClick={() => actionAndClose(openVirusscannerMelding)} /></Show>
             <Divider />
             {/* Alle tabbladen sluiten (#1156): de app blijft open. */}
             <MenuItem id="menu-close-all" icon={ICONS.closeAll} label={t('closeAll')} shortcut={sneltoetsVoor('file.closeAll')} disabled={!kanAllesSluiten({ aantalTabItems: state.documents.length, vergelijkActief: compareActive() })} onClick={() => actionAndClose(() => import('../../../ui/chrome/tabs-sluiten.js').then((m) => m.sluitAlleTabs()).catch((e) => console.warn('[tabs] alles sluiten mislukt:', e)))} />
@@ -202,6 +187,9 @@ export default function AppMenu() {
             </Match>
             <Match when={getActivePanel() === 'export'}>
               <ExportPanel />
+            </Match>
+            <Match when={getActivePanel() === 'tools'}>
+              <ToolsPanel />
             </Match>
           </Switch>
         </div>

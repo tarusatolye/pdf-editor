@@ -116,8 +116,8 @@ test('later te openen via Help en het app-menu, alleen in de app', () => {
   const help = bron('../solid/components/ribbon/HelpTab.jsx');
   assert.match(help, /\{isTauri\(\) && \(\s*<RibbonButton\s+id="ribbon-virus-warning"/);
   assert.match(help, /onClick=\{\(\) => openVirusscannerMelding\(\)\}/);
-  const menu = bron('../solid/components/app-menu/AppMenu.jsx');
-  assert.match(menu, /<Show when=\{isTauri\(\)\}><MenuItem id="menu-virus-warning"[^\n]*actionAndClose\(openVirusscannerMelding\)/);
+  const about = bron('../solid/components/dialogs/AboutDialog.jsx');
+  assert.match(about, /<Show when=\{isTauri\(\)\}>\s*<a [^>]*id="about-virus-warning"[^\n]*openVirusscannerMelding\(\)/);
 });
 
 test('beide talen hebben de teksten, niet leeg', () => {

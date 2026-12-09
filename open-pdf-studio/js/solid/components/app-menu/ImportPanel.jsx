@@ -77,6 +77,32 @@ export default function ImportPanel() {
             <p>{t('importPanel.importBcfDesc')}</p>
           </div>
         </div>
+
+        <div class="bs-export-card" id="import-profile" onClick={() => { closeAppMenu(); openDialog('profile', { mode: 'import' }); }}>
+          <div class="bs-export-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M12 17v-6M9 14l3 3 3-3"/>
+            </svg>
+          </div>
+          <div class="bs-export-card-info">
+            <h3>{t('importProfile')}</h3>
+          </div>
+        </div>
+
+        <div class="bs-export-card" id="import-screenshot" onClick={() => { closeAppMenu(); import('../../../tools/screenshot-annotate.js').then((m) => m.annotateClipboardScreenshot()); }}>
+          <div class="bs-export-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M8 14l2-2 2 2 3-3 1 1"/>
+            </svg>
+          </div>
+          <div class="bs-export-card-info">
+            <h3>{t('annotateScreenshot')}</h3>
+          </div>
+        </div>
       </div>
     </div>
   );
