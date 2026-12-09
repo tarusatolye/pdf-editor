@@ -174,8 +174,8 @@
 }
 
 .open-panel-nav-item.active {
-  background: #cde6fc;
-  color: #000;
+  background: var(--theme-app-menu-item-hover);
+  color: var(--theme-app-menu-item-hover-text);
 }
 
 .open-panel-nav-item svg {
@@ -184,7 +184,7 @@
 }
 
 .open-panel-nav-item.active svg {
-  stroke: #000;
+  stroke: var(--theme-accent);
 }
 
 /* Right content area */
@@ -625,17 +625,3 @@
   padding: 4px 8px;
 }
 
-/* Nog niet beschikbaar ("Binnenkort"): grijs, zonder hover. */
-.app-menu-item.app-menu-item-binnenkort,
-.app-menu-item.app-menu-item-binnenkort:hover {
-  color: var(--theme-text-secondary, #dc2626);
-  background: transparent;
-}
-
-.app-menu-item.app-menu-item-binnenkort .app-menu-item-icon {
-  opacity: 0.45;
-}
-
-.app-menu-item.app-menu-item-binnenkort .app-menu-item-shortcut {
-  font-style: italic;
-}

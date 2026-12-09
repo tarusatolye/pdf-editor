@@ -24,11 +24,11 @@ FONTS = Path("C:/Windows/Fonts")
 
 # Brand colours, from styles/themes.css (default theme).
 DARK = (0x36, 0x36, 0x3E)  # --theme-bg
-ACCENT = (0xD9, 0x77, 0x06)  # --theme-accent
+ACCENT = (0xE0, 0x1B, 0x34)  # the red of the app icon
 WHITE = (0xFF, 0xFF, 0xFF)
 MUTED = (0xB4, 0xB4, 0xBA)
 
-PRODUCT = "Open PDF Studio"
+PRODUCT = "tPDF"
 
 # DPI -> (sidebar width, sidebar height, header width, header height) in px.
 SIZES = {
@@ -87,7 +87,7 @@ def sidebar(dpi, width, height):
     )
 
     y += rule_h + gap_tag
-    tag = "OpenAEC Foundation"
+    tag = "Tarus"
     w = text_width(draw, tag, tag_font)
     draw.text(((width - w) / 2, y), tag, font=tag_font, fill=MUTED)
     return img

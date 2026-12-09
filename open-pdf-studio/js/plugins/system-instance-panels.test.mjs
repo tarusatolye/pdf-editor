@@ -520,7 +520,7 @@ test('MCP: eigenschappen lezen en toepassen, een projectsysteem kiezen en labels
 
 // ─── Aansluiting ───────────────────────────────────────────────────────────
 
-test('het paneel hangt onder de native secties en de teksten staan in alle 40 talen', () => {
+test('het paneel hangt onder de native secties en de teksten staan in beide talen', () => {
   const paneel = lees('../solid/components/properties-panel/PropertiesPanel.jsx');
   assert.ok(paneel.indexOf('<ScopedInstancePanels />') > paneel.indexOf('<CustomPluginPanel />'));
   assert.ok(paneel.indexOf('<ScopedInstancePanels />') < paneel.indexOf('<ActionsSection />'));
@@ -536,7 +536,7 @@ test('het paneel hangt onder de native secties en de teksten staan in alle 40 ta
   assert.match(blok.slice(0, blok.indexOf('}')), /border-radius: 0;/);
   const map = new URL('../i18n/locales/', import.meta.url);
   const talen = readdirSync(map).filter((d) => !d.includes('.'));
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const p = JSON.parse(readFileSync(new URL(`${taal}/properties.json`, map), 'utf8'));
     const c = JSON.parse(readFileSync(new URL(`${taal}/common.json`, map), 'utf8'));

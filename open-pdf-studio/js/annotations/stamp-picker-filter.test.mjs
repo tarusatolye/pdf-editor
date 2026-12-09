@@ -172,10 +172,10 @@ test('voorkeur: standaard uit, in het type en als vinkje in Voorkeuren', () => {
   assert.match(tab, /t\('annotations\.hideBuiltInStampsHint'\)/);
 });
 
-test('teksten in alle talen, nl en en echt vertaald', () => {
+test('teksten in beide talen, tr en en echt vertaald', () => {
   const LOCALES = new URL('js/i18n/locales/', APP);
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const tekst = (taal) => {
     const p = JSON.parse(readFileSync(new URL(`${taal}/preferences.json`, LOCALES), 'utf8'));
     const d = JSON.parse(readFileSync(new URL(`${taal}/dialogs.json`, LOCALES), 'utf8'));
@@ -190,5 +190,5 @@ test('teksten in alle talen, nl en en echt vertaald', () => {
     for (const s of t) assert.ok(typeof s === 'string' && s.trim(), `${taal}: lege tekst`);
     if (taal !== 'en') assert.notEqual(t[2], en[2], `${taal}: hint is Engels`);
   }
-  assert.equal(tekst('nl')[1], 'Ingebouwde stempels verbergen als ik eigen stempels heb');
+  assert.equal(tekst('tr')[1], 'Kendi damgalarım varken yerleşik damgaları gizle');
 });

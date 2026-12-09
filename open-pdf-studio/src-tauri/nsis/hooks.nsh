@@ -57,6 +57,46 @@ Var VPrinterState
   Delete "$PLUGINSDIR\${_FILE}"
 !macroend
 
+; The app was installed as "PDF Editor" before it became tPDF. The install
+; folder and the uninstall entry follow the product name, so the old copy is
+; removed here; otherwise both would stay. Settings are kept (a silent
+; uninstall never deletes app data), and so is the virtual printer.
+!define OPDS_OLD_UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\PDF Editor"
+
+!macro OPDS_REMOVE_OLD_PRODUCT
+  Push $R8
+  Push $R9
+  ReadRegStr $R9 HKLM "${OPDS_OLD_UNINSTKEY}" "UninstallString"
+  ${If} $R9 != ""
+    ; UninstallString is the quoted path of uninstall.exe.
+    StrCpy $R8 $R9 1
+    ${If} $R8 == '"'
+      StrCpy $R9 $R9 -1 1
+    ${EndIf}
+    ${If} ${FileExists} "$R9"
+      ${GetParent} "$R9" $R8
+      ; A silent install shows no options page: keep what the old copy had.
+      ${If} ${Silent}
+        ReadRegStr $0 SHCTX "Software\Classes\.pdf" ""
+        ${If} $0 == "OpenPDFStudio.pdf"
+          StrCpy $AssocPDFState ${BST_CHECKED}
+        ${EndIf}
+        ${If} ${FileExists} "$DESKTOP\PDF Editor.lnk"
+          StrCpy $DesktopShortcutState ${BST_CHECKED}
+        ${EndIf}
+      ${EndIf}
+      DetailPrint "Removing the previous installation (PDF Editor)..."
+      ExecWait '"$R9" /S /KEEPPRINTER _?=$R8'
+      ; _?= makes ExecWait wait, but leaves the uninstaller itself behind.
+      Delete "$R9"
+      RMDir "$R8"
+      SetOutPath $INSTDIR
+    ${EndIf}
+  ${EndIf}
+  Pop $R9
+  Pop $R8
+!macroend
+
 ; ============================================================
 ; File Explorer thumbnails (#605)
 ;
@@ -140,6 +180,7 @@ Var VPrinterState
 
 !macro NSIS_HOOK_PREINSTALL
   !insertmacro OPDS_THUMB_MOVE_ASIDE
+  !insertmacro OPDS_REMOVE_OLD_PRODUCT
 !macroend
 
 ; ============================================================
@@ -225,6 +266,13 @@ Var VPrinterState
 ; Post-install: apply file association, shortcut, and virtual printer
 ; ============================================================
 !macro NSIS_HOOK_POSTINSTALL
+
+  ; Frames and title block with the former project's branding: no longer shipped.
+  Delete "$INSTDIR\kaders\detailblad_a3_liggend.pdf"
+  Delete "$INSTDIR\kaders\detailblad_a4_liggend.pdf"
+  Delete "$INSTDIR\kaders\voorblad_a3_liggend.pdf"
+  Delete "$INSTDIR\onderhoeken\openaec.pdf"
+  RMDir "$INSTDIR\onderhoeken"
 
   ; --- File Explorer right-click: Combine / Convert to PDF (#945) ---
   DetailPrint "Adding Combine / Convert to PDF to the File Explorer menu..."

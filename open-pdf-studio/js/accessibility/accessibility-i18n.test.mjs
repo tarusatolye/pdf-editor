@@ -39,9 +39,9 @@ const blocks = (locale) => ({
 const SAME = new Set(['tagsPanel.role', 'readAloud.stop', 'readAloud.pause', 'view.readAloudPause',
   'view.tagsPanel', 'tagsPanel.annotationRef', 'accessibilityReport.page', 'readAloud.page', 'readAloud.online']);
 
-test('all 40 locales have the texts of the English, none empty, same placeholders', () => {
+test('both locales have the texts of the English, none empty, same placeholders', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = blocks('en');
   for (const locale of locales) {
     const b = blocks(locale);

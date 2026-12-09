@@ -17,19 +17,19 @@ const lees = (pad) => fs.readFileSync(new URL(pad, import.meta.url), 'utf8');
 const TALEN = [...lees('../i18n/config.js').matchAll(/\{ code: '([a-z]+)'/g)].map((m) => m[1]).filter((c) => c !== 'auto');
 
 test('de talen van het contract bestaan in de app', () => {
-  assert.ok(TALEN.length > 30, 'talen gelezen');
-  for (const taal of ['nl', 'en', 'de', 'fr', 'es', 'tr']) assert.equal(taalUitHost(taal, TALEN), taal);
+  assert.ok(TALEN.length > 1, 'talen gelezen');
+  for (const taal of ['tr', 'en']) assert.equal(taalUitHost(taal, TALEN), taal);
 });
 
 test('taal: regio en hoofdletters weg, onbekend genegeerd', () => {
-  assert.equal(taalUitHost('nl-NL', TALEN), 'nl');
+  assert.equal(taalUitHost('tr-TR', TALEN), 'tr');
   assert.equal(taalUitHost(' EN_us ', TALEN), 'en');
   assert.equal(taalUitHost('xx', TALEN), null);
   assert.equal(taalUitHost('auto', TALEN), null);
   assert.equal(taalUitHost('', TALEN), null);
   assert.equal(taalUitHost('javascript:alert(1)', TALEN), null);
   assert.equal(taalUitHost(42, TALEN), null);
-  assert.equal(taalUitHost('nl', undefined), null);
+  assert.equal(taalUitHost('tr', undefined), null);
 });
 
 test('thema: light en dark naar de thema-ids van de app, de rest genegeerd', () => {
@@ -45,21 +45,21 @@ test('thema: light en dark naar de thema-ids van de app, de rest genegeerd', () 
 });
 
 test('leesHostVoorkeuren: host eerst (taal/thema, of locale/theme), dan de hash; zonder host niets', () => {
-  assert.deepEqual(leesHostVoorkeuren({ host: { taal: 'nl', thema: 'dark' }, talen: TALEN }), { language: 'nl', theme: 'dark' });
-  assert.deepEqual(leesHostVoorkeuren({ host: { locale: 'de', theme: 'light' }, talen: TALEN }), { language: 'de', theme: 'light' });
-  assert.deepEqual(leesHostVoorkeuren({ host: {}, hash: '#app=pdf&taal=fr&thema=light', talen: TALEN }), { language: 'fr', theme: 'light' });
-  assert.deepEqual(leesHostVoorkeuren({ host: { taal: 'tr' }, hash: '#taal=fr&thema=dark', talen: TALEN }), { language: 'tr', theme: 'dark' });
+  assert.deepEqual(leesHostVoorkeuren({ host: { taal: 'tr', thema: 'dark' }, talen: TALEN }), { language: 'tr', theme: 'dark' });
+  assert.deepEqual(leesHostVoorkeuren({ host: { locale: 'en', theme: 'light' }, talen: TALEN }), { language: 'en', theme: 'light' });
+  assert.deepEqual(leesHostVoorkeuren({ host: {}, hash: '#app=pdf&taal=en&thema=light', talen: TALEN }), { language: 'en', theme: 'light' });
+  assert.deepEqual(leesHostVoorkeuren({ host: { taal: 'tr' }, hash: '#taal=en&thema=dark', talen: TALEN }), { language: 'tr', theme: 'dark' });
   assert.deepEqual(leesHostVoorkeuren({ host: { taal: 'xx', thema: 'paars' }, talen: TALEN }), {});
-  assert.deepEqual(leesHostVoorkeuren({ host: null, hash: '#taal=nl&thema=dark', talen: TALEN }), {}, 'losse webversie: hash genegeerd');
+  assert.deepEqual(leesHostVoorkeuren({ host: null, hash: '#taal=tr&thema=dark', talen: TALEN }), {}, 'losse webversie: hash genegeerd');
 });
 
 test('neemHostVoorkeurenOver: alleen wat anders is, en meldt of er iets veranderde', () => {
   const v = { language: 'auto', theme: 'default', zoomDpi: 96 };
-  assert.equal(neemHostVoorkeurenOver(v, { language: 'nl', theme: 'dark' }), true);
-  assert.deepEqual(v, { language: 'nl', theme: 'dark', zoomDpi: 96 });
-  assert.equal(neemHostVoorkeurenOver(v, { language: 'nl', theme: 'dark' }), false);
+  assert.equal(neemHostVoorkeurenOver(v, { language: 'tr', theme: 'dark' }), true);
+  assert.deepEqual(v, { language: 'tr', theme: 'dark', zoomDpi: 96 });
+  assert.equal(neemHostVoorkeurenOver(v, { language: 'tr', theme: 'dark' }), false);
   assert.equal(neemHostVoorkeurenOver(v, {}), false);
-  assert.equal(neemHostVoorkeurenOver(null, { language: 'nl' }), false);
+  assert.equal(neemHostVoorkeurenOver(null, { language: 'tr' }), false);
 });
 
 function nepVenster({ host, hash = '' } = {}) {
@@ -70,37 +70,37 @@ function nepVenster({ host, hash = '' } = {}) {
 test('volgHostVoorkeuren: bij de start, bij openaec-host-preferences en bij een late host', () => {
   const prefs = { language: 'en', theme: 'default' };
   let toegepast = 0;
-  const venster = nepVenster({ host: { open() {}, save() {}, taal: 'nl', thema: 'dark' } });
+  const venster = nepVenster({ host: { open() {}, save() {}, taal: 'tr', thema: 'dark' } });
   const stop = volgHostVoorkeuren({ venster, talen: TALEN, voorkeuren: () => prefs, pasToe: () => { toegepast += 1; } });
-  assert.deepEqual(prefs, { language: 'nl', theme: 'dark' });
+  assert.deepEqual(prefs, { language: 'tr', theme: 'dark' });
   assert.equal(toegepast, 1);
 
   // Dezelfde host, nieuwe waarden.
-  venster.openaecHost.taal = 'de';
+  venster.openaecHost.taal = 'en';
   venster.openaecHost.thema = 'light';
   venster.dispatchEvent(new Event(HOST_VOORKEUREN_EVENT));
-  assert.deepEqual(prefs, { language: 'de', theme: 'light' });
+  assert.deepEqual(prefs, { language: 'en', theme: 'light' });
   assert.equal(toegepast, 2);
 
   // Een onbekende waarde laat staan wat er was; niets toe te passen.
   venster.openaecHost.thema = 'neon';
   venster.dispatchEvent(new Event(HOST_VOORKEUREN_EVENT));
-  assert.deepEqual(prefs, { language: 'de', theme: 'light' });
+  assert.deepEqual(prefs, { language: 'en', theme: 'light' });
   assert.equal(toegepast, 2);
 
   stop();
-  venster.openaecHost.taal = 'fr';
+  venster.openaecHost.taal = 'tr';
   venster.dispatchEvent(new Event(HOST_VOORKEUREN_EVENT));
-  assert.equal(prefs.language, 'de', 'na stop geen wijzigingen meer');
+  assert.equal(prefs.language, 'en', 'na stop geen wijzigingen meer');
 
   // Zonder host bij de start: niets; komt hij later (openaec-host-ready), dan wel.
   const later = { language: 'en', theme: 'default' };
-  const v2 = nepVenster({ hash: '#taal=es&thema=dark' });
+  const v2 = nepVenster({ hash: '#taal=tr&thema=dark' });
   volgHostVoorkeuren({ venster: v2, talen: TALEN, voorkeuren: () => later, pasToe: () => {} });
   assert.deepEqual(later, { language: 'en', theme: 'default' });
   v2.openaecHost = { open() {}, save() {} };
   v2.dispatchEvent(new Event(HOST_KLAAR_EVENT));
-  assert.deepEqual(later, { language: 'es', theme: 'dark' }, 'hash als terugval van de host');
+  assert.deepEqual(later, { language: 'tr', theme: 'dark' }, 'hash als terugval van de host');
 });
 
 test('volgHostVoorkeuren: een fout bij het toepassen breekt de app niet', () => {
@@ -109,13 +109,13 @@ test('volgHostVoorkeuren: een fout bij het toepassen breekt de app niet', () => 
   console.warn = () => {};
   try {
     assert.doesNotThrow(() => volgHostVoorkeuren({
-      venster: nepVenster({ host: { taal: 'nl' } }), talen: TALEN, voorkeuren: () => prefs,
+      venster: nepVenster({ host: { taal: 'tr' } }), talen: TALEN, voorkeuren: () => prefs,
       pasToe: () => { throw new Error('kapot'); },
     }));
   } finally {
     console.warn = waarschuw;
   }
-  assert.equal(prefs.language, 'nl');
+  assert.equal(prefs.language, 'tr');
   assert.doesNotThrow(() => volgHostVoorkeuren({ venster: null, talen: TALEN, voorkeuren: () => prefs, pasToe: () => {} })());
 });
 

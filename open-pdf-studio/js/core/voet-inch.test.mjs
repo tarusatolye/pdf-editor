@@ -81,7 +81,7 @@ test('measurement labels, the panel and the dialogs use it', () => {
   const prefs = bron('./constants.ts');
   assert.match(prefs, /imperialLengthFormat: 'decimal',/);
   assert.match(prefs, /imperialFractionPrecision: 16,/);
-  for (const taal of ['en', 'nl']) {
+  for (const taal of ['en', 'tr']) {
     const p = JSON.parse(bron(`../i18n/locales/${taal}/preferences.json`)).measurement;
     for (const k of ['units', 'unitSystem', 'unitSystemBoth', 'unitSystemMetric', 'unitSystemImperial',
       'imperialLengthFormat', 'imperialDecimal', 'imperialFeetInch', 'imperialFractionPrecision']) {

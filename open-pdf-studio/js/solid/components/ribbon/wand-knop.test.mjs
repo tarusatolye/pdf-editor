@@ -100,7 +100,7 @@ test('de knop heeft een eigen sneltoets, en de tooltip toont hem', () => {
 
 test('elke taal heeft de naam van de knop', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = JSON.parse(readFileSync(new URL('en/properties.json', LOCALES), 'utf8')).quantities.type.wall;
   for (const taal of talen) {
     const naam = JSON.parse(readFileSync(new URL(`${taal}/properties.json`, LOCALES), 'utf8')).quantities?.type?.wall;

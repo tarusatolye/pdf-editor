@@ -17,9 +17,9 @@ const losse = (taal) => ({
   statusbar: lees(taal, 'statusbar.json').tools?.pageLabelPick,
 });
 
-test('alle 40 talen hebben dezelfde paginalabel-sleutels als het Engels, geen lege', () => {
+test('beide talen hebben dezelfde paginalabel-sleutels als het Engels, geen lege', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = blok('en');
   assert.ok(Object.keys(en).length >= 12);
   for (const taal of talen) {

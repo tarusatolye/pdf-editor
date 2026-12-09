@@ -372,7 +372,7 @@ for (const deel of [1, 2, 3]) {
     assert.equal(info.Title, 'Bouwtekening');
     assert.equal(xmpWaarde(xml, 'dc:title'), 'Bouwtekening');
     assert.equal(xmpWaarde(xml, 'dc:creator'), 'Ontwerper');
-    assert.equal(xmpWaarde(xml, 'pdf:Producer'), 'Open PDF Studio');
+    assert.equal(xmpWaarde(xml, 'pdf:Producer'), 'tPDF');
     assert.equal(leesXmpDatum(xmpWaarde(xml, 'xmp:CreateDate')).getTime(), Date.UTC(2020, 0, 2, 3, 4, 5));
     // Bestands-ID en kop
     assert.equal(pdf.context.trailerInfo.ID.size(), 2);
@@ -547,7 +547,7 @@ test('alle talen hebben dezelfde PDF/A-teksten met dezelfde plaatshouders', () =
   const en = { dialogs: lees('en', 'dialogs').pdfa, statusbar: lees('en', 'statusbar'), appMenu: lees('en', 'appMenu') };
   const enPaden = new Map(paden(en.dialogs));
   const talen = fs.readdirSync(LOCALES).filter((x) => x !== 'en');
-  assert.ok(talen.length >= 39);
+  assert.deepEqual(talen, ['tr']);
   for (const taal of talen) {
     const d = lees(taal, 'dialogs').pdfa;
     assert.ok(d, `${taal}: geen pdfa-sectie`);

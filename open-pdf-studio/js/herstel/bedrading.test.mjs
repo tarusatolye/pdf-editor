@@ -72,7 +72,7 @@ test('vertalingen: elke taal heeft alle teksten van het herstelvenster', () => {
   const sleutels = Object.keys(en);
   assert.ok(sleutels.length >= 20);
   const talen = readdirSync(map);
-  assert.ok(talen.length >= 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const r = JSON.parse(readFileSync(path.join(map, taal, 'dialogs.json'), 'utf8')).recovery;
     assert.ok(r, `${taal}: geen recovery`);
@@ -82,9 +82,9 @@ test('vertalingen: elke taal heeft alle teksten van het herstelvenster', () => {
       for (const p of en[k].match(/\{\{\w+\}\}/g) || []) assert.ok(r[k].includes(p), `${taal}.${k} mist ${p}`);
     }
   }
-  const nl = JSON.parse(readFileSync(path.join(map, 'nl', 'dialogs.json'), 'utf8')).recovery;
-  assert.equal(nl.title, 'Niet-opgeslagen werk herstellen');
-  assert.equal(nl.open, 'Openen');
-  assert.equal(nl.deleteAll, 'Alles verwijderen');
-  assert.equal(nl.later, 'Later');
+  const tr = JSON.parse(readFileSync(path.join(map, 'tr', 'dialogs.json'), 'utf8')).recovery;
+  assert.equal(tr.title, 'Kaydedilmemiş çalışmayı kurtar');
+  assert.equal(tr.open, 'Aç');
+  assert.equal(tr.deleteAll, 'Tümünü sil');
+  assert.equal(tr.later, 'Daha sonra');
 });

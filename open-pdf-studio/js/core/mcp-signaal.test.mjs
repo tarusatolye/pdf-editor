@@ -95,7 +95,7 @@ const SLEUTELS = ['label', 'connected', 'idle', 'off', 'port', 'lastTool', 'noTo
 
 test('elke taal heeft de signaalteksten, met de invulplekken', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const d = JSON.parse(readFileSync(new URL(`${taal}/statusbar.json`, LOCALES), 'utf8')).mcpSignal;
     assert.deepEqual(Object.keys(d || {}).sort(), [...SLEUTELS].sort(), taal);

@@ -34,7 +34,7 @@ export default function GeneralTab(props) {
 
   const languageOptions = LANGUAGES.map(lang => ({
     value: lang.code,
-    label: lang.code === 'auto' ? 'Auto-detect' : `${lang.englishName} (${lang.name})`
+    label: lang.code === 'auto' ? t('general.autoDetect', { defaultValue: 'Auto-detect' }) : `${lang.englishName} (${lang.name})`
   }));
 
   const themeOptions = [

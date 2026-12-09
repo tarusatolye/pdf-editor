@@ -82,11 +82,6 @@ test('update-controle: geen controle en geen updatevenster', () => {
   assert.doesNotMatch(voor, /check\(\)|openDialog/);
 });
 
-test('vorige-versie: geen download', () => {
-  const voor = vraagtEerst(lees('../help/previous-version.js'), 'export async function installPreviousVersion', 'vorige-versie');
-  assert.doesNotMatch(voor, /fetchPreviousRelease|openExtern\(/);
-});
-
 test('standaard-app: de vraag gaat vóór het tonen', () => {
   const voor = vraagtEerst(lees('../solid/stores/defaultAppBarStore.js'), 'export async function showDefaultAppBar', 'standaard-app');
   assert.doesNotMatch(voor, /setVisible\(true\)/);
@@ -114,7 +109,7 @@ test('Rust leest OPENAEC_BEHEERD en geeft hem door', () => {
 test('de melding "centraal beheerd" staat in elke taal', () => {
   const LOCALES = new URL('../i18n/locales/', import.meta.url);
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = JSON.parse(readFileSync(new URL('en/ribbon.json', LOCALES), 'utf8')).help.updatesManaged;
   for (const taal of talen) {
     const v = JSON.parse(readFileSync(new URL(`${taal}/ribbon.json`, LOCALES), 'utf8')).help?.updatesManaged;

@@ -6,7 +6,7 @@ import { openDialog } from '../../stores/dialogStore.js';
 import { kalibratieVoor, zetKalibratie, wisKalibratie } from '../../../pdf/schermkalibratie.js';
 import PrefSelect from './PrefSelect.jsx';
 import PrefColorPicker from './PrefColorPicker.jsx';
-import { STANDAARD_ACHTERGROND, normaliseerAchtergrond } from '../../../pdf/pagina-achtergrond.js';
+import { themaAchtergrond, normaliseerAchtergrond } from '../../../pdf/pagina-achtergrond.js';
 import { PAGINA_INDELINGEN, normaliseerIndeling } from '../../../core/standaard-weergave.js';
 
 // Page sharpening levels 0-4 (render-sharpen.js), written out so every key
@@ -121,7 +121,7 @@ export default function PageDisplayTab(props) {
         <div class="pref-row">
           <label>{t('pageDisplay.backgroundColor')}</label>
           <span class="pref-inline-buttons" id="pref-page-background">
-            <PrefColorPicker value={() => p.pageBackgroundColor[0]() || STANDAARD_ACHTERGROND} setValue={(v) => p.pageBackgroundColor[1](normaliseerAchtergrond(v))} />
+            <PrefColorPicker value={() => p.pageBackgroundColor[0]() || themaAchtergrond()} setValue={(v) => p.pageBackgroundColor[1](normaliseerAchtergrond(v))} />
             <button class="pref-btn pref-btn-secondary" id="pref-page-background-default" disabled={!p.pageBackgroundColor[0]()} onClick={() => p.pageBackgroundColor[1]('')}>{t('pageDisplay.backgroundColorDefault')}</button>
           </span>
         </div>

@@ -44,7 +44,7 @@ pub fn maak(app: &tauri::AppHandle) -> tauri::Result<()> {
             }
             match WebviewWindowBuilder::new(&handle, POPUP_LABEL, WebviewUrl::External(url))
                 .window_features(features)
-                .title("Open PDF Studio")
+                .title("tPDF")
                 // No title bar: the page inside is a panel with its own bar, and
                 // moves the window by it.
                 .decorations(false)

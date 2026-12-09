@@ -5,8 +5,7 @@
 // zet de gegevensmappen om; hier staat alleen wat de frontend anders doet:
 //
 //  - bijwerken: niets installeren, maar naar de nieuwe zip verwijzen
-//    (ui/chrome/updater.js); "vorige versie" kiest ook de zip
-//    (help/previous-version.js);
+//    (ui/chrome/updater.js);
 //  - geen vraag of de app de standaard-PDF-app moet worden (main.js) en in de
 //    voorkeuren een uitleg in plaats van de knop (FileAssocTab.jsx);
 //  - Verkenner-miniaturen en de virtuele printer: niet beschikbaar, met een

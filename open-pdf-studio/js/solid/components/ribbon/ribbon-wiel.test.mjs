@@ -170,11 +170,11 @@ test('the ribbon listens to the wheel on its container, non-passive, and clicks 
 test('every language has its own text for the preference', () => {
   const LOCALES = new URL('../../../i18n/locales/', import.meta.url);
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const lees = (taal) => JSON.parse(readFileSync(new URL(`${taal}/preferences.json`, LOCALES), 'utf8'));
   const en = lees('en').behavior.ribbonWheelSwitchesTabs;
   assert.equal(en, 'Switch ribbon tabs with the mouse wheel');
-  assert.equal(lees('nl').behavior.ribbonWheelSwitchesTabs, 'Linttabbladen wisselen met het muiswiel');
+  assert.equal(lees('tr').behavior.ribbonWheelSwitchesTabs, 'Şerit sekmelerini fare tekerleğiyle değiştir');
   for (const taal of talen) {
     const raw = readFileSync(new URL(`${taal}/preferences.json`, LOCALES), 'utf8');
     assert.equal(raw.split('"ribbonWheelSwitchesTabs"').length - 1, 1, `${taal}: key occurs once`);

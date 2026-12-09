@@ -143,7 +143,7 @@ export const NL_CATEGORIES = [
     // constructieprofielen samen. De wand is ÉÉN object — materiaal en
     // dikte kies je daarna in het eigenschappenvenster.
     id: 'nl-ifc-bouw',
-    name: 'NL IFC Bouw',
+    name: 'IFC Bouw',
     // Meegeleverde groep: zonder deze vlag toonde de bibliotheek-instellingen
     // "+ Add Symbol"/Export/Remove die stilletjes niets deden — de handlers
     // werken alleen op preferences.customSymbolGroups (#339).
@@ -239,7 +239,7 @@ export const NL_CATEGORIES = [
     id: 'nl-elektra',
     // Zie nl-ifc-bouw hierboven (#339).
     builtin: true,
-    name: 'NL Elektra',
+    name: 'Elektra',
     color: 'var(--theme-text, #000000)',
     icon: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 1 3 9h4l-1 6 6-8H8z"/></svg>`,
     symbols: ELEKTRA_SYMBOLS,
@@ -250,7 +250,7 @@ export const NL_CATEGORIES = [
     // tekeningschaal (realSizeMm).
     id: 'nl-bouwplaats',
     builtin: true,
-    name: 'NL Bouwplaats',
+    name: 'Bouwplaats',
     industry: 'aec',
     country: 'nl',
     color: 'var(--theme-text, #000000)',
@@ -267,7 +267,7 @@ export const NL_CATEGORIES = [
     // boven; draaien met de draaigreep, maten in het eigenschappenpaneel.
     id: 'nl-sanitair',
     builtin: true,
-    name: 'NL Sanitair',
+    name: 'Sanitair',
     industry: 'aec',
     country: 'nl',
     color: 'var(--theme-text, #000000)',
@@ -284,7 +284,7 @@ export const NL_CATEGORIES = [
     // onderdelen erin (spoelbak, kookplaat, vaatwasser, koelkast, hoge kast).
     id: 'nl-keuken',
     builtin: true,
-    name: 'NL Keuken',
+    name: 'Keuken',
     industry: 'aec',
     country: 'nl',
     color: 'var(--theme-text, #000000)',

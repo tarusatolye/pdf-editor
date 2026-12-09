@@ -131,10 +131,10 @@ test('bedrading: opstartbalk, meldingsbalk, Voorkeuren en platform.js gebruiken 
   assert.match(lib, /async fn default_pdf_app_status\(\) -> standaard_app::StandaardAppStatus/);
 });
 
-test('alle 40 talen hebben de nieuwe meldingen, vertaald en met hun plaatshouders', () => {
+test('beide talen hebben de nieuwe meldingen, vertaald en met hun plaatshouders', () => {
   const map = new URL('../i18n/locales/', import.meta.url);
   const talen = readdirSync(map);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const fa = (taal) => JSON.parse(readFileSync(new URL(`${taal}/preferences.json`, map), 'utf8')).fileAssoc;
   const en = fa('en');
   const sleutels = ['chosenInSystemSettings', 'sandboxInstructions', 'xdgMimeMissing', 'linuxDone', 'linuxFailed'];

@@ -3,7 +3,8 @@
 // Met "sRGB — geen omzetting" moet de uitvoer byte voor byte gelijk blijven
 // aan wat de export vóór #422 schreef. De twee hashes hieronder zijn berekend
 // met de code van toen (enrichForPdfX uit pdfx-export.js, ongewijzigd
-// overgenomen) op precies deze vaste invoer, met een bevroren klok.
+// overgenomen) op precies deze vaste invoer, met een bevroren klok. Sinds de
+// naam tPDF zijn ze opnieuw berekend: alleen de /Producer verschilt.
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -39,14 +40,14 @@ const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 test('sRGB zonder omzetting: PDF/X-3 byte voor byte gelijk aan de export van vóór #422', async () => {
   const out = await buildPdfxBytes(await fixture(), { conformance: 'X-3', title: 'Vaste invoer' });
-  assert.equal(out.length, 2710);
-  assert.equal(sha(out), 'd6c3004f0fdd21a4e359e3139afdd36b3764eec4250d1cbcfa7b4801b74513a4');
+  assert.equal(out.length, 2666);
+  assert.equal(sha(out), '6b74701014718763f85499c170f229500a66f33b4927ddae2ead5461390c57da');
 });
 
 test('sRGB zonder omzetting: PDF/X-4 byte voor byte gelijk aan de export van vóór #422', async () => {
   const out = await buildPdfxBytes(await fixture(), { conformance: 'X-4', title: 'Vaste invoer' });
-  assert.equal(out.length, 2705);
-  assert.equal(sha(out), 'd27d4b0b19a27c4fabdb006213dc7184a199409befaa031e581fe7a1caa5de3f');
+  assert.equal(out.length, 2661);
+  assert.equal(sha(out), '7b2384c20a1da6bdfd40997a93228ae7a5517883a54a2a5c92d0008bc3a7fbf3');
 });
 
 test('met een CMYK-profiel: output-intent met N 4, de profielnaam en het profiel zelf', async () => {

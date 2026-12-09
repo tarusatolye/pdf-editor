@@ -419,10 +419,10 @@ test('de klikrouteerder staat vroeg in main.js, na de twee modules die per se ee
 
 const SLEUTELS = ['splitGroup', 'split', 'splitTitle', 'splitOptions', 'splitVertical', 'splitHorizontal', 'unsplit', 'splitSync', 'splitSyncTitle', 'splitDividerTitle'];
 
-test('alle 40 talen hebben de teksten van de gesplitste weergave, echt vertaald', () => {
+test('beide talen hebben de teksten van de gesplitste weergave, echt vertaald', () => {
   const LOCALES = join(JS, 'i18n/locales');
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = JSON.parse(readFileSync(join(LOCALES, 'en', 'ribbon.json'), 'utf8')).view;
   const gekopieerd = [];
   for (const taal of talen) {
@@ -458,7 +458,7 @@ test('twee documenten: sluiten van een tabblad vóór het actieve werkt eerst de
   assert.match(tabs, /const actiefVoorSluiten = getActiveDocument\(\);\s*\/\/ Remove the document\s*state\.documents\.splice\(index, 1\);/);
 });
 
-test('alle 40 talen hebben "Openen in gesplitste weergave" in het tabmenu', () => {
+test('beide talen hebben "Openen in gesplitste weergave" in het tabmenu', () => {
   const LOCALES = join(JS, 'i18n/locales');
   for (const taal of readdirSync(LOCALES)) {
     const tabs = JSON.parse(readFileSync(join(LOCALES, taal, 'common.json'), 'utf8')).tabs || {};

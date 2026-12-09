@@ -19,9 +19,9 @@ function lees(taal, deel = 'signatureVerification') {
 
 const plaatshouders = (tekst) => (String(tekst).match(/\{\{\w+\}\}/g) || []).sort();
 
-test('40 locales met identieke handtekeningsleutels en plaatshouders', () => {
+test('2 locales met identieke handtekeningsleutels en plaatshouders', () => {
   const talen = readdirSync(MAP);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = lees('en');
   assert.equal(Object.keys(en).length, 94);
   for (const taal of talen) {

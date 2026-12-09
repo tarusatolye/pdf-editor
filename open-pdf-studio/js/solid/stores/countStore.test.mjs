@@ -201,7 +201,7 @@ test('New count is one click in the ribbon, Enter while counting, and shown in t
     assert.match(lint.drawing.countNewStarted, /\{\{name\}\}/, `${taal}: countNewStarted names the group`);
     assert.ok(balkTekst.tools?.count && balkTekst.countGroupTip, `${taal}: statusbar count`);
   }
-  const nl = JSON.parse(readFileSync(new URL('nl/ribbon.json', locales), 'utf8')).drawing;
+  const tr = JSON.parse(readFileSync(new URL('tr/ribbon.json', locales), 'utf8')).drawing;
   const en = JSON.parse(readFileSync(new URL('en/ribbon.json', locales), 'utf8')).drawing;
-  for (const k of sleutels) assert.notEqual(nl[k], en[k], `nl is translated: ${k}`);
+  for (const k of sleutels) assert.notEqual(tr[k], en[k], `tr is translated: ${k}`);
 });

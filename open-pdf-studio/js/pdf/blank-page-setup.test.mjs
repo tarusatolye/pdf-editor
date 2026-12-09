@@ -131,7 +131,7 @@ test('every locale has the strings of the blank page setup', async () => {
     'insertPage.landscape', 'newDoc.customSize',
   ];
   const locales = fs.readdirSync(root);
-  assert.ok(locales.length >= 40);
+  assert.equal(locales.length, 2);
   for (const locale of locales) {
     const d = JSON.parse(fs.readFileSync(path.join(root, locale, 'dialogs.json'), 'utf8'));
     for (const k of keys) {
@@ -140,7 +140,7 @@ test('every locale has the strings of the blank page setup', async () => {
     }
   }
   const en = JSON.parse(fs.readFileSync(path.join(root, 'en', 'dialogs.json'), 'utf8')).pageOrganizer;
-  const nl = JSON.parse(fs.readFileSync(path.join(root, 'nl', 'dialogs.json'), 'utf8')).pageOrganizer;
+  const tr = JSON.parse(fs.readFileSync(path.join(root, 'tr', 'dialogs.json'), 'utf8')).pageOrganizer;
   assert.equal(en.sameAsAdjacent, 'Same as adjacent page');
-  assert.equal(nl.sameAsAdjacent, 'Zelfde als aangrenzende pagina');
+  assert.equal(tr.sameAsAdjacent, 'Bitişik sayfayla aynı');
 });

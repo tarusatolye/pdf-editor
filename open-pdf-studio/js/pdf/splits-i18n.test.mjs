@@ -24,9 +24,9 @@ const SAME_AS_ENGLISH = {
   ro: ['Folder:'],
 };
 
-test('alle 40 locales hebben dezelfde splitsteksten als het Engels, geen lege', () => {
+test('beide locales hebben dezelfde splitsteksten als het Engels, geen lege', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = splitBlock('en');
   assert.ok(Object.keys(en).length >= 30);
   for (const locale of locales) {

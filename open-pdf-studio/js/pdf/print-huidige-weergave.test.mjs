@@ -157,7 +157,7 @@ test('de dialoog biedt Huidige weergave aan en geeft de uitsneden aan beide doel
   const job = readFileSync(new URL('./print-job.js', import.meta.url), 'utf8');
   assert.match(job, /if \(uitsneden\?\.size && !vectorArea\) throw new Error\('current view prints page images'\)/);
   assert.match(job, /uitsnede \? uitsnedePxPerPt\(plaatsing, uitsnede\) : printPxPerPt\(plaatsing\)/);
-  for (const taal of ['en', 'nl']) {
+  for (const taal of ['en', 'tr']) {
     const t = JSON.parse(readFileSync(new URL(`../i18n/locales/${taal}/dialogs.json`, import.meta.url), 'utf8'));
     assert.ok(t.print.currentView && t.print.currentViewTitle, taal);
   }

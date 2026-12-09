@@ -75,6 +75,21 @@ export default function ExportPanel() {
     exportBcfToFile();
   };
 
+  const handleExportSvg = async () => {
+    if (!getActiveDocument()?.pdfDoc) { showMessage(tCommon('noDocumentOpen')); return; }
+    closeAppMenu();
+    const { exportCurrentPageAsSvg } = await import('../../../pdf/svg-export.js');
+    await exportCurrentPageAsSvg();
+  };
+
+  const handleExportIfcReport = async () => {
+    if (!getActiveDocument()?.pdfDoc) { showMessage(tCommon('noDocumentOpen')); return; }
+    if (uit('export-ifc')) { showMessage(meld(t('exportPanel.exportIfcReport'))); return; }
+    closeAppMenu();
+    const { exportIfcReport } = await import('../../../pdf/ifc-export.js');
+    exportIfcReport();
+  };
+
   // DXF/DWG (#400): eigen venster met lagen, gebied en schaal.
   const handleExportCad = () => {
     const doc = getActiveDocument();
@@ -303,6 +318,34 @@ export default function ExportPanel() {
           <div class="bs-export-card-info">
             <h3>{t('exportPanel.exportCad')}</h3>
             <p>{t('exportPanel.exportCadDesc')}</p>
+          </div>
+        </div>
+
+        <div class="bs-export-card" id="export-svg" onClick={handleExportSvg}>
+          <div class="bs-export-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M8 17l4-5 4 5"/>
+            </svg>
+          </div>
+          <div class="bs-export-card-info">
+            <h3>{t('exportPanel.exportSvg')}</h3>
+            <p>{t('exportPanel.exportSvgDesc')}</p>
+          </div>
+        </div>
+
+        <div class="bs-export-card" id="export-ifc" onClick={handleExportIfcReport}>
+          <div class="bs-export-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M8 13h8M8 17h5"/>
+            </svg>
+          </div>
+          <div class="bs-export-card-info">
+            <h3>{t('exportPanel.exportIfcReport')}</h3>
+            <p>{t('exportPanel.exportIfcReportDesc')}</p>
           </div>
         </div>
 

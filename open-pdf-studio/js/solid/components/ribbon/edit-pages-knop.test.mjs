@@ -153,7 +153,7 @@ test('every locale has real translations of the Edit Pages strings', () => {
   assert.equal(en.title, 'Edit Pages');
   assert.equal(enRibbon.editPages, 'Edit Pages');
   const talen = readdirSync(map);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const po = lees(taal, 'dialogs').pageOrganizer;
     const org = lees(taal, 'ribbon').organize;

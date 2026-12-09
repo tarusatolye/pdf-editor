@@ -64,9 +64,9 @@ const DIALOOG = ['title', 'selectHint', 'area', 'clipped', 'resolution', 'screen
   'copyFailed', 'saveFailed', 'cancelled', 'noPage', 'notOnPage', 'documentChanged', 'pngFiles', 'jpegFiles'];
 const LINT = ['captureRegionTitle', 'quickCopy', 'quickCopyTitle'];
 
-test('alle 40 talen hebben de teksten, niet leeg, met dezelfde invulplekken als het Engels', () => {
+test('beide talen hebben de teksten, niet leeg, met dezelfde invulplekken als het Engels', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const enD = lees('en', 'dialogs').screenshot;
   const plekken = (s) => (s.match(/\{\{\w+\}\}/g) || []).sort().join(',');
   const fout = [];

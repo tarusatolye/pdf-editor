@@ -33,9 +33,9 @@ const MAG_GELIJK = new Set([
   'preferences:measurement.decimalPoint',
 ]);
 
-test('alle 40 talen hebben dezelfde sleutels als het Engels, niet leeg', () => {
+test('beide talen hebben dezelfde sleutels als het Engels, niet leeg', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = teksten('en');
   assert.equal(Object.keys(en).length, 42 + 2 + 1 + VOORKEUREN.length);
   for (const taal of talen) {

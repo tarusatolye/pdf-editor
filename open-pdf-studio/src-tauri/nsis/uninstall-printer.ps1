@@ -324,7 +324,7 @@ function Remove-OpdsForms([string]$Printer) {
     $failed = 0
     $key = Open-OpdsMarker 'write'
     if ($null -eq $key) {
-        Write-Host "No paper sizes were added by Open PDF Studio."
+        Write-Host "No paper sizes were added by tPDF."
         return 0
     }
     foreach ($form in $OpdsForms) {

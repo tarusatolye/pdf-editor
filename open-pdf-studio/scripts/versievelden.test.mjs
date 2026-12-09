@@ -1,6 +1,6 @@
 // Eén versienummer voor de hele repo (#667): de app, de interne crates en
 // pakketten, hun lockfile-items en de bundels volgen hetzelfde nummer in het
-// schema JJJJ.W.N (jaar, ISO-week zonder voorloopnul, volgnummer vanaf 0).
+// schema A.B.C.
 // Sluit aan op scripts/release-config.test.mjs, dat de rest van de
 // release-configuratie bewaakt.
 //
@@ -107,20 +107,15 @@ const GEPUBLICEERD = {
   'packaging/aur/PKGBUILD': (tekst) => [/^pkgver=(\S*)/m.exec(tekst)?.[1]],
 };
 
-test('het versieschema is JJJJ.W.N: jaar, ISO-week 1-53 zonder voorloopnul, volgnummer vanaf 0', () => {
-  for (const goed of ['2026.43.4', '2026.43.0', '2026.1.0', '2026.9.12', '2026.10.3', '2026.53.1', '2027.1.0']) {
+test('het versieschema is A.B.C zonder voorloopnullen', () => {
+  for (const goed of ['1.0.0', '1.0.1', '1.4.12', '2.0.0', '0.1.0', '10.20.30']) {
     assert.ok(bump.isGeldigeVersie(goed), goed);
     assert.ok(bump.isGeldigeTag(`v${goed}`), `v${goed}`);
   }
-  for (const fout of [
-    '1.9.0', '0.1.0', '26.43.4', '02026.43.4',
-    '2026.043.4', '2026.0.4', '2026.54.0', '2026.60.1',
-    '2026.43.04', '2026.43', '2026.43.4.1', '2026.43.4-nightly.20261021.abc1234',
-    'v2026.43.4', ' 2026.43.4', '', undefined,
-  ]) {
+  for (const fout of ['01.0.0', '1.00.0', '1.0.01', '1.0', '1.0.0.1', '1.0.0-beta', 'v1.0.0', ' 1.0.0', '', undefined]) {
     assert.equal(bump.isGeldigeVersie(fout), false, String(fout));
   }
-  for (const fout of ['2026.43.4', 'V2026.43.4', 'v2026.043.4', 'v2026.54.0', 'vv2026.43.4']) {
+  for (const fout of ['1.0.0', 'V1.0.0', 'v01.0.0', 'vv1.0.0']) {
     assert.equal(bump.isGeldigeTag(fout), false, fout);
   }
 });
@@ -229,10 +224,10 @@ test('een nieuwe versie krijgt een eigen <release> bovenaan de metainfo; de oude
 test('bump-version weigert een versie buiten het schema en schrijft dan niets', () => {
   const voor = Object.keys(VELDEN).map((pad) => lees(pad));
   // Het schema zelf staat in de eerste test; hier alleen de opdrachtregel.
-  for (const fout of ['1.9.0', '2026.043.5', 'v2026.43.5']) {
+  for (const fout of ['1.9', '1.009.0', 'v1.9.0']) {
     const r = spawnSync(process.execPath, [bumpScript, fout], { encoding: 'utf8' });
     assert.equal(r.status, 1, fout);
-    assert.match(r.stderr, /YYYY\.W\.N/, fout);
+    assert.match(r.stderr, /A\.B\.C/, fout);
   }
   assert.deepEqual(Object.keys(VELDEN).map((pad) => lees(pad)), voor);
 });

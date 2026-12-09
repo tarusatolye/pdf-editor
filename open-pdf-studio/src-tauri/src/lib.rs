@@ -3,8 +3,6 @@
 // default limit of 128. The 98-tool public catalog requires a limit of 512.
 #![recursion_limit = "512"]
 
-// The OpenAEC account by the standard of every OpenAEC tool (openaec-account).
-mod account;
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 mod verkenner_pad;
 mod systeem_lettertypen;
@@ -663,14 +661,14 @@ fn open_default_apps_settings() -> Result<bool, String> {
         // explains that; this error is the backstop.
         if let Some(sandbox) = linux_runtime::sandbox() {
             return Err(format!(
-                "Running as a {sandbox} package: choose Open PDF Studio as the default PDF app in your desktop's settings (Default Applications), or via \"Open with\" on a PDF file."
+                "Running as a {sandbox} package: choose tPDF as the default PDF app in your desktop's settings (Default Applications), or via \"Open with\" on a PDF file."
             ));
         }
         // xdg-mime is the desktop-environment agnostic way to set the default
         // handler. The .desktop filename must match what tauri-bundler wrote in
         // /usr/share/applications (the bundle uses the app's productName).
         let status = std::process::Command::new("xdg-mime")
-            .args(&["default", "Open PDF Studio.desktop", "application/pdf"])
+            .args(&["default", "tPDF.desktop", "application/pdf"])
             .status()
             .map_err(|e| {
                 if e.kind() == std::io::ErrorKind::NotFound {
@@ -681,7 +679,7 @@ fn open_default_apps_settings() -> Result<bool, String> {
             })?;
         if !status.success() {
             return Err(format!(
-                "xdg-mime exited with status {}. The .desktop file may not be registered — install Open PDF Studio via the bundled .deb/.AppImage so /usr/share/applications/Open PDF Studio.desktop exists.",
+                "xdg-mime exited with status {}. The .desktop file may not be registered — install tPDF via the bundled .deb/.AppImage so /usr/share/applications/Open PDF Studio.desktop exists.",
                 status
             ));
         }
@@ -3415,7 +3413,6 @@ pub fn run(opts: StartupOpts) {
         .manage(verkenner_acties::ShellActieWachtrij::met(start_shell_actie))
         .manage(LockedFiles(Mutex::new(HashMap::new())))
         .manage(spraak::SpraakProces::default())
-        .manage(account::AccountState::default())
         .manage(beveiligde_pdf::BeveiligdeKopieen::default())
         .manage(pdf_beveiliging::BeveiligingsSessies::default())
         .manage(print_instelling::PrinterDevmodes::default())
@@ -4013,11 +4010,6 @@ pub fn run(opts: StartupOpts) {
             webview_opname::capture_webview_png,
             mcp_koppeling::mcp_instellen,
             mcp_koppeling::mcp_status,
-            account::account_status,
-            account::account_sign_in,
-            account::account_cancel,
-            account::account_sign_out,
-            account::account_access_token,
             email::email_pdf,
             email::verzendkopie_schrijven,
             window_mgmt::spawn_window_with_pdf,

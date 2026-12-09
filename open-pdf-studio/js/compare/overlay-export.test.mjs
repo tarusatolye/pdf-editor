@@ -483,6 +483,6 @@ test('every language has the texts of the export, with the page count in "all"',
     assert.ok(o.all.includes('{{count}}'), `${taal} keeps {{count}}`);
     assert.ok(o.fileSuffix && !/[\\/:*?"<>|\s]/.test(o.fileSuffix), `${taal} file suffix is usable in a file name`);
   }
-  const nl = JSON.parse(lees('../i18n/locales/nl/ribbon.json')).compare.overlayExport;
-  assert.equal(nl.button, 'Overlay opslaan als PDF');
+  const tr = JSON.parse(lees('../i18n/locales/tr/ribbon.json')).compare.overlayExport;
+  assert.equal(tr.button, 'Çakıştırmayı PDF olarak kaydet');
 });

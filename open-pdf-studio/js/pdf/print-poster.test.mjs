@@ -374,10 +374,10 @@ test('alle locales hebben de posterteksten, vertaald en met dezelfde plaatshoude
   const sleutels = ['poster', 'posterScale', 'posterOverlap', 'posterCutMarks', 'posterLabels', 'posterOnlyLarge',
     'posterEdgeCrop', 'posterEdgeCropHint', 'posterOverview', 'posterOverlapLegend', 'posterTileInfo', 'posterNotTiled', 'posterAssumedPaper', 'perSheetPosterNote', 'posterLabelText'];
   // Woorden die in een taal hetzelfde zijn als in het Engels.
-  const gelijk = { da: ['posterOverlap'], nl: ['posterOverlap'] };
+  const gelijk = {};
   const plaatshouders = (s) => [...s.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort();
   const talen = readdirSync(map);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const p = lees(taal);
     for (const sleutel of sleutels) {

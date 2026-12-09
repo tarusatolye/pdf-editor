@@ -97,7 +97,7 @@ try {
   const verzoeken = [];
   await page.route('https://api.github.com/**', async (route) => {
     const url = new URL(route.request().url());
-    assert.equal(url.pathname, '/repos/OpenAEC-Foundation/open-pdf-studio/releases');
+    assert.equal(url.pathname, '/repos/tarusatolye/pdf-editor/releases');
     const nr = Number(url.searchParams.get('page') || 1);
     verzoeken.push(nr);
     if (!online) return route.abort('internetdisconnected');

@@ -120,8 +120,8 @@ test('later te openen via Help en het app-menu, alleen in de app', () => {
   assert.match(menu, /<Show when=\{isTauri\(\)\}><MenuItem id="menu-virus-warning"[^\n]*actionAndClose\(openVirusscannerMelding\)/);
 });
 
-test('alle 40 talen hebben de teksten, niet leeg', () => {
-  assert.equal(talen.length, 40);
+test('beide talen hebben de teksten, niet leeg', () => {
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const d = json(taal, 'dialogs').virusNotice;
     assert.ok(d, `${taal}: virusNotice ontbreekt`);
@@ -132,13 +132,9 @@ test('alle 40 talen hebben de teksten, niet leeg', () => {
   }
 });
 
-test('Nederlands is echt vertaald', () => {
+test('Engels bevat de verwachte tekst', () => {
   const en = json('en', 'dialogs').virusNotice;
-  const nl = json('nl', 'dialogs').virusNotice;
-  for (const k of SLEUTELS) assert.notEqual(nl[k], en[k], k);
-  assert.match(nl.action, /Laat je virusscanner gewoon aan staan/);
   assert.match(en.action, /Leave your virus scanner switched on/);
-  assert.match(nl.signed, /digitaal ondertekend/);
   assert.match(en.signed, /digitally signed/);
 });
 

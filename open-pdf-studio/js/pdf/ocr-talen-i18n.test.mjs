@@ -5,8 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // OCR languages (#1083): every locale has the same OCR language texts as
-// English, none empty, the placeholders kept; Dutch, German, French and
-// Spanish are translated; every key the language picker uses exists.
+// English, none empty, the placeholders kept; every key the language picker uses exists.
 const HIER = dirname(fileURLToPath(import.meta.url));
 const LOCALES = join(HIER, '../i18n/locales');
 
@@ -20,9 +19,9 @@ const plaatshouders = (tekst) => [...String(tekst).matchAll(/\{\{(\w+)\}\}/g)].m
 const NIEUW = ['alsoEnglish', 'addLanguage', 'download', 'downloading', 'downloaded', 'downloadFailed',
   'invalidFile', 'folderNotWritable', 'openFolder', 'hint'];
 
-test('all 40 locales have the same OCR language keys as English, none empty, same placeholders', () => {
+test('both locales have the same OCR language keys as English, none empty, same placeholders', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = blok('en');
   for (const k of [...NIEUW, 'variants.vertical', 'variants.historic', 'variants.fraktur', 'variants.equations']) {
     assert.ok(en[k], `en ocrLanguage.${k}`);
@@ -34,14 +33,6 @@ test('all 40 locales have the same OCR language keys as English, none empty, sam
       assert.ok(typeof tekst === 'string' && tekst.trim(), `${taal} ${sleutel} is empty`);
       assert.deepEqual(plaatshouders(tekst), plaatshouders(en[sleutel]), `${taal} ${sleutel} placeholders`);
     }
-  }
-});
-
-test('the new OCR language texts are translated in Dutch, German, French and Spanish', () => {
-  const en = blok('en');
-  for (const taal of ['nl', 'de', 'fr', 'es']) {
-    const b = blok(taal);
-    assert.deepEqual(NIEUW.filter((k) => b[k] === en[k]), [], `${taal} keeps English text`);
   }
 });
 

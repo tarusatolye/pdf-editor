@@ -7,8 +7,8 @@ import { heeftFormuliervelden } from './formuliervelden.js';
 
 const laad = (taal) => JSON.parse(readFileSync(new URL(`../i18n/locales/${taal}/appMenu.json`, import.meta.url), 'utf8'));
 
-test('de gevlakte kopie heeft een titel en uitleg in en en nl', () => {
-  for (const taal of ['en', 'nl']) {
+test('de gevlakte kopie heeft een titel en uitleg in en en tr', () => {
+  for (const taal of ['en', 'tr']) {
     const p = laad(taal).exportPanel;
     assert.ok(p.exportFlat && p.exportFlat.length > 3, taal);
     assert.ok(p.exportFlatDesc && p.exportFlatDesc.length > 20, taal);

@@ -121,10 +121,10 @@ test('bevestigen: de tekens zonder font, met de originele tekst als bekend', asy
   vergeetBundelDekking();
 });
 
-test('de meldingen staan in alle 40 talen, met de tekens, en de code gebruikt ze', () => {
+test('de meldingen staan in beide talen, met de tekens, en de code gebruikt ze', () => {
   const locales = new URL('../../i18n/locales/', import.meta.url);
   const talen = fs.readdirSync(locales);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const SLEUTELS = ['textEditMissingGlyphs', 'textEditMissingGlyphsLater', 'textEditMissingGlyphsSave'];
   const lees = (taal) => JSON.parse(fs.readFileSync(new URL(`${taal}/common.json`, locales), 'utf8'));
   const en = lees('en');

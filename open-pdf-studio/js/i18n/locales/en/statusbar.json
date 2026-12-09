@@ -63,8 +63,8 @@
   "engineTitle": "Rendering engine used for the current view",
   "engine": {
     "pdfium": "PDFium",
-    "scene": "AEC-PDF v1",
-    "vector": "AEC-PDF v1 (vector)"
+    "scene": "tPDF",
+    "vector": "tPDF (vector)"
   },
   "viewSingle": "Single Page",
   "viewContinuous": "Continuous",
@@ -179,5 +179,6 @@
     "selectionHint": "Applies to the {{count}} selected pages",
     "clear": "Clear Page Scale",
     "calibrate": "Scale Calibration..."
-  }
+  },
+  "ready": "Ready"
 }

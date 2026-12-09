@@ -2,7 +2,7 @@
 // staan in anker.test.mjs, sanitair.test.mjs en keuken.test.mjs; hier wordt
 // getoetst dat de app-kant ze ook echt aanroept (die modules zijn niet los in
 // node te laden) en dat de knoppen van de lijstbewerker een en- en nl-tekst
-// hebben.
+// hebben (Turks i.p.v. Nederlands).
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -15,13 +15,13 @@ const lees = (rel) => readFileSync(path.join(hier, rel), 'utf8');
 
 const LIJST_SLEUTELS = ['listNew', 'listAdd', 'listRemove', 'listSwap', 'listEmpty'];
 
-test('lijstbewerker: elke knoptekst bestaat in en en nl, en de bewerker gebruikt precies die sleutels', () => {
+test('lijstbewerker: elke knoptekst bestaat in en en tr, en de bewerker gebruikt precies die sleutels', () => {
   const en = JSON.parse(lees('../i18n/locales/en/properties.json')).parametricSymbol;
-  const nl = JSON.parse(lees('../i18n/locales/nl/properties.json')).parametricSymbol;
+  const tr = JSON.parse(lees('../i18n/locales/tr/properties.json')).parametricSymbol;
   for (const k of LIJST_SLEUTELS) {
     assert.ok(typeof en[k] === 'string' && en[k].trim(), `en: ${k}`);
-    assert.ok(typeof nl[k] === 'string' && nl[k].trim(), `nl: ${k}`);
-    assert.notEqual(nl[k], en[k], `nl ${k} is vertaald`);
+    assert.ok(typeof tr[k] === 'string' && tr[k].trim(), `tr: ${k}`);
+    assert.notEqual(tr[k], en[k], `tr ${k} is vertaald`);
   }
   const bron = lees('../solid/components/properties-panel/ParamListEditor.jsx');
   const gebruikt = new Set([...bron.matchAll(/t\('parametricSymbol\.(\w+)'\)/g)].map((m) => m[1]));

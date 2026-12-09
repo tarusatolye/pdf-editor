@@ -379,8 +379,8 @@ export async function buildOverlayPdf({ oldSource, newSource, pairs, look, meta 
   const pdf = await PDFDocument.create();
   if (meta.title) pdf.setTitle(meta.title);
   if (meta.subject) pdf.setSubject(meta.subject);
-  pdf.setCreator('Open PDF Studio');
-  pdf.setProducer('Open PDF Studio');
+  pdf.setCreator('tPDF');
+  pdf.setProducer('tPDF');
   const ctx = pdf.context;
 
   // One call per source: a font or image used on several pages comes along once.
@@ -477,8 +477,8 @@ export async function buildOverlayImagePdf({ pages, meta = {}, embed = (pdf, png
   const pdf = await PDFDocument.create();
   if (meta.title) pdf.setTitle(meta.title);
   if (meta.subject) pdf.setSubject(meta.subject);
-  pdf.setCreator('Open PDF Studio');
-  pdf.setProducer('Open PDF Studio');
+  pdf.setCreator('tPDF');
+  pdf.setProducer('tPDF');
   for (const p of pages) {
     const page = pdf.addPage([p.width, p.height]);
     const image = await embed(pdf, p.image);

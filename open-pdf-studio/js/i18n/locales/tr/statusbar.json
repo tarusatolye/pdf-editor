@@ -63,8 +63,8 @@
   "engineTitle": "Geçerli görünüm için kullanılan işleme motoru",
   "engine": {
     "pdfium": "PDFium",
-    "scene": "AEC-PDF v1",
-    "vector": "AEC-PDF v1 (vektör)"
+    "scene": "tPDF",
+    "vector": "tPDF (vektör)"
   },
   "viewSingle": "Tek Sayfa",
   "viewContinuous": "Sürekli",
@@ -167,17 +167,18 @@
   "sharedReviewError": "Paylaşılan inceleme: klasöre erişilemiyor",
   "pdfaReadOnly": "Bu belge {{label}} standardına uygundur ve değiştirilmesini önlemek için salt okunur olarak açılmıştır.",
   "pdfaValidate": "Doğrula",
-  "countGroupTip": "Active count group: the next marker goes into this group",
+  "countGroupTip": "Etkin sayım grubu: sonraki işaret bu gruba eklenir",
   "pageScale": {
-    "label": "Scale:",
-    "notSet": "Not set",
-    "document": "{{scale}} (document)",
-    "calibrated": "Calibrated",
-    "titlePage": "Page {{page}} has its own scale {{scale}}. Choose a scale to change it, or Clear Page Scale to use the document scale.",
-    "titleDocument": "Page {{page}} has no scale of its own: the document scale {{scale}} applies. Choose a scale to set one for this page.",
-    "titleNone": "Page {{page}} has no scale. Choose a scale to set one for this page.",
-    "selectionHint": "Applies to the {{count}} selected pages",
-    "clear": "Clear Page Scale",
-    "calibrate": "Scale Calibration..."
-  }
+    "label": "Ölçek:",
+    "notSet": "Ayarlanmadı",
+    "document": "{{scale}} (belge)",
+    "calibrated": "Kalibre edildi",
+    "titlePage": "{{page}}. sayfanın kendi ölçeği var: {{scale}}. Değiştirmek için bir ölçek seçin veya belge ölçeğini kullanmak için Sayfa Ölçeğini Temizle'yi seçin.",
+    "titleDocument": "{{page}}. sayfanın kendi ölçeği yok: belge ölçeği {{scale}} geçerli. Bu sayfaya özel ölçek için bir ölçek seçin.",
+    "titleNone": "{{page}}. sayfanın ölçeği yok. Bu sayfaya ölçek vermek için seçin.",
+    "selectionHint": "Seçili {{count}} sayfaya uygulanır",
+    "clear": "Sayfa Ölçeğini Temizle",
+    "calibrate": "Ölçek Kalibrasyonu..."
+  },
+  "ready": "Hazır"
 }

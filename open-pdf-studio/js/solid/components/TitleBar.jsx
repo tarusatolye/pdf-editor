@@ -157,7 +157,7 @@ export default function TitleBar() {
       </div>
 
       <div class="title-bar-center">
-        <span class="app-title">PDF Editor</span>
+        <span class="app-title">tPDF</span>
         <span class="file-name">{fileName()}</span>
       </div>
 

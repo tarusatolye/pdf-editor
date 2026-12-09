@@ -11,9 +11,7 @@ const lees = (taal) => JSON.parse(readFileSync(new URL(`${taal}/preferences.json
 const PAGINA = ['actualSize', 'calibrationNone', 'calibrationActive', 'calibrate', 'removeCalibration', 'calibrationHint'];
 
 // Teksten die in die taal echt hetzelfde zijn als in het Engels.
-const GELIJK_AAN_ENGELS = {
-  nl: ['px/inch'],
-};
+const GELIJK_AAN_ENGELS = {};
 
 function teksten(taal) {
   const d = lees(taal);
@@ -23,9 +21,9 @@ function teksten(taal) {
   return uit;
 }
 
-test('alle 40 talen hebben dezelfde kalibratiesleutels als het Engels, niet leeg', () => {
+test('beide talen hebben dezelfde kalibratiesleutels als het Engels, niet leeg', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = teksten('en');
   assert.equal(Object.keys(en).length, PAGINA.length + 13);
   for (const taal of talen) {

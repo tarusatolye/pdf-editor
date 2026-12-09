@@ -112,7 +112,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so PDF Editor cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so tPDF cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -120,7 +120,7 @@
   },
   "hostOpenFailed": "The file could not be read from storage. Try again.",
   "hostInvalidPdf": "{{name}} is not a valid PDF file and could not be opened.",
-  "hostNoContact": "The page around PDF Editor does not respond, so files cannot be opened or saved. Reload the page and try again.",
+  "hostNoContact": "The page around tPDF does not respond, so files cannot be opened or saved. Reload the page and try again.",
   "hostSaveConflict": "Someone else saved this file in the meantime. Your changes were saved as a separate copy: {{name}}. Later saves go to that copy.",
   "hostSaveNotLocked": "This file is not reserved for you, so others can change it at the same time. Your changes are saved as new versions; nothing is overwritten.",
   "hostReadOnlySave": "This file is open read-only, so changes cannot be saved to it. Use Save As to download a copy.",
@@ -168,9 +168,9 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Invalid page range. Please enter valid page numbers.",
-  "appName": "PDF Editor",
+  "appName": "tPDF",
   "noDocuments": "No PDF Selected",
-  "noDocumentsHint": "Click \"Open PDF\" to browse and annotate a PDF",
+  "noDocumentsHint": "Click \"Open\" to view and annotate a PDF file",
   "solid": "Solid",
   "dashed": "Dashed",
   "dotted": "Dotted",
@@ -357,7 +357,7 @@
     "fileAssoc": "This portable copy is not registered with Windows. To open PDF files with it, right-click a PDF, choose Open with > Choose another app, and select open-pdf-studio.exe in this folder.",
     "explorerThumbnails": "PDF thumbnails in File Explorer are only available in the installed version.",
     "virtualPrinter": "The virtual printer is only available in the installed version: it is added to Windows with administrator rights.",
-    "notWritable": "PDF Editor cannot write to the folder {{dir}}, so your settings are stored in your user profile this time. Move the portable folder to a writable location, such as a USB drive or your Documents folder."
+    "notWritable": "tPDF cannot write to the folder {{dir}}, so your settings are stored in your user profile this time. Move the portable folder to a writable location, such as a USB drive or your Documents folder."
   },
   "protectedPdfNoPrint": "The permissions of this document do not allow printing.",
   "share": {
@@ -387,34 +387,5 @@
     "insertLink": "Insert link"
   },
   "xfdfImportMerged": "Imported {{count}} annotations from XFDF ({{duplicates}} already present, {{replies}} new replies)",
-  "measureNoScale": "No scale set: this measurement is not the real size. Set the scale with Drawing > Calibrate.",
-  "account": {
-    "title": "OpenAEC account",
-    "signIn": "Sign in",
-    "signOut": "Sign out",
-    "later": "Later",
-    "close": "Close",
-    "cancel": "Cancel",
-    "signInTitle": "Sign in with your OpenAEC account",
-    "signInSubtitle": "One account for all OpenAEC tools and the SuperCloud",
-    "signInText": "You sign in through your browser. After that you are signed in to every OpenAEC tool on this computer.",
-    "noAccount": "No account yet?",
-    "createAccount": "Create one",
-    "waitingTitle": "Continue in your browser",
-    "waitingText": "Sign in and allow the OpenAEC tools. You will come back here automatically.",
-    "signedInAs": "Signed in as {{name}}",
-    "signedInText": "You are signed in to all OpenAEC tools on this computer.",
-    "environments": "Your environments",
-    "noEnvironments": "You are not a member of an environment in the SuperCloud yet.",
-    "openCloud": "Open the SuperCloud",
-    "errorCancelled": "Signing in was cancelled.",
-    "errorTimeout": "Signing in took too long. Please try again.",
-    "errorPort": "Signing in is not possible right now: another OpenAEC tool is already signing in. Finish that first.",
-    "errorDenied": "You did not give the OpenAEC tools access.",
-    "errorOffline": "No connection to the OpenAEC cloud. Check your internet connection.",
-    "errorStore": "You signed in, but the app cannot keep it in your computer's credential store.",
-    "errorGeneric": "Signing in did not work. Please try again.",
-    "statusSignedIn": "Signed in: {{name}}",
-    "statusSignedOut": "Not signed in"
-  }
+  "measureNoScale": "No scale set: this measurement is not the real size. Set the scale with Drawing > Calibrate."
 }

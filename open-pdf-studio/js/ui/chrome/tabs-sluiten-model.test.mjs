@@ -210,9 +210,9 @@ test('vertalingen: de drie teksten staan in elke taal', () => {
       assert.ok(typeof tekst === 'string' && tekst.trim(), `${taal}: tekst ontbreekt`);
     }
   }
-  const nl = JSON.parse(lees('../../i18n/locales/nl/common.json')).tabs;
-  assert.equal(nl.closeOtherTabs, 'Andere tabs sluiten');
-  assert.equal(nl.closeAllTabs, 'Alle tabs sluiten');
+  const tr = JSON.parse(lees('../../i18n/locales/tr/common.json')).tabs;
+  assert.equal(tr.closeOtherTabs, 'Diğer sekmeleri kapat');
+  assert.equal(tr.closeAllTabs, 'Tüm sekmeleri kapat');
   const en = JSON.parse(lees('../../i18n/locales/en/common.json')).tabs;
   assert.equal(en.closeOtherTabs, 'Close other tabs');
   assert.equal(en.closeAllTabs, 'Close all tabs');

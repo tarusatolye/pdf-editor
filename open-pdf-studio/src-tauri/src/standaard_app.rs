@@ -12,6 +12,8 @@ use serde::Serialize;
 /// The .desktop ids this app is installed under: the .deb/.rpm/AppImage
 /// bundle (productName), the Snap and older builds, and the Flatpak app id.
 pub const EIGEN_DESKTOP_IDS: &[&str] = &[
+    "tPDF.desktop",
+    "PDF Editor.desktop",
     "Open PDF Studio.desktop",
     "open-pdf-studio.desktop",
     "open-pdf-studio_open-pdf-studio.desktop",

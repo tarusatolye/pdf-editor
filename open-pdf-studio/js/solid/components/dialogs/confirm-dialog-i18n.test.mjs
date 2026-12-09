@@ -19,7 +19,7 @@ const bron = (pad) => readFileSync(join(JS, pad), 'utf8');
 const SLEUTELS = ['yes', 'no', 'confirm', 'areYouSure', 'dontShowAgain'];
 
 test('every language has the texts of the confirmation dialog', () => {
-  assert.equal(langs.length, 40);
+  assert.equal(langs.length, 2);
   for (const lang of langs) {
     const c = common(lang);
     for (const k of SLEUTELS) assert.ok(c[k]?.trim(), `${lang}: common.${k}`);
@@ -34,11 +34,11 @@ test('the new texts are translated in every language', () => {
   assert.deepEqual(zelfde('confirm'), []);
 });
 
-test('Dutch says Ja, Nee and Dit niet meer tonen', () => {
-  const nl = common('nl');
-  assert.equal(nl.yes, 'Ja');
-  assert.equal(nl.no, 'Nee');
-  assert.equal(nl.dontShowAgain, 'Dit niet meer tonen');
+test('Turkish says Evet, Hayır and Bir daha gösterme', () => {
+  const tr = common('tr');
+  assert.equal(tr.yes, 'Evet');
+  assert.equal(tr.no, 'Hayır');
+  assert.equal(tr.dontShowAgain, 'Bir daha gösterme');
 });
 
 test('the dialog takes all its texts from the common namespace', () => {

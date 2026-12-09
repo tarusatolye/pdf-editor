@@ -150,12 +150,18 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 ; reinstall page only when an existing installation is found.
 ;
 ; 1. Welcome Page: logo, version, description and a link to the license
-;    (no separate license page). Laid out in OpdsWelcomeShow (ui.nsh).
+;    Laid out in OpdsWelcomeShow (ui.nsh).
 !define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassive
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW OpdsWelcomeShow
 !define MUI_WELCOMEPAGE_TITLE "$(opdsWelcomeTitle)"
 !define MUI_WELCOMEPAGE_TEXT "$(opdsDescription)"
 !insertmacro MUI_PAGE_WELCOME
+
+; 2. License agreement (bundle.licenseFile), when one is configured
+!if "${LICENSE}" != ""
+  !define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassive
+  !insertmacro MUI_PAGE_LICENSE "${LICENSE}"
+!endif
 
 ; 3. Install mode (if it is set to `both`)
 !if "${INSTALLMODE}" == "both"

@@ -129,12 +129,12 @@ test('Voorkeuren biedt elke indeling aan, in elke taal met tekst', () => {
   }
   const locales = new URL('../i18n/locales/', import.meta.url);
   const talen = readdirSync(locales);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const d = JSON.parse(readFileSync(new URL(`${taal}/preferences.json`, locales), 'utf8')).pageDisplay;
     for (const k of sleutels) assert.ok(typeof d?.[k] === 'string' && d[k].trim().length > 0, `${taal} ${k}`);
   }
   const en = JSON.parse(readFileSync(new URL('en/preferences.json', locales), 'utf8')).pageDisplay;
-  const nl = JSON.parse(readFileSync(new URL('nl/preferences.json', locales), 'utf8')).pageDisplay;
-  for (const k of sleutels) assert.notEqual(nl[k], en[k], `nl ${k} is niet vertaald`);
+  const tr = JSON.parse(readFileSync(new URL('tr/preferences.json', locales), 'utf8')).pageDisplay;
+  for (const k of sleutels) assert.notEqual(tr[k], en[k], `tr ${k} is niet vertaald`);
 });

@@ -154,7 +154,7 @@ test('elke taal heeft alle sleutels, met dezelfde invulvelden als het Engels', (
       assert.equal(velden(plaats.get(k)), velden(v), `${taal}: ${k}`);
     }
   }
-  assert.match(lees('nl').openFile.readOnly.saveAs, /Opslaan als/);
+  assert.match(lees('en').openFile.readOnly.saveAs, /Save As/);
 });
 
 test('de loader leest eerst en vergrendelt daarna, en de saver stuurt alleen-lezen naar Opslaan als', () => {

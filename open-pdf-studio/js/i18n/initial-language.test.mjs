@@ -36,45 +36,45 @@ async function start(t, browser, stored) {
   return { instance, loaded };
 }
 
-test('Italian preference is loaded even when navigator.language says English', async t => {
-  const { instance, loaded } = await start(t, { languages: ['it-IT', 'en-US'], language: 'en-US' });
-  assert.equal(instance.t('cancel'), 'Annulla');
-  assert.deepEqual([...loaded].sort(), ['en', 'it']);
+test('Turkish preference is loaded even when navigator.language says English', async t => {
+  const { instance, loaded } = await start(t, { languages: ['tr-TR', 'en-US'], language: 'en-US' });
+  assert.equal(instance.t('cancel'), 'İptal');
+  assert.deepEqual([...loaded].sort(), ['en', 'tr']);
 });
 
 test('unsupported first preference falls through to the next supported language', async t => {
-  const { instance, loaded } = await start(t, { languages: ['zz-ZZ', 'it-IT'], language: 'zz-ZZ' });
-  assert.equal(instance.t('cancel'), 'Annulla');
-  assert.deepEqual([...loaded].sort(), ['en', 'it']);
+  const { instance, loaded } = await start(t, { languages: ['zz-ZZ', 'tr-TR'], language: 'zz-ZZ' });
+  assert.equal(instance.t('cancel'), 'İptal');
+  assert.deepEqual([...loaded].sort(), ['en', 'tr']);
 });
 
 test('stored regional language overrides the browser preferences', async t => {
-  const { instance, loaded } = await start(t, { languages: ['en-US'], language: 'en-US' }, 'it-CH');
-  assert.equal(instance.t('cancel'), 'Annulla');
-  assert.deepEqual([...loaded].sort(), ['en', 'it']);
+  const { instance, loaded } = await start(t, { languages: ['en-US'], language: 'en-US' }, 'tr-CH');
+  assert.equal(instance.t('cancel'), 'İptal');
+  assert.deepEqual([...loaded].sort(), ['en', 'tr']);
 });
 
-test('unavailable storage still permits Italian startup', async t => {
-  const { instance } = await start(t, { languages: ['it-IT'], language: 'it-IT' }, new Error('Storage blocked'));
-  assert.equal(instance.t('cancel'), 'Annulla');
+test('unavailable storage still permits Turkish startup', async t => {
+  const { instance } = await start(t, { languages: ['tr-TR'], language: 'tr-TR' }, new Error('Storage blocked'));
+  assert.equal(instance.t('cancel'), 'İptal');
 });
 
 test('unknown saved preference does not hide a supported browser preference', async t => {
-  const { instance } = await start(t, { languages: ['it-IT'], language: 'it-IT' }, 'unknown');
-  assert.equal(instance.t('cancel'), 'Annulla');
+  const { instance } = await start(t, { languages: ['tr-TR'], language: 'tr-TR' }, 'unknown');
+  assert.equal(instance.t('cancel'), 'İptal');
 });
 
-test('without a supported preference startup falls back to English only', async t => {
+test('without a supported preference startup falls back to the default language (Turkish)', async t => {
   const { instance, loaded } = await start(t, { languages: ['zz-ZZ'], language: 'zz-ZZ' });
-  assert.equal(instance.t('cancel'), 'Cancel');
-  assert.deepEqual([...loaded], ['en']);
+  assert.equal(instance.t('cancel'), 'İptal');
+  assert.deepEqual([...loaded].sort(), ['en', 'tr']);
 });
 
 test('resolver handles auto, regional codes, old browser fields and absent navigator', () => {
-  const supported = ['en', 'it', 'nl'];
-  assert.equal(initialLanguage('auto', { languages: ['IT-it'] }, supported), 'it');
-  assert.equal(initialLanguage(null, { userLanguage: 'nl-NL', language: 'en-US' }, supported), 'nl');
-  assert.equal(initialLanguage(null, undefined, supported), 'en');
+  const supported = ['en', 'tr'];
+  assert.equal(initialLanguage('auto', { languages: ['TR-tr'] }, supported), 'tr');
+  assert.equal(initialLanguage(null, { userLanguage: 'tr-TR', language: 'en-US' }, supported), 'tr');
+  assert.equal(initialLanguage(null, undefined, supported), 'tr');
 });
 
 test('choosing "auto" later uses the same resolver as startup', async () => {

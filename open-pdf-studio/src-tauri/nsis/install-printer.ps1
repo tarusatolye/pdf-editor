@@ -324,7 +324,7 @@ function Remove-OpdsForms([string]$Printer) {
     $failed = 0
     $key = Open-OpdsMarker 'write'
     if ($null -eq $key) {
-        Write-Host "No paper sizes were added by Open PDF Studio."
+        Write-Host "No paper sizes were added by tPDF."
         return 0
     }
     foreach ($form in $OpdsForms) {
@@ -388,7 +388,7 @@ function Install-OpdsPrinter([string]$PortName, [bool]$ReplaceExisting, [bool]$O
     # Silent updates: only act when one of our printers is already there, so
     # an update never installs a printer the user did not want.
     if ($OnlyUpgrade -and -not ((Test-OpdsOurs $current) -or (Test-OpdsOurs $legacy))) {
-        Write-Host "No virtual printer of Open PDF Studio is installed; nothing to update."
+        Write-Host "No virtual printer of tPDF is installed; nothing to update."
         return
     }
 
@@ -419,7 +419,7 @@ function Install-OpdsPrinter([string]$PortName, [bool]$ReplaceExisting, [bool]$O
         if (-not (Test-OpdsOurs $legacy)) {
             Write-Host "'$OpdsLegacyName' uses another driver ('$($legacy.DriverName)'); left unchanged."
         } elseif (-not (Test-OpdsOurs (Get-Printer -Name $OpdsPrinterName -ErrorAction SilentlyContinue))) {
-            Write-Host "'$OpdsLegacyName' kept: '$OpdsPrinterName' is not a printer of Open PDF Studio."
+            Write-Host "'$OpdsLegacyName' kept: '$OpdsPrinterName' is not a printer of tPDF."
         } else {
             try {
                 Remove-Printer -Name $OpdsLegacyName
@@ -436,7 +436,7 @@ function Install-OpdsPrinter([string]$PortName, [bool]$ReplaceExisting, [bool]$O
         Test-OpdsOurs (Get-Printer -Name $_ -ErrorAction SilentlyContinue)
     } | Select-Object -First 1
     if (-not $target) {
-        Write-Host "No printer of Open PDF Studio to add the paper sizes to."
+        Write-Host "No printer of tPDF to add the paper sizes to."
         return
     }
     try {

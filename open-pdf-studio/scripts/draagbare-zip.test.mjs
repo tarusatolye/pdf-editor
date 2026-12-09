@@ -122,7 +122,6 @@ test('indeling: exe, sidecar en elke resource op de plek die de app verwacht', (
       'tessdata/sub/twee.bin',
       'fonts/een.bin',
       'kaders/een.bin',
-      'onderhoeken/sub/twee.bin',
       MARKERING,
       LEESMIJ,
     ]) {

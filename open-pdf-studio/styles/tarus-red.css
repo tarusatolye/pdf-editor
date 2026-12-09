@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PDF Editor — Modern PDF-XChange / Fluent UI & Kırmızı Vurgu Teması
+   tPDF — Modern PDF-XChange / Fluent UI & Kırmızı Vurgu Teması
    ========================================================================== */
 
 :root,
@@ -258,7 +258,7 @@
 
 /* --- Modern PDF-XChange Geometri & Yüzey İnce Ayarları --- */
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  font-family: var(--ui-font);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -332,8 +332,8 @@ body {
 }
 
 .ribbon-content {
-  height: 92px;
-  padding: 6px 12px 4px;
+  height: 101px;
+  padding: 4px 12px 2px;
 }
 
 .ribbon-btn,
@@ -620,7 +620,7 @@ body {
 }
 
 .preferences-dialog input[type="text"],
-.preferences-dialog input[type="number"],
+.preferences-dialog input[data-getal],
 .preferences-dialog select {
   border-radius: 6px;
   border: 1px solid var(--theme-border);

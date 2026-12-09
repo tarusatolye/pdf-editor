@@ -27,7 +27,7 @@ test('the list has the ribbon buttons, each with a tab and a name', () => {
   assert.ok(RIBBON_COMMANDS.length > 100);
   const ids = RIBBON_COMMANDS.map((o) => o.id);
   assert.equal(new Set(ids).size, ids.length, 'ids are unique');
-  for (const id of ['insert-page', 'first-page', 'next-page-ribbon', 'dr-trim', 'ribbon-compare', 'arr-dist-left']) assert.ok(ids.includes(id), id);
+  for (const id of ['insert-page', 'home-insert-page', 'home-highlight', 'dr-trim', 'ribbon-compare', 'arr-dist-left']) assert.ok(ids.includes(id), id);
   for (const o of RIBBON_COMMANDS) {
     assert.ok(CATEGORY_ORDER.includes(`ribbon:${o.tab}`), o.tab);
     assert.ok(o.labelKey || o.label, o.id);
@@ -68,7 +68,7 @@ test('names: from the translation, without the old key, with a fallback', () => 
   const t = (key, o) => ({ 'ribbon:home.fitPage': 'Pagina passend (Ctrl+2)' }[key] ?? o?.defaultValue ?? key);
   assert.equal(commandLabel({ id: 'x', labelKey: 'ribbon:home.fitPage', label: 'Fit Page' }, t), 'Pagina passend');
   assert.equal(commandLabel({ id: 'x', labelKey: 'ribbon:missing', label: 'Fit Page' }, t), 'Fit Page');
-  assert.equal(commandLabel({ id: 'ext:a:b', label: (taal) => (taal === 'nl' ? 'Hallo' : 'Hello') }, t, 'nl'), 'Hallo');
+  assert.equal(commandLabel({ id: 'ext:a:b', label: (taal) => (taal === 'tr' ? 'Merhaba' : 'Hello') }, t, 'tr'), 'Merhaba');
   const tc = (key, o) => (key === 'ribbon:tabs.organize' ? 'Organiseren' : key === 'preferences:keyboardShortcuts.categories.ribbon' ? `Lint: ${o.tab}` : o?.defaultValue);
   assert.equal(categoryLabel('ribbon:organize', tc), 'Lint: Organiseren');
 });
@@ -134,12 +134,12 @@ const blok = (locale) => json(locale, 'preferences').keyboardShortcuts || {};
 const plat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? plat(v, `${p}${k}.`) : [[`${p}${k}`, v]]));
 // Words that really are the same as in English in that language.
 const ZELFDE = {
-  it: ['File'], ms: ['Edit', 'Import…'], ca: ['Extensions'], fr: ['Extensions'], nl: ['Help'],
+  tr: [],
 };
 
-test('all 40 locales have every keyboard shortcuts text, translated, with the placeholders', () => {
+test('both locales have every keyboard shortcuts text, translated, with the placeholders', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = new Map(plat(blok('en')));
   assert.ok(en.size >= 40);
   const gekopieerd = [];

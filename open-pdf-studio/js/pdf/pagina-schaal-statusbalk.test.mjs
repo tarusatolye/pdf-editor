@@ -107,7 +107,7 @@ test('every language has the status bar scale texts with the same placeholders',
       assert.deepEqual(plaatshouders(tekst), plaatshouders(en[sleutel]), `${taal} ${sleutel}`);
     }
   }
-  assert.equal(blok('nl').notSet, 'Niet ingesteld');
+  assert.equal(blok('tr').notSet, 'Ayarlanmadı');
   // Every key the status bar uses exists.
   const bron = readFileSync(join(HIER, '../solid/components/StatusBar.jsx'), 'utf8');
   for (const [, sleutel] of bron.matchAll(/t\('pageScale\.(\w+)'/g)) assert.ok(en[sleutel], `pageScale.${sleutel}`);

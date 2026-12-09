@@ -61,7 +61,7 @@ export default function MobileApp() {
   const totalPages = () => state.documents[state.activeDocumentIndex]?.pdfDoc?.numPages || 0;
   const fileName = () => {
     const doc = currentDoc();
-    if (!doc || !doc.filePath) return 'PDF Editor';
+    if (!doc || !doc.filePath) return 'tPDF';
     // Ook voor een content://-URI van Android een leesbare naam.
     return extractFileName(doc.filePath);
   };
@@ -732,7 +732,7 @@ export default function MobileApp() {
       <div class="mobile-drawer-overlay" classList={{ open: drawerOpen() }} onClick={() => setDrawerOpen(false)}>
         <div class="mobile-drawer" classList={{ open: drawerOpen() }} onClick={(e) => e.stopPropagation()}>
           <div class="mobile-drawer-header">
-            <span>PDF Editor</span>
+            <span>tPDF</span>
             <button class="mobile-drawer-close" onClick={() => setDrawerOpen(false)}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="18" y1="6" x2="6" y2="18" />

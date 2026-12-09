@@ -15,8 +15,8 @@ const PANEEL = ['versions', 'versionNumber', 'currentVersion', 'noVersions', 've
 const INVUL = { versionNumber: '{{version}}' };
 const LANG = ['versionsError', 'olderVersionsHint'];
 
-test('alle 40 talen hebben de teksten, met de invulplekken', () => {
-  assert.equal(TALEN.length, 40);
+test('beide talen hebben de teksten, met de invulplekken', () => {
+  assert.equal(TALEN.length, 2);
   const en = lees('en', 'appMenu').openPanel;
   for (const taal of TALEN) {
     const p = lees(taal, 'appMenu').openPanel;
@@ -41,7 +41,7 @@ const VERSIE = {
   hostVersionInvalid: [],
 };
 
-test('oudere versies (#712): alle 40 talen, met de invulplekken, en de code gebruikt ze', () => {
+test('oudere versies (#712): beide talen, met de invulplekken, en de code gebruikt ze', () => {
   const en = lees('en', 'common');
   for (const taal of TALEN) {
     const c = lees(taal, 'common');

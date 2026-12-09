@@ -109,7 +109,7 @@ symbool; wat daar niet doorheen komt, valt weg.
 {
   "format": "open-pdf-studio/profile",
   "version": 1,
-  "app": "Open PDF Studio",
+  "app": "tPDF",
   "appVersion": "2026.49.2",
   "exportedAt": "2026-12-04T10:00:00.000Z",
   "parts": ["preferences", "shortcuts", "workspace", "toolSets", "symbols", "standards"],

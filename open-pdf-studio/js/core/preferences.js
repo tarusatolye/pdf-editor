@@ -15,7 +15,7 @@ import { getStyleMapping } from './stijl-mapping.js';
 import { setZoomDpi, setZoomDpiSource, normalizeZoomDpi } from './zoom-display.js';
 import { kalibratieVoor } from '../pdf/schermkalibratie.js';
 import { pasSneltoetsVoorkeurToe } from './keybindings/app-shortcuts.js';
-import { zetPaginaAchtergrond } from '../pdf/pagina-achtergrond.js';
+import { zetPaginaAchtergrond, tekenAchtergrondOpnieuw } from '../pdf/pagina-achtergrond.js';
 import { zetVloeiendScrollen } from './vloeiend-scrollen.js';
 import { migreerGeladenVoorkeuren } from './voorkeuren-migratie.js';
 
@@ -126,6 +126,7 @@ export function applyTheme(themeName) {
   const effectiveTheme = resolveTheme(themeName);
   document.documentElement.setAttribute('data-theme', effectiveTheme);
   setCurrentTheme(themeName);
+  tekenAchtergrondOpnieuw();
 }
 
 // Initialize theme change listener using Tauri API (more reliable than matchMedia)

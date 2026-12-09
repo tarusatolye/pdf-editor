@@ -1,5 +1,5 @@
 // The "Open PDF Printer" window (PrintQueueWindow.jsx) and the preferences tab
-// (VirtualPrinterTab.jsx) in all 40 languages:
+// (VirtualPrinterTab.jsx) in both languages:
 //  - every language has exactly the English keys of dialogs.printQueue and
 //    preferences.virtualPrinter, with the same {{variables}};
 //  - every key the two components ask for exists in English;
@@ -25,8 +25,8 @@ const read = (lang, ns) => JSON.parse(readFileSync(join(LOCALES, lang, `${ns}.js
 const vars = (s) => [...new Set(String(s).match(/\{\{\s*\w+\s*\}\}/g) || [])].map((v) => v.replace(/\s/g, '')).sort();
 const langs = readdirSync(LOCALES).sort();
 
-test('40 languages', () => {
-  assert.equal(langs.length, 40);
+test('both languages', () => {
+  assert.equal(langs.length, 2);
 });
 
 for (const { ns, block } of Object.values(COMPONENTS)) {

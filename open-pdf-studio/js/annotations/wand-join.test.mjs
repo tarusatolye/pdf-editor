@@ -336,10 +336,10 @@ test('pasTrimToe verplaatst het uiteinde en zet de join daar weer aan', () => {
 
 // ── teksten ───────────────────────────────────────────────────────────────
 
-test('rechtsklikmenu en eigenschappenpaneel hebben hun teksten in het Engels en het Nederlands', async () => {
+test('rechtsklikmenu en eigenschappenpaneel hebben hun teksten in het Engels en het Turks', async () => {
   const { readFileSync } = await import('node:fs');
   const lees = (pad) => readFileSync(new URL(pad, import.meta.url), 'utf8');
-  for (const taal of ['en', 'nl']) {
+  for (const taal of ['en', 'tr']) {
     const ctx = JSON.parse(lees(`../i18n/locales/${taal}/context.json`));
     const eig = JSON.parse(lees(`../i18n/locales/${taal}/properties.json`));
     for (const [waar, tekst] of [

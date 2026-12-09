@@ -59,16 +59,16 @@ test('huisstijl: standaardcursor, geen afgeronde hoeken, geen animaties', () => 
   assert.match(stijl, /#e81123/);
 });
 
-test('Engels en Nederlands hebben dezelfde sleutels, geen enkele leeg', () => {
+test('Engels en Turks hebben dezelfde sleutels, geen enkele leeg', () => {
   const en = blok('en');
-  const nl = blok('nl');
-  assert.ok(en && nl, 'blok annotationLayers ontbreekt');
-  assert.deepEqual(Object.keys(nl).sort(), Object.keys(en).sort());
-  for (const [taal, b] of [['en', en], ['nl', nl]]) {
+  const tr = blok('tr');
+  assert.ok(en && tr, 'blok annotationLayers ontbreekt');
+  assert.deepEqual(Object.keys(tr).sort(), Object.keys(en).sort());
+  for (const [taal, b] of [['en', en], ['tr', tr]]) {
     for (const [k, v] of Object.entries(b)) assert.ok(typeof v === 'string' && v.trim(), `${taal}.${k} is leeg`);
   }
   const plek = (s) => (s.match(/\{\{\w+\}\}/g) || []).sort().join();
-  for (const k of Object.keys(en)) assert.equal(plek(nl[k]), plek(en[k]), `plaatshouders van ${k}`);
+  for (const k of Object.keys(en)) assert.equal(plek(tr[k]), plek(en[k]), `plaatshouders van ${k}`);
 });
 
 test('elke gebruikte sleutel bestaat in het Engels', () => {

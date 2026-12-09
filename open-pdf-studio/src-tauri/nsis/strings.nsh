@@ -4,6 +4,40 @@
 ; is missing in a language and then shows the English text.
 ; Saved as UTF-8 with BOM, so makensis reads the accented letters correctly.
 
+!ifdef LANG_TURKISH
+  LangString opdsWelcomeTitle ${LANG_TURKISH} "${PRODUCTNAME}'ye hoş geldiniz"
+  LangString opdsVersion ${LANG_TURKISH} "Sürüm ${VERSION}"
+  LangString opdsDescription ${LANG_TURKISH} "PDF dosyalarını görüntülemek, açıklama eklemek, ölçmek ve yazdırmak için ücretsiz, açık kaynaklı PDF düzenleyici."
+  LangString opdsWelcomeNext ${LANG_TURKISH} "Nereye ve nasıl kurulacağını seçmek için İleri'ye tıklayın."
+  LangString opdsLicenseText ${LANG_TURKISH} "GNU LGPL v3.0 lisanslı özgür yazılım."
+  LangString opdsLicenseLink ${LANG_TURKISH} "Lisansı okuyun"
+
+  LangString opdsOptionsTitle ${LANG_TURKISH} "Kurulum seçenekleri"
+  LangString opdsOptionsSubtitle ${LANG_TURKISH} "${PRODUCTNAME}'nin nereye kurulacağını ve neleri ayarlayacağını seçin."
+  LangString opdsLocation ${LANG_TURKISH} "Kurulum klasörü"
+  LangString opdsOptions ${LANG_TURKISH} "Seçenekler"
+  LangString opdsAssoc ${LANG_TURKISH} "PDF dosyalarını ${PRODUCTNAME} ile aç"
+  LangString opdsAssocHint ${LANG_TURKISH} "Birlikte aç listesine ekler. Varsayılan uygulamayı Windows'ta siz seçersiniz."
+  LangString opdsPrinter ${LANG_TURKISH} "${PRODUCTNAME} PDF yazıcısını kur"
+  LangString opdsPrinterHint ${LANG_TURKISH} "Her uygulamadan PDF'e yazdırmak için 'Open PDF Printer' yazıcısını ve A3L, A2L, A1L kâğıt boyutlarını (eksikse A1 ve A0) ekler."
+  LangString opdsDesktop ${LANG_TURKISH} "Masaüstü kısayolu"
+  LangString opdsStartMenu ${LANG_TURKISH} "Başlat menüsü kısayolu"
+  LangString opdsInvalidDir ${LANG_TURKISH} "Sürücü harfiyle başlayan tam bir klasör yolu girin, örneğin C:\."
+
+  LangString opdsFinishTitle ${LANG_TURKISH} "${PRODUCTNAME} hazır"
+  LangString opdsFinishText ${LANG_TURKISH} "${PRODUCTNAME} bu bilgisayara kuruldu."
+  LangString opdsFinishRun ${LANG_TURKISH} "${PRODUCTNAME}'yi başlat"
+
+  LangString opdsUnFinishTitle ${LANG_TURKISH} "${PRODUCTNAME} kaldırıldı"
+  LangString opdsUnFinishText ${LANG_TURKISH} "${PRODUCTNAME} bu bilgisayardan kaldırıldı."
+
+  ; File Explorer right-click (hooks.nsh, #945)
+  LangString opdsVerbCombineHere ${LANG_TURKISH} "Burada tek PDF'te birleştir (${PRODUCTNAME})"
+  LangString opdsVerbCombine ${LANG_TURKISH} "Tek PDF'te birleştir (${PRODUCTNAME})"
+  LangString opdsVerbConvert ${LANG_TURKISH} "PDF'e dönüştür (${PRODUCTNAME})"
+  LangString opdsVerbConvertCombine ${LANG_TURKISH} "Dönüştürüp tek PDF'te birleştir (${PRODUCTNAME})"
+!endif
+
 !ifdef LANG_ENGLISH
   LangString opdsWelcomeTitle ${LANG_ENGLISH} "Welcome to ${PRODUCTNAME}"
   LangString opdsVersion ${LANG_ENGLISH} "Version ${VERSION}"

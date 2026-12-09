@@ -109,9 +109,9 @@ test('in beeld schuiven: alleen als het item buiten beeld staat', () => {
   assert.equal(scrollVoorItem(null, { top: 0, bottom: 1 }, 0), null);
 });
 
-test('alle 40 talen hebben het zoekveld vertaald', () => {
+test('beide talen hebben het zoekveld vertaald', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const lees = (taal) => JSON.parse(readFileSync(join(LOCALES, taal, 'properties.json'), 'utf8')).leftPanel || {};
   const en = lees('en');
   for (const taal of talen) {

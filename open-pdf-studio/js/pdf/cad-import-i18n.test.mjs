@@ -14,22 +14,6 @@ const placeholders = (s) => (s.match(/\{\{\w+\}\}/g) || []).sort();
 
 // Words that really are the same as in English in that language.
 const SAME_AS_ENGLISH = {
-  ca: ["Text"],
-  cs: ["Minimum:", "Text"],
-  da: ["Rotation:", "Minimum:", "Stop"],
-  de: ["Minimum:", "Text"],
-  fr: ["portrait"],
-  hr: ["Minimum:"],
-  hu: ["Minimum:"],
-  id: ["Area:", "Margin:", "Area: {{width}} × {{height}} mm", "Minimum:"],
-  it: ["Area:", "Area: {{width}} × {{height}} mm"],
-  ms: ["Minimum:", "Import", "unit {{unit}} ({{source}})"],
-  nb: ["Minimum:"],
-  nl: ["{{n}} viewports", "Minimum:"],
-  pl: ["Minimum:"],
-  ro: ["Text", "Include"],
-  sk: ["Minimum:", "Text"],
-  sv: ["Rotation:", "Minimum:", "Text"],
   tr: ["Minimum:"],
 };
 
@@ -45,9 +29,9 @@ const VENSTER = [
 
 const NOG_NIET_IN_HET_VENSTER = [];
 
-test("all 40 locales have the same DWG/DXF import keys as English, none empty", () => {
+test("both locales have the same DWG/DXF import keys as English, none empty", () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = block("en");
   assert.ok(Object.keys(en).length >= 180);
   for (const locale of locales) {
@@ -123,52 +107,6 @@ test("every import key used in the code exists", () => {
   for (const key of Object.keys(en)) {
     assert.ok(used.has(key) || reserved.has(key), `cadImport.${key} is in the locales but never used`);
   }
-});
-
-// zh is Simplified Chinese; a Traditional character in the CAD blocks means a
-// translation slipped in from the wrong script (#400).
-const TRADITIONEEL = [..."圖匯檔視儲選顯邊線紙預頁標註點層開關進導寬單個數參樣縮轉換繪塊對齊體顏為應圍來東讀寫產項條處適裡兩隱聯錯訊執內輸檢複製復點"];
-
-test("the Chinese CAD texts are written in simplified characters", () => {
-  const blokken = {
-    "dialogs.json cadImport": readJson("zh", "dialogs.json").cadImport,
-    "dialogs.json cadExport": readJson("zh", "dialogs.json").cadExport,
-    "appMenu.json importPanel": Object.fromEntries(
-      Object.entries(readJson("zh", "appMenu.json").importPanel).filter(([k]) => k.toLowerCase().includes("cad")),
-    ),
-    "appMenu.json exportPanel": Object.fromEntries(
-      Object.entries(readJson("zh", "appMenu.json").exportPanel || {}).filter(([k]) => k.toLowerCase().includes("cad")),
-    ),
-    "ribbon.json home": Object.fromEntries(
-      Object.entries(readJson("zh", "ribbon.json").home || {}).filter(([k]) => k.toLowerCase().includes("cad")),
-    ),
-  };
-  const gevonden = [];
-  for (const [waar, blok] of Object.entries(blokken)) {
-    for (const [key, text] of Object.entries(blok || {})) {
-      const fout = TRADITIONEEL.filter((c) => String(text).includes(c));
-      if (fout.length) gevonden.push(`${waar} ${key}: ${fout.join("")} in "${text}"`);
-    }
-  }
-  assert.deepEqual(gevonden, []);
-});
-
-// zh and ja write their own punctuation full-width (，、；：（）) next to Han
-// and kana; an ASCII comma or bracket glued to a Han character is a slip.
-test("the Chinese and Japanese CAD texts use full-width punctuation next to Han and kana", () => {
-  const cjk = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}";
-  const naast = new RegExp(`[${cjk}][,;:()]|[,;:()][${cjk}]`, "gu");
-  const gevonden = [];
-  for (const locale of ["zh", "ja"]) {
-    const d = readJson(locale, "dialogs.json");
-    for (const [blok, teksten] of Object.entries({ cadImport: d.cadImport, cadExport: d.cadExport })) {
-      for (const [key, text] of Object.entries(teksten || {})) {
-        const fout = String(text).match(naast);
-        if (fout) gevonden.push(`${locale} ${blok}.${key}: ${fout.join(" ")} in "${text}"`);
-      }
-    }
-  }
-  assert.deepEqual(gevonden, []);
 });
 
 test("house rules in the import dialog: no cursor, no rounded corners, no animations", () => {

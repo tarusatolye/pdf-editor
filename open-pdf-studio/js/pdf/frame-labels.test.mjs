@@ -30,7 +30,7 @@ async function vertaler(taal) {
 const A1_LIGGEND = { widthMm: 841, heightMm: 594, label: 'A1' };
 
 test('every language has a name for each built-in style and both orientations', () => {
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const nd = lees(taal).newDoc || {};
     for (const stijl of BUILTIN_FRAME_STYLES) {
@@ -61,13 +61,13 @@ test('the new keys appear only once in each dialogs file', () => {
   }
 });
 
-test('English and Dutch names for the built-in styles', async () => {
+test('English and Turkish names for the built-in styles', async () => {
   const en = await vertaler('en');
-  const nl = await vertaler('nl');
+  const tr = await vertaler('tr');
   assert.deepEqual(BUILTIN_FRAME_STYLES.map((s) => frameStyleLabel(s, en)),
     ['Large format', 'Detail sheet', 'Cover sheet']);
-  assert.deepEqual(BUILTIN_FRAME_STYLES.map((s) => frameStyleLabel(s, nl)),
-    ['Grootformaat', 'Detailblad', 'Voorblad']);
+  assert.deepEqual(BUILTIN_FRAME_STYLES.map((s) => frameStyleLabel(s, tr)),
+    ['Büyük format', 'Detay sayfası', 'Kapak sayfası']);
 });
 
 test('a custom prefix keeps its own name, also for names that exist on Object', async () => {
@@ -81,15 +81,14 @@ test('a custom prefix keeps its own name, also for names that exist on Object', 
 
 test('the caption is translated and has no raw file name', async () => {
   const en = await vertaler('en');
-  const nl = await vertaler('nl');
-  const de = await vertaler('de');
+  const tr = await vertaler('tr');
   const frame = { stijl: 'grootformaat', fileName: 'grootformaat_a1_liggend.pdf' };
   assert.equal(framePreviewText({ dims: A1_LIGGEND, frame, orientation: 'landscape', t: en }),
     'Large format, A1 landscape, 841 x 594 mm');
-  assert.equal(framePreviewText({ dims: A1_LIGGEND, frame, orientation: 'landscape', t: nl }),
-    'Grootformaat, A1 liggend, 841 x 594 mm');
+  assert.equal(framePreviewText({ dims: A1_LIGGEND, frame, orientation: 'landscape', t: tr }),
+    'Büyük format, A1 yatay, 841 x 594 mm');
   assert.equal(framePreviewText({ dims: { widthMm: 594, heightMm: 841, label: 'A1' }, frame,
-    orientation: 'portrait', t: de }), 'Großformat, A1 Hochformat, 594 x 841 mm');
+    orientation: 'portrait', t: tr }), 'Büyük format, A1 dikey, 594 x 841 mm');
   const eigen = { stijl: 'customstudio', fileName: 'customstudio_a1_liggend.pdf' };
   assert.equal(framePreviewText({ dims: A1_LIGGEND, frame: eigen, orientation: 'landscape', t: en }),
     'Customstudio, A1 landscape, 841 x 594 mm');

@@ -12,14 +12,12 @@ import { setTool } from '../../../tools/manager.js';
 import { useTranslation } from '../../../i18n/useTranslation.js';
 import { openDialog } from '../../stores/dialogStore.js';
 import { compareActive, exitCompare } from '../../../compare/compare-store.js';
+import { compressIcon, splitDocumentIcon, openOcr, openDeletePages, openCompress } from './pagina-acties.js';
 
 const reorderIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="6" height="4"/><rect x="3" y="10" width="6" height="4"/><rect x="3" y="17" width="6" height="4"/><path d="M14 5l4 4-4 4M14 13l4 4-4 4M18 9H10M18 17H10" stroke-linecap="round"/></svg>`;
 // Edit Pages (#764): a grid of pages with a pencil — the visual page organizer.
 const editPagesIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="3" width="7" height="8"/><rect x="12" y="3" width="7" height="8"/><rect x="2.5" y="13.5" width="7" height="8"/><path d="M13 21.5l.6-3 6.2-6.2 2.4 2.4-6.2 6.2z"/></svg>`;
-const compressIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9.5 14.5L12 12l2.5 2.5"/></svg>`;
 
-// Eén blad dat in twee delen uiteenvalt (Document splitsen, #381).
-const splitDocumentIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 3h7v7H4z"/><path d="M13 14h7v7h-7z"/><path d="M11 6.5h3.5a2 2 0 012 2V12" stroke-linecap="round"/><path d="M14.5 10l2 2 2-2" stroke-linecap="round"/></svg>`;
 
 // Een slot: documentbeveiliging (#378).
 const securityIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7.5a4 4 0 018 0v3" stroke-linecap="round"/><path d="M12 14.5v2.5" stroke-linecap="round"/></svg>`;
@@ -69,10 +67,7 @@ export default function OrganizeTab() {
           <RibbonButton id="ep-scan-text" title={t('organize.scanText')} icon={scanTextIcon} label={t('organize.scanText')}
             disabled={ro()} active={state.currentTool === 'scanText'} onClick={() => startScanTextTool()} />
           <RibbonButton id="ep-ocr" title={t('organize.ocr')} icon={ocrIcon} label={t('organize.ocr')}
-            disabled={ro()} onClick={() => {
-              const doc = getActiveDocument();
-              openDialog('ocr-language', { totalPages: doc?.pdfDoc?.numPages });
-            }} />
+            disabled={ro()} onClick={openOcr} />
           <RibbonButton id="ep-crop-margins" title={t('home.cropMargins')} icon={cropMarginsIcon} label={t('home.crop')}
             disabled={ro()} onClick={() => {
               const doc = getActiveDocument();
@@ -94,10 +89,7 @@ export default function OrganizeTab() {
               openDialog('resize-pages', { totalPages: doc?.pdfDoc?.numPages, currentPage: doc?.currentPage || 1 });
             }} />
           <RibbonButton id="ep-compress-pdf" title={t('organize.compressPdf')} icon={compressIcon} label={t('organize.compressLabel')}
-            disabled={noPdf()} onClick={async () => {
-              const { getCurrentDocumentSize } = await import('../../../pdf/compress.js');
-              openDialog('compress', { currentSize: getCurrentDocumentSize() });
-            }} />
+            disabled={noPdf()} onClick={openCompress} />
           {/* Grote knoppen: draaien is een van de meest gebruikte paginabewerkingen. */}
           <RibbonButton id="rotate-left" title={t('home.rotateLeft')} icon={rotateLeftIcon} label={t('home.rotateLeft')}
             disabled={ro()} onClick={() => rotateCurrentPage(-90)} />
@@ -112,7 +104,7 @@ export default function OrganizeTab() {
             disabled={noPdf() || isPdfAReadOnly()} onClick={() => showInsertPageDialog()} />
           <RibbonButton id="delete-page" title={t('organize.deletePage')} icon={deletePageIcon} label={t('organize.deleteLabel')}
             disabled={noPdf() || isPdfAReadOnly()}
-            onClick={() => { const doc = getActiveDocument(); openDialog('delete-pages', { totalPages: doc?.pdfDoc?.numPages, currentPage: doc?.currentPage || 1 }); }} />
+            onClick={openDeletePages} />
           <RibbonButton id="extract-pages" title={t('organize.extractPages')} icon={extractPagesIcon} label={t('organize.extractLabel')}
             disabled={noPdf() || isPdfAReadOnly()} onClick={() => showExtractPagesDialog()} />
           <RibbonButton id="split-document" title={t('organize.splitDocument')} icon={splitDocumentIcon} label={t('organize.splitLabel')}
@@ -158,6 +150,8 @@ export default function OrganizeTab() {
               disabled={noPdf() || isPdfAReadOnly()} onClick={async () => { const { showWatermarkDialog } = await import('../../../watermark/watermark-dialog.js'); showWatermarkDialog(); }} />
             <RibbonButton size="small" id="add-header-footer" title={t('organize.addHeaderFooter')} icon={headerFooterIcon} label={t('organize.headerFooter')}
               disabled={noPdf() || isPdfAReadOnly()} onClick={async () => { const { showHeaderFooterDialog } = await import('../../../watermark/watermark-dialog.js'); showHeaderFooterDialog(); }} />
+          </RibbonButtonStack>
+          <RibbonButtonStack>
             <RibbonButton size="small" id="add-bates-number" title="Bates Numaralandırma" icon={batesIcon} label="Bates"
               disabled={noPdf() || isPdfAReadOnly()} onClick={async () => { const { showHeaderFooterDialog } = await import('../../../watermark/watermark-dialog.js'); showHeaderFooterDialog(); }} />
             <RibbonButton size="small" id="manage-watermarks" title={t('organize.manageWatermarks')} icon={manageWatermarksIcon} label={t('organize.manage')}

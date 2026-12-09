@@ -25,13 +25,14 @@ test('beide commando\'s vragen eerst om bevestiging met de uitleg wat er verdwij
   assert.doesNotMatch(bron, /applyRedactionsOverlayWarning/);
 });
 
-test('en en nl zeggen dat de inhoud onder de markeringen verwijderd wordt', () => {
+test('en en tr zeggen dat de inhoud onder de markeringen verwijderd wordt', () => {
   assert.match(lees('en').redactConfirmBody, /removed from the document/);
-  assert.match(lees('nl').redactConfirmBody, /verwijder/i);
-  for (const taal of ['en', 'nl']) {
+  assert.match(lees('tr').redactConfirmBody, /kaldırılır/i);
+  for (const taal of ['en', 'tr']) {
     const c = lees(taal);
-    assert.match(c.redactConfirmPage, /\{\{count\}\}[\s\S]*\{\{page\}\}/);
-    assert.match(c.redactConfirmAll, /\{\{count\}\}[\s\S]*\{\{pages\}\}/);
+    assert.match(c.redactConfirmPage, taal === 'en' ? /\{\{count\}\}[\s\S]*\{\{page\}\}/ : /\{\{page\}\}[\s\S]*\{\{count\}\}/);
+    assert.match(c.redactConfirmAll, /\{\{count\}\}/);
+    assert.match(c.redactConfirmAll, /\{\{pages\}\}/);
     for (const k of ['applyRedactionsTitle', 'applyRedactionsPageConfirm', 'applyRedactionsAllConfirm', 'applyRedactionsOverlayWarning']) {
       assert.equal(c[k], undefined, `${taal}: ${k} is vervallen`);
     }

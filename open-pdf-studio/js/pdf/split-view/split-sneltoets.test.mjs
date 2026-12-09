@@ -200,7 +200,7 @@ test('scheidingslijn: dunne zichtbare lijn, grijpvlak van 4 px aan elke kant, op
   assert.match(gripH, /top: -4px;/);
   assert.match(gripH, /bottom: -4px;/);
   assert.match(gripH, /left: 0;/);
-  assert.match(css, /\.split-host\.split-aan > \.split-divider:hover,\s*\n\.split-host\.split-aan > \.split-divider\.split-divider-slepen \{\s*background: var\(--theme-accent, #0078d4\);/);
+  assert.match(css, /\.split-host\.split-aan > \.split-divider:hover,\s*\n\.split-host\.split-aan > \.split-divider\.split-divider-slepen \{\s*background: var\(--theme-accent, #dc2626\);/);
   // Geen resize- of verplaatscursor op de lijn (projectregel).
   const blok = css.slice(css.indexOf('.split-host.split-aan > .split-divider {'), css.indexOf('/* Het actieve paneel'));
   assert.doesNotMatch(blok, /cursor: (?!default)/);
@@ -213,10 +213,10 @@ test('scheidingslijn: dunne zichtbare lijn, grijpvlak van 4 px aan elke kant, op
 
 // ── Vertalingen ──────────────────────────────────────────────────────────
 
-test('alle 40 talen noemen Groter/Kleiner, echt vertaald', () => {
+test('beide talen noemen Groter/Kleiner, echt vertaald', () => {
   const LOCALES = join(JS, 'i18n/locales');
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const tekst = (taal, k) => JSON.parse(readFileSync(join(LOCALES, taal, 'preferences.json'), 'utf8')).keyboardShortcuts.commands[k];
   for (const k of ['splitPaneLarger', 'splitPaneSmaller']) {
     assert.equal(opdracht(k === 'splitPaneLarger' ? 'view.splitPaneLarger' : 'view.splitPaneSmaller').labelKey, `preferences:keyboardShortcuts.commands.${k}`);
@@ -228,8 +228,8 @@ test('alle 40 talen noemen Groter/Kleiner, echt vertaald', () => {
   }
   assert.equal(tekst('en', 'splitPaneLarger'), 'Make Active Pane Larger');
   assert.equal(tekst('en', 'splitPaneSmaller'), 'Make Active Pane Smaller');
-  assert.equal(tekst('nl', 'splitPaneLarger'), 'Actief paneel groter maken');
-  assert.equal(tekst('nl', 'splitPaneSmaller'), 'Actief paneel kleiner maken');
+  assert.equal(tekst('tr', 'splitPaneLarger'), 'Etkin bölmeyi büyüt');
+  assert.equal(tekst('tr', 'splitPaneSmaller'), 'Etkin bölmeyi küçült');
 });
 
 test('zetVerankerd: een passend paneel houdt zijn zoom bij een andere paneelmaat', async () => {

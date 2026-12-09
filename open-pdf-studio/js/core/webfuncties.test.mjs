@@ -131,11 +131,7 @@ const NAAMRUIMTE = /^https?:\/\/(www\.w3\.org|schemas\.openxmlformats\.org|purl\
 // de browser al uit staat.
 const DIENSTEN = {
   'js/help/release-notes.js': 'js/help/release-notes.js',
-  'js/help/previous-version.js': null, // knop ribbon-previous-version
   'js/core/draagbaar.js': null, // releasepagina via openExtern, knop ribbon-check-updates (#881)
-  // OpenAEC-account: alleen in de desktop-app (accountStore.heeftAccount); de
-  // browserversie heeft de knop niet. Het inloggen zelf loopt via Rust.
-  'js/account/account-model.js': null,
   'js/solid/components/dialogs/FeedbackDialog.jsx': 'js/solid/components/dialogs/FeedbackDialog.jsx',
   'js/solid/data/symbolLibraryOnline.js': 'js/solid/stores/symbolLibraryOnlineStore.js',
   // Extensiecatalogus (#969): downloads via Rust, alleen in de app; de
@@ -160,7 +156,6 @@ test('elk verzoek naar een andere host vraagt eerst externeDienstenAan()', () =>
   const teksten = new Map(bronnen);
   for (const [rel, bewaker] of Object.entries(DIENSTEN)) {
     if (bewaker === null) {
-      assert.equal(bureaubladFunctie('ribbon-previous-version'), 'updater');
       continue;
     }
     assert.match(teksten.get(bewaker) || '', /externeDienstenAan\(/,

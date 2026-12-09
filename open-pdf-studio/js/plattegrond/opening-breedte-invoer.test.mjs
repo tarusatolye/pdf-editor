@@ -128,7 +128,7 @@ const ingevuld = (tekst) => tekst.replace(/\{\{(\w+)\}\}/g, (_, naam) => INGEVUL
 test('every language has the messages of the tool, with the same variables', () => {
   const en = ribbon('en');
   const talen = readdirSync(LOCALES);
-  assert.ok(talen.length >= 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const t = ribbon(taal);
     for (const k of SLEUTELS) {
@@ -136,8 +136,8 @@ test('every language has the messages of the tool, with the same variables', () 
       assert.deepEqual(variabelen(t[k]), variabelen(en[k]), `${taal} ${k} has other variables`);
     }
   }
-  const nl = ribbon('nl');
-  for (const k of SLEUTELS) assert.notEqual(nl[k], en[k], `nl ${k} is translated`);
+  const tr = ribbon('tr');
+  for (const k of SLEUTELS) assert.notEqual(tr[k], en[k], `tr ${k} is translated`);
 });
 
 test('the messages say what to do: an existing wall, the Wall tool, the scale', () => {
@@ -171,7 +171,7 @@ test('the messages fit the status bar: short, and the point comes first', () => 
   // The message area is about a third of the window and shows one line: a
   // long text wraps and is cut off. 110 characters is one line on a full HD
   // window and two on a small one; three lines would show the middle one.
-  for (const taal of ['en', 'nl']) {
+  for (const taal of ['en', 'tr']) {
     const t = ribbon(taal);
     for (const k of SLEUTELS) {
       const tekst = ingevuld(t[k]);

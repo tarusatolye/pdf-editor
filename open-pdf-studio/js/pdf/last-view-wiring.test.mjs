@@ -135,9 +135,9 @@ test('switching the preference off forgets the stored views', () => {
   assert.match(dialog, /if \(!state\.preferences\.reopenAtLastView\) \{\s*import\('\.\.\/\.\.\/\.\.\/pdf\/last-view-app\.js'\)\.then\(m => m\.forgetAllLastViews\(\)\);/);
 });
 
-test('all 40 locales have the text of the preference', () => {
+test('both locales have the text of the preference', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   for (const locale of locales) {
     const general = JSON.parse(readFileSync(join(LOCALES, locale, 'preferences.json'), 'utf8')).general || {};
     assert.equal(typeof general.reopenAtLastView, 'string', `${locale} general.reopenAtLastView missing`);
@@ -145,5 +145,5 @@ test('all 40 locales have the text of the preference', () => {
   }
   const text = (locale) => JSON.parse(readFileSync(join(LOCALES, locale, 'preferences.json'), 'utf8')).general.reopenAtLastView;
   assert.equal(text('en'), 'Reopen documents at the last view');
-  assert.equal(text('nl'), 'Documenten heropenen in de laatste weergave');
+  assert.equal(text('tr'), 'Belgeleri son görünümde yeniden aç');
 });

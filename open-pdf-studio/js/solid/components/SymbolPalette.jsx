@@ -18,7 +18,7 @@ import {
   addCustomGroup, removeCustomGroup, addSymbolToGroup, getCustomGroups, upsertCustomGroup,
   resolveSymbolSvg,
 } from '../stores/symbolStore.js';
-import { matchesLocale, categoryLabel, industryLabel } from '../data/symbolLocales.js';
+import { matchesLocale, categoryLabel, industryLabel, symbolLabel } from '../data/symbolLocales.js';
 import {
   ensureLibraryIndex, libraryIndustries, libraryCountries, indexStatus,
   downloadInfoFor, downloadCountrySector,
@@ -359,7 +359,7 @@ function SymbolContent() {
                       {(sym) => (
                         <button
                           class={`sp-symbol-btn${state.toolOverrides?.stampSvg === sym.svg ? ' active' : ''}${isCatalogusFamilie(sym) ? ' sp-symbol-named' : ''}`}
-                          title={sym.name}
+                          title={symbolLabel(t, sym, cat)}
                           onClick={() => selectSymbol(sym)}
                         >
                           <SymboolMiniatuur class="sp-symbol-icon" sym={sym} cat={cat} />
@@ -368,7 +368,7 @@ function SymbolContent() {
                               welk aanzicht je aanklikt. Platte symboolsets houden
                               hun compacte raster. */}
                           <Show when={isCatalogusFamilie(sym)}>
-                            <span class="sp-symbol-name">{sym.name}</span>
+                            <span class="sp-symbol-name">{symbolLabel(t, sym, cat)}</span>
                           </Show>
                         </button>
                       )}
@@ -673,7 +673,7 @@ export function SymbolSettingsDialog() {
                   <div class="sp-settings-symbols">
                     <For each={cat.symbols}>
                       {(sym) => (
-                        <SymboolMiniatuur class="sp-settings-symbol" title={sym.name} sym={sym} cat={cat} />
+                        <SymboolMiniatuur class="sp-settings-symbol" title={symbolLabel(t, sym, cat)} sym={sym} cat={cat} />
                       )}
                     </For>
                     <Show when={cat.symbols.length === 0}>

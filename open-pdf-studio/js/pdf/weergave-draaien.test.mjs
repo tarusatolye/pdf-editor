@@ -112,9 +112,9 @@ const LOCALES = join(HIER, '../i18n/locales');
 const lees = (locale, ns) => JSON.parse(readFileSync(join(LOCALES, locale, `${ns}.json`), 'utf8'));
 const LINT = ['rotateViewLeft', 'rotateViewRight', 'rotateViewLeftTitle', 'rotateViewRightTitle'];
 
-test('alle 40 talen hebben de teksten voor weergave draaien', () => {
+test('beide talen hebben de teksten voor weergave draaien', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   for (const locale of locales) {
     const view = lees(locale, 'ribbon').view || {};
     for (const key of LINT) {
@@ -138,10 +138,10 @@ test('geen taal valt terug op de Engelse zinnen', () => {
   }
 });
 
-test('de uitleg zegt dat het document niet verandert (Engels en Nederlands)', () => {
+test('de uitleg zegt dat het document niet verandert (Engels en Turks)', () => {
   assert.match(lees('en', 'ribbon').view.rotateViewLeftTitle, /document itself does not change/);
   assert.match(lees('en', 'statusbar').viewRotatedTitle, /document is unchanged/);
-  assert.match(lees('nl', 'ribbon').view.rotateViewRightTitle, /document zelf verandert niet/);
+  assert.match(lees('tr', 'ribbon').view.rotateViewRightTitle, /Belgenin kendisi değişmez/);
 });
 
 // ─── Koppelpunten: elke omrekening tussen scherm en pagina draait mee ──────

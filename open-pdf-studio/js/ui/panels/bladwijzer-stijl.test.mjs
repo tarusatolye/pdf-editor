@@ -88,9 +88,9 @@ test('css-kleuren lezen, transparant telt niet', () => {
   assert.equal(leesCssKleur('transparent'), null);
 });
 
-test('alle 40 talen hebben kleur, vet en cursief voor bladwijzers', () => {
+test('beide talen hebben kleur, vet en cursief voor bladwijzers', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const lees = (taal, ns) => JSON.parse(readFileSync(join(LOCALES, taal, `${ns}.json`), 'utf8')).bookmark || {};
   const menu = ['color', 'colorDefault', 'colorCustom', 'bold', 'italic', ...BLADWIJZER_KLEUREN.map(k => kleurLabelSleutel(k.sleutel).slice('bookmark.'.length))];
   for (const taal of talen) {

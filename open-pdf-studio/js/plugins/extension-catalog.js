@@ -16,9 +16,9 @@
 // /extensions.json.
 
 /** De catalogus van het project: het bestand op de main-tak van deze repository. */
-export const STANDAARD_CATALOGUS = 'https://raw.githubusercontent.com/OpenAEC-Foundation/open-pdf-studio/main/extensions.json';
+export const STANDAARD_CATALOGUS = 'https://raw.githubusercontent.com/tarusatolye/pdf-editor/main/extensions.json';
 /** Waar auteurs zien hoe ze hun extensie aanmelden. */
-export const CATALOGUS_PAGINA = 'https://github.com/OpenAEC-Foundation/open-pdf-studio/blob/main/extensions.json';
+export const CATALOGUS_PAGINA = 'https://github.com/tarusatolye/pdf-editor/blob/main/extensions.json';
 
 export const CATALOGUS_FORMAAT = 1;
 export const MAX_BESCHRIJVING = 400;

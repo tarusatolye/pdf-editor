@@ -532,7 +532,7 @@ function leesLiveStand(doc, { metBeeld = false } = {}) {
     vp: null,
     layout: null,
     bevroren: null,
-    achtergrond: achtergrondKleur(),
+    achtergrond: '',
   };
   if (liveViewportToont(doc)) {
     const ankers = leesAnkers();
@@ -1168,8 +1168,7 @@ function paginaBeelden(doc, plaatsingen, W, H, dpr) {
 
 // De kleur rond de pagina's in het tweede paneel: de eigen kleur van de
 // gebruiker (#859), anders wat de viewer toonde toen het paneel zijn stand
-// kreeg (het lichtgrijs van het viewportcanvas, of het thema rond doorlopende
-// pagina's).
+// kreeg, en anders de achtergrond van het thema.
 function paneelAchtergrond(s) {
   return eigenAchtergrond() || (s?.vp ? achtergrondKleur() : (s?.achtergrond || achtergrondKleur()));
 }

@@ -211,7 +211,7 @@ test('headless test instance: full screen is skipped, the button stays off, no m
 test('every locale explains a refused full screen', () => {
   const dir = new URL('../../i18n/locales/', import.meta.url);
   const talen = fs.readdirSync(dir);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const v = JSON.parse(fs.readFileSync(new URL(`${taal}/ribbon.json`, dir), 'utf8')).view || {};
     assert.equal(typeof v.fullscreenUnavailable, 'string', `${taal} view.fullscreenUnavailable`);

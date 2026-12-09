@@ -189,7 +189,6 @@ test('elke aanroeper van een externe link gebruikt de helper', () => {
     'js/pdf/link-layer.js',
     'js/ui/panels/links.js',
     'js/pdf/email-pdf.js',
-    'js/help/previous-version.js',
     'js/solid/components/preferences/FileAssocTab.jsx',
   ]) {
     const tekst = new Map(bronnen).get(rel);

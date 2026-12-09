@@ -294,7 +294,7 @@ test('het lint toont de wandopties alleen bij het wandgereedschap', () => {
 test('elke taal heeft de teksten van de wandopties', () => {
   const LOCALES = new URL('../../i18n/locales/', import.meta.url);
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const json = (taal, bestand) => JSON.parse(readFileSync(new URL(`${taal}/${bestand}.json`, LOCALES), 'utf8'));
   const lint = ['wallThickness', 'wallThicknessTip', 'wallLocationLine', 'wallLocationLineTip',
     'wallLocationCenter', 'wallLocationLeft', 'wallLocationRight'];
@@ -310,6 +310,6 @@ test('elke taal heeft de teksten van de wandopties', () => {
     }
   }
   assert.equal(json('en', 'ribbon').drawing.wallLocationLeft, 'Left face');
-  assert.equal(json('nl', 'ribbon').drawing.wallLocationLeft, 'Linkervlak');
+  assert.equal(json('tr', 'ribbon').drawing.wallLocationLeft, 'Sol yüz');
   assert.equal(json('en', 'properties').wall.kinds.cmu, 'CMU');
 });

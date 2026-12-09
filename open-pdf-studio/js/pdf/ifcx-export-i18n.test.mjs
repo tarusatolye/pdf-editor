@@ -15,13 +15,11 @@ const placeholders = (s) => (s.match(/\{\{\w+\}\}/g) || []).sort();
 const source = (rel) => readFileSync(join(HERE, rel), 'utf8').replace(/\r\n/g, '\n');
 
 // Words that really are the same as in English in that language.
-const SAME_AS_ENGLISH = {
-  fr: ['Pages :'],
-};
+const SAME_AS_ENGLISH = {};
 
-test('all 40 locales have the same IFCX export keys as English, none empty, same placeholders', () => {
+test('both locales have the same IFCX export keys as English, none empty, same placeholders', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = block('en');
   assert.ok(Object.keys(en).length >= 20);
   for (const locale of locales) {

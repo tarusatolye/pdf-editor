@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   STANDAARD_ACHTERGROND, CSS_VARIABELE, ACHTERGROND_GEWIJZIGD,
-  normaliseerAchtergrond, achtergrondKleur, eigenAchtergrond, zetPaginaAchtergrond,
+  normaliseerAchtergrond, achtergrondKleur, eigenAchtergrond, zetPaginaAchtergrond, themaAchtergrond,
 } from './pagina-achtergrond.js';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
@@ -26,7 +26,7 @@ function nepOmgeving() {
   return { props, root, venster, meldingen };
 }
 
-test('de standaard blijft het lichtgrijs van nu; de voorkeur is leeg tot de gebruiker kiest', () => {
+test('de standaard volgt het thema (zonder DOM lichtgrijs); de voorkeur is leeg tot de gebruiker kiest', () => {
   assert.equal(STANDAARD_ACHTERGROND, '#e0e0e0');
   assert.equal(CSS_VARIABELE, '--page-area-bg');
   assert.match(lees('core/constants.ts'), /\n\s+pageBackgroundColor: '',\n/);
@@ -78,6 +78,21 @@ test('zonder DOM (node, worker) gaat zetten niet stuk', () => {
   }
 });
 
+test('zonder eigen kleur de achtergrond van het thema; een ander thema geeft een andere kleur', () => {
+  let thema = 'dark';
+  const kleuren = { dark: ' #141417', light: ' #eef1f5' };
+  const root = { getAttribute: () => thema };
+  const oud = globalThis.getComputedStyle;
+  globalThis.getComputedStyle = () => ({ getPropertyValue: (k) => (k === '--theme-bg' ? kleuren[thema] : '') });
+  try {
+    assert.equal(themaAchtergrond(root), '#141417');
+    thema = 'light';
+    assert.equal(themaAchtergrond(root), '#eef1f5');
+  } finally {
+    globalThis.getComputedStyle = oud;
+  }
+});
+
 // ── Waar de kleur gebruikt wordt ─────────────────────────────────────────
 
 test('enkele pagina (viewportcanvas): beide achtergrondvlakken uit achtergrondKleur()', () => {
@@ -91,9 +106,9 @@ test('doorlopend en facing (#pdf-container), het tweede paneel en Vergelijken: d
   const css = lees('../styles/layout.css');
   assert.match(css, /\.main-view #pdf-container\.visible \{\s*background: var\(--page-area-bg, transparent\);\s*\}/);
   const paneel = css.slice(css.indexOf('.split-host.split-aan > .split-pane {'));
-  assert.match(paneel.slice(0, paneel.indexOf('}')), /background: var\(--page-area-bg, #e0e0e0\);/);
+  assert.match(paneel.slice(0, paneel.indexOf('}')), /background: var\(--page-area-bg, var\(--theme-bg, #e0e0e0\)\);/);
   const cmp = lees('solid/components/compare/CompareView.jsx');
-  assert.match(cmp, /class="compare-view"\s*\n\s*style=\{`[^`]*background:var\(--page-area-bg, #2a2a2a\);`\}/);
+  assert.match(cmp, /class="compare-view"\s*\n\s*style=\{`[^`]*background:var\(--page-area-bg, var\(--theme-bg, #2a2a2a\)\);`\}/);
 });
 
 test('gesplitste weergave: tekent het tweede paneel met de gekozen kleur en volgt een wijziging', () => {
@@ -132,7 +147,7 @@ test('Voorkeuren > Paginaweergave > Weergave: kleurkiezer en Standaard', () => {
   const weergave = tab.slice(tab.indexOf("t('pageDisplay.rendering')"), tab.indexOf("t('pageDisplay.actualSize')"));
   assert.match(weergave, /t\('pageDisplay\.backgroundColor'\)/);
   assert.match(weergave, /id="pref-page-background"/);
-  assert.match(weergave, /<PrefColorPicker value=\{\(\) => p\.pageBackgroundColor\[0\]\(\) \|\| STANDAARD_ACHTERGROND\} setValue=\{\(v\) => p\.pageBackgroundColor\[1\]\(normaliseerAchtergrond\(v\)\)\} \/>/);
+  assert.match(weergave, /<PrefColorPicker value=\{\(\) => p\.pageBackgroundColor\[0\]\(\) \|\| themaAchtergrond\(\)\} setValue=\{\(v\) => p\.pageBackgroundColor\[1\]\(normaliseerAchtergrond\(v\)\)\} \/>/);
   assert.match(weergave, /id="pref-page-background-default"[^>]*onClick=\{\(\) => p\.pageBackgroundColor\[1\]\(''\)\}/);
   assert.match(weergave, /t\('pageDisplay\.backgroundColorDefault'\)/);
   assert.match(weergave, /t\('pageDisplay\.backgroundColorHint'\)/);
@@ -147,16 +162,16 @@ test('direct zichtbaar: voorbeeld tijdens het kiezen, Annuleren zet terug, Opsla
   assert.match(toepassen.slice(0, toepassen.indexOf('\n}\n')), /zetPaginaAchtergrond\(state\.preferences\.pageBackgroundColor\);/);
 });
 
-test('alle 40 talen hebben de teksten, echt vertaald', () => {
+test('beide talen hebben de teksten, echt vertaald', () => {
   const LOCALES = join(JS, 'i18n/locales');
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const blok = (taal) => JSON.parse(readFileSync(join(LOCALES, taal, 'preferences.json'), 'utf8')).pageDisplay;
   const en = blok('en');
   assert.equal(en.backgroundColor, 'Background color');
   assert.equal(en.backgroundColorDefault, 'Default');
-  assert.equal(blok('nl').backgroundColor, 'Achtergrondkleur');
-  assert.equal(blok('nl').backgroundColorDefault, 'Standaard');
+  assert.equal(blok('tr').backgroundColor, 'Arka plan rengi');
+  assert.equal(blok('tr').backgroundColorDefault, 'Varsayılan');
   const gekopieerd = [];
   for (const taal of talen) {
     for (const k of ['backgroundColor', 'backgroundColorDefault', 'backgroundColorHint']) {

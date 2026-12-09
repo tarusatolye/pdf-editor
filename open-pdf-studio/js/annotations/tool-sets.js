@@ -595,7 +595,7 @@ export function moveItem(catalog, itemId, toSetId, index = null) {
 // ── Exchange file ─────────────────────────────────────────────────────────
 
 /** One tool set as the text of an exchange file. */
-export function serializeToolSet(set, { now = null, app = 'Open PDF Studio' } = {}) {
+export function serializeToolSet(set, { now = null, app = 'tPDF' } = {}) {
   const clean = normalizeSet(set);
   if (!clean) throw new Error('invalid tool set');
   return JSON.stringify({
@@ -666,7 +666,7 @@ export function parseToolSetFile(text) {
 }
 
 /** Several tool sets as the text of one exchange file (version 2). */
-export function serializeToolSets(sets, { now = null, app = 'Open PDF Studio' } = {}) {
+export function serializeToolSets(sets, { now = null, app = 'tPDF' } = {}) {
   const clean = (Array.isArray(sets) ? sets : []).map(normalizeSet).filter(Boolean);
   if (clean.length === 0) throw new Error('no tool sets');
   return JSON.stringify({

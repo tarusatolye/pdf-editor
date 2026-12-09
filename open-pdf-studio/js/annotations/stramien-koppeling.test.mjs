@@ -412,8 +412,8 @@ test('verborgen parameters worden geen gereedschapsstandaard', () => {
 const lees = (pad) => readFileSync(new URL(pad, import.meta.url), 'utf8');
 const leesJson = (pad) => JSON.parse(lees(pad));
 
-test('de vertaalsleutels bestaan in het Engels en het Nederlands', () => {
-  for (const taal of ['en', 'nl']) {
+test('de vertaalsleutels bestaan in het Engels en het Turks', () => {
+  for (const taal of ['en', 'tr']) {
     const ctx = leesJson(`../i18n/locales/${taal}/context.json`);
     assert.ok(ctx.annotation.gridEndLock, `${taal} context annotation.gridEndLock`);
     assert.ok(ctx.annotation.gridEndUnlock, `${taal} context annotation.gridEndUnlock`);
@@ -422,9 +422,9 @@ test('de vertaalsleutels bestaan in het Engels en het Nederlands', () => {
       assert.ok(props.parametricSymbol[k], `${taal} properties parametricSymbol.${k}`);
     }
   }
-  const nl = leesJson('../i18n/locales/nl/context.json');
+  const tr = leesJson('../i18n/locales/tr/context.json');
   const en = leesJson('../i18n/locales/en/context.json');
-  assert.notEqual(nl.annotation.gridEndLock, en.annotation.gridEndLock, 'nl is vertaald');
+  assert.notEqual(tr.annotation.gridEndLock, en.annotation.gridEndLock, 'tr is vertaald');
 });
 
 test('menu, paneel, greep en sleep gebruiken de koppeling', () => {

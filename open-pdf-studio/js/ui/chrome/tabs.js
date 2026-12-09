@@ -674,7 +674,7 @@ export function updateTabBar() {
  */
 export function updateWindowTitle() {
   const doc = getActiveDocument();
-  const baseTitle = 'PDF Editor';
+  const baseTitle = 'tPDF';
 
   // Update document.title (browser/OS window title)
   if (doc) {

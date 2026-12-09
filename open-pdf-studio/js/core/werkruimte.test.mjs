@@ -215,7 +215,7 @@ test('het werkruimtemenu staat op het tabblad Beeld en elke taal heeft de tekste
     const w = JSON.parse(readFileSync(new URL(`${taal}/ribbon.json`, locales), 'utf8')).workspace;
     assert.deepEqual(Object.keys(w).sort(), Object.keys(en).sort(), taal);
   }
-  const nl = JSON.parse(readFileSync(new URL('nl/ribbon.json', locales), 'utf8')).workspace;
-  assert.equal(nl.button, 'Werkruimte');
+  const tr = JSON.parse(readFileSync(new URL('tr/ribbon.json', locales), 'utf8')).workspace;
+  assert.equal(tr.button, 'Çalışma alanı');
   assert.equal(en.button, 'Workspace');
 });

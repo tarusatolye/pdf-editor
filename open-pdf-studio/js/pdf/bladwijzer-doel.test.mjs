@@ -188,13 +188,4 @@ test('het venster en de menu\'s bieden de bestemming aan, in elke taal', () => {
     }
     assert.ok(c.textSelection.bookmarkSelection, `${taal} context.textSelection.bookmarkSelection`);
   }
-  // Nederlands en Spaans zijn echt vertaald.
-  const en = lees('en', 'dialogs').bookmark;
-  for (const taal of ['nl', 'es']) {
-    const d = lees(taal, 'dialogs').bookmark;
-    for (const sleutel of ['destinationLabel', 'destKeep', 'destSelection', 'destView', 'destPageTop']) {
-      assert.notEqual(d[sleutel], en[sleutel], `${taal} ${sleutel}`);
-    }
-    assert.notEqual(lees(taal, 'context').bookmark.setDestView, lees('en', 'context').bookmark.setDestView);
-  }
 });

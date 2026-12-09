@@ -1,6 +1,4 @@
 import { Show, Switch, Match, onMount, onCleanup, lazy } from 'solid-js';
-import { heeftAccount } from '../../stores/accountStore.js';
-import { SUPERCLOUD_OPSLAG_AAN } from '../../../account/account-model.js';
 import { isAppMenuOpen, closeAppMenu, getActivePanel, setActivePanel } from '../../stores/appMenuStore.js';
 import { openDialog } from '../../stores/dialogStore.js';
 // De panelen van het Bestand-menu laden pas als het menu voor het eerst
@@ -40,14 +38,13 @@ function MenuItem(props) {
       class={`app-menu-item${props.active ? ' active' : ''}`}
       id={props.id}
       title={geenWebvariant() ? meldingTekst(i18next.t.bind(i18next), props.label) : undefined}
-      disabled={geenWebvariant() || props.disabled === true || !!props.binnenkort}
-      classList={{ 'app-menu-item-binnenkort': !!props.binnenkort }}
-      onClick={props.binnenkort ? undefined : props.onClick}
+      disabled={geenWebvariant() || props.disabled === true}
+      onClick={props.onClick}
     >
       <span class="app-menu-item-icon" innerHTML={props.icon} />
       <span class="app-menu-item-label">{props.label}</span>
       {/* Nog niet beschikbaar: "Binnenkort" waar anders de sneltoets staat. */}
-      <span class="app-menu-item-shortcut">{props.binnenkort || props.shortcut || ''}</span>
+      <span class="app-menu-item-shortcut">{props.shortcut || ''}</span>
     </button>
   );
 }
@@ -156,12 +153,6 @@ export default function AppMenu() {
             {/* Alleen-lezen van de site (een oudere versie, #712): opslaan staat uit, Opslaan als (een download) niet. */}
             <MenuItem icon={ICONS.save} label={t('save')} shortcut={sneltoetsVoor('file.save')} disabled={state.documents[state.activeDocumentIndex]?.hostAlleenLezen === true} onClick={() => actionAndClose(savePDF)} />
             <MenuItem icon={ICONS.saveAs} label={t('saveAs')} shortcut={sneltoetsVoor('file.saveAs')} onClick={() => actionAndClose(savePDFAs)} />
-            {/* Opslaan in de SuperCloud: alleen in de desktop-app, met het OpenAEC-account. Nog niet
-                beschikbaar (SUPERCLOUD_OPSLAG_AAN in js/account/account-model.js). */}
-            <Show when={heeftAccount()}>
-              <MenuItem id="menu-save-supercloud" icon={ICONS.cloud} label={t('saveSuperCloud')}
-                binnenkort={SUPERCLOUD_OPSLAG_AAN ? undefined : t('comingSoon')} onClick={() => {}} />
-            </Show>
             <MenuItem id="menu-save-as-ifcx" icon={ICONS.saveAs} label={ifcxOpslaanLabel(t('saveAs'))} disabled={!state.documents[state.activeDocumentIndex]} onClick={() => actionAndClose(opslaanAlsIfcx)} />
             <MenuItem id="menu-pdfa" icon={ICONS.pdfa} label={t('pdfa')} disabled={!state.documents[state.activeDocumentIndex]} onClick={() => actionAndClose(() => openDialog('pdfa'))} />
             <MenuItem id="menu-print" icon={ICONS.print} label={t('print')} shortcut={sneltoetsVoor('file.print')} onClick={() => actionAndClose(showPrintDialog)} />

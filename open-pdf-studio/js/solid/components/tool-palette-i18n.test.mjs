@@ -44,25 +44,25 @@ async function start(t, browser, stored) {
   return { instance, kies };
 }
 
-const deuren = { id: 'nen1414-td', name: 'NL NEN 1414 — Deuren', builtin: true };
+const deuren = { id: 'nen1414-td', name: 'NEN 1414 — Deuren', builtin: true };
 
-test('German system locale, English preference: palette texts are English', async (t) => {
+test('Unsupported system locale, English preference: palette texts are English', async (t) => {
   const { instance, kies } = await start(t, { languages: ['de-DE', 'de'], language: 'de-DE' });
   const tr = (k, o) => instance.t(k, { ns: 'ribbon', ...o });
-  assert.equal(instance.language, 'de');
-  assert.equal(tr('view.toolPaletteLabel'), 'Werkzeugpalette');
-  assert.equal(categoryLabel(tr, deuren), 'NL NEN 1414 — Türen');
+  assert.equal(instance.language, 'tr');
+  assert.equal(tr('view.toolPaletteLabel'), 'Araç Paleti');
+  assert.equal(categoryLabel(tr, deuren), 'Güvenlik işaretleri — Kapılar');
 
   await kies('en');
   assert.equal(tr('view.toolPaletteLabel'), 'Tool Palette');
   assert.equal(tr('symbolPalette.search'), 'Search symbols...');
   assert.equal(tr('symbolPalette.settingsTitle'), 'Symbol Library Settings');
   assert.equal(tr('palette.smallIcons'), 'Small Icons');
-  assert.equal(categoryLabel(tr, deuren), 'NL NEN 1414 — Doors');
+  assert.equal(categoryLabel(tr, deuren), 'Safety signs — Doors');
   assert.equal(tr('symbolPalette.downloading', { current: 2, total: 5, label: 'x' }), 'Downloading 2/5: x');
 
-  await kies('fr');
-  assert.equal(categoryLabel(tr, deuren), 'NL NEN 1414 — Portes');
+  await kies('tr');
+  assert.equal(categoryLabel(tr, deuren), 'Güvenlik işaretleri — Kapılar');
 });
 
 test('custom and downloaded groups keep their own name', () => {
@@ -96,7 +96,7 @@ test('the palette components contain no fixed interface text', () => {
 
 test('every language has every palette text, with the same placeholders', () => {
   const talen = fs.readdirSync(LOCALES);
-  assert.ok(talen.length >= 40);
+  assert.equal(talen.length, 2);
   const en = ribbon('en');
   const plat = (o, pre = '') => Object.entries(o).flatMap(([k, v]) => (
     typeof v === 'object' ? plat(v, `${pre}${k}.`) : [[`${pre}${k}`, v]]));
@@ -117,28 +117,19 @@ test('every language has every palette text, with the same placeholders', () => 
   }
 });
 
-test('Dutch category names match the names in the data files', () => {
-  const nl = ribbon('nl').symbolPalette.categories;
-  const data = lees('../data/nlSymbolLibrary.js');
-  let gevonden = 0;
-  for (const [, id, naam] of data.matchAll(/id: '(nl-[a-z-]+)',\n(?:\s*\/\/.*\n|\s*builtin: true,\n)*\s*name: '([^']+)'/g)) {
-    assert.equal(nl[id], naam, id);
-    gevonden++;
+test('every built-in category id in the data files has a name in both languages', () => {
+  const ids = [];
+  for (const [, id] of lees('../data/nlSymbolLibrary.js').matchAll(/id: '(nl-[a-z-]+)',\n(?:\s*\/\/.*\n|\s*builtin: true,\n)*\s*name: '([^']+)'/g)) ids.push(id);
+  assert.equal(ids.length, 5);
+  for (const [, prefix] of lees('../data/nen1414-metadata.js').matchAll(/'(T[a-z]+)': \{ name: '([^']+)'/g)) ids.push(`nen1414-${prefix.toLowerCase()}`);
+  assert.equal(ids.length, 12);
+  for (const [, id] of lees('../data/gdtSymbolLibrary.js').matchAll(/id: '(gdt-[a-z-]+)',\n\s*name: '([^']+)'/g)) ids.push(id);
+  assert.equal(ids.length, 13);
+  for (const taal of ['en', 'tr']) {
+    const categorieen = ribbon(taal).symbolPalette.categories;
+    assert.equal(Object.keys(categorieen).length, 13, taal);
+    for (const id of ids) assert.ok(categorieen[id]?.trim(), `${taal} ${id}`);
   }
-  assert.equal(gevonden, 5);
-  const nen = lees('../data/nen1414-metadata.js');
-  for (const [, prefix, naam] of nen.matchAll(/'(T[a-z]+)': \{ name: '([^']+)'/g)) {
-    assert.equal(nl[`nen1414-${prefix.toLowerCase()}`], naam, prefix);
-    gevonden++;
-  }
-  assert.equal(gevonden, 12);
-  const gdt = lees('../data/gdtSymbolLibrary.js');
-  for (const [, id, naam] of gdt.matchAll(/id: '(gdt-[a-z-]+)',\n\s*name: '([^']+)'/g)) {
-    assert.equal(nl[id], naam, id);
-    gevonden++;
-  }
-  assert.equal(gevonden, 13);
-  assert.equal(Object.keys(nl).length, 13);
 });
 
 // The Industry list in the library settings showed the Dutch sector labels
@@ -148,15 +139,16 @@ test('Industry list follows the app language', async (t) => {
   const tr = (k, o) => instance.t(k, { ns: 'ribbon', ...o });
   await kies('en');
   assert.equal(industryLabel(tr, { id: 'electrical', name: SECTOR_LABELS.electrical }), 'Electrical engineering');
-  assert.equal(industryLabel(tr, { id: 'aec', name: 'AEC (Bouw)' }), 'AEC (Construction)');
+  assert.equal(industryLabel(tr, { id: 'aec', name: 'Bouw' }), 'Construction');
   // A sector the app does not know yet keeps the label it came with.
   assert.equal(industryLabel(tr, { id: 'nieuw-x', name: 'nieuw-x' }), 'nieuw-x');
-  await kies('de');
-  assert.equal(industryLabel(tr, { id: 'mep', name: SECTOR_LABELS.mep }), 'Gebäudetechnik (TGA)');
+  await kies('tr');
+  assert.equal(industryLabel(tr, { id: 'mep', name: SECTOR_LABELS.mep }), 'Bina tesisatı (MEP)');
 
   // Every known sector id has a key, and the dialog uses the helper.
   const en = ribbon('en').symbolPalette.sectors;
   for (const id of Object.keys(SECTOR_LABELS)) assert.ok(en[id], `sector ${id}`);
-  assert.equal(ribbon('nl').symbolPalette.sectors.electrical, SECTOR_LABELS.electrical);
+  const trSectors = ribbon('tr').symbolPalette.sectors;
+  for (const id of Object.keys(SECTOR_LABELS)) assert.ok(trSectors[id], `tr sector ${id}`);
   assert.match(lees('./SymbolPalette.jsx'), /\{industryLabel\(t, ind\)\}/);
 });

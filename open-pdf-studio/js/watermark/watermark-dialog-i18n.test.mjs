@@ -14,7 +14,7 @@ const plaatshouders = (s) => [...String(s).matchAll(/\{\{(\w+)\}\}/g)].map((m) =
 const SLEUTELS = ['autoFit', 'autoFitHint', 'increaseFontSize', 'decreaseFontSize', 'textHistory', 'removeFromHistory'];
 
 test('every locale has the watermark dialog strings', () => {
-  assert.ok(talen.length >= 40);
+  assert.equal(talen.length, 2);
   const en = dialogs('en');
   for (const taal of talen) {
     const t = dialogs(taal);
@@ -27,9 +27,9 @@ test('every locale has the watermark dialog strings', () => {
   }
 });
 
-test('English and Dutch wording', () => {
+test('English and Turkish wording', () => {
   assert.equal(dialogs('en').autoFit, 'Auto-fit to page');
-  assert.equal(dialogs('nl').autoFit, 'Automatisch passend op pagina');
+  assert.equal(dialogs('tr').autoFit, 'Sayfaya otomatik sığdır');
   assert.equal(dialogs('en').removeFromHistory, 'Remove from history');
-  assert.equal(dialogs('nl').removeFromHistory, 'Verwijderen uit geschiedenis');
+  assert.equal(dialogs('tr').removeFromHistory, 'Geçmişten kaldır');
 });

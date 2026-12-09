@@ -88,7 +88,7 @@ test('every pattern id is unique and has a known category', () => {
 });
 
 test('every pattern and category has a name in every locale', () => {
-  assert.ok(LOCALES.length >= 39, `only ${LOCALES.length} locales`);
+  assert.equal(LOCALES.length, 2, `${LOCALES.length} locales`);
   for (const l of LOCALES) {
     const namen = pad(props[l], 'appearance.hatchPatterns') || {};
     const ontbreekt = PATROON_IDS.filter((id) => typeof namen[id] !== 'string' || !namen[id].trim());
@@ -245,14 +245,12 @@ test('translated type names exist in every locale and resolve', () => {
     const namen = Object.keys(pad(props[l], 'styleTypeNames.filledArea'));
     assert.deepEqual(namen.sort(), metSleutel.map((t) => t.id).sort(), `${l}: stray type names`);
   }
-  // Dutch keys match the built-in Dutch labels.
-  for (const t of metSleutel) assert.equal(pad(props.nl, t.labelKey), t.label, t.id);
 });
 
 test('styleTypeLabel: translation, missing-key fallback, user rename', () => {
   const entry = TYPEN.find((t) => t.id === 'inb-diagonaal-smal');
-  const tDe = (k) => pad(props.de, k) ?? k;
-  assert.equal(S.styleTypeLabel(entry, tDe), 'Diagonal eng');
+  const tDe = (k) => pad(props.tr, k) ?? k;
+  assert.equal(S.styleTypeLabel(entry, tDe), 'Çapraz tarama sık');
   // i18next returns the key itself when it is missing → Dutch label.
   assert.equal(S.styleTypeLabel(entry, (k) => k), entry.label);
   // Untranslated (NEN 47) entries keep their label.

@@ -63,10 +63,10 @@ const SLEUTELS = {
 // Zinnen die in elke taal anders zijn dan in het Engels.
 const ZINNEN = ['listError', 'renamed', 'errorReadOnly', 'errorInvalidName', 'errorTooLarge', 'errorQuota', 'errorNetwork', 'errorUnsupported'];
 
-test('alle 40 talen hebben de teksten van Opslaan als op de site, met de invulplekken', () => {
+test('beide talen hebben de teksten van Opslaan als op de site, met de invulplekken', () => {
   const locales = join(HIER, '../i18n/locales');
   const talen = readdirSync(locales);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = JSON.parse(lees('../i18n/locales/en/common.json')).hostSaveAs;
   for (const taal of talen) {
     const h = JSON.parse(lees(`../i18n/locales/${taal}/common.json`)).hostSaveAs;

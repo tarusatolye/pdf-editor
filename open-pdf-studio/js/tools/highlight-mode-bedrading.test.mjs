@@ -57,6 +57,6 @@ test('elke taal heeft de teksten van de twee modi', () => {
     const ribbon = JSON.parse(readFileSync(new URL(`${taal}/ribbon.json`, map), 'utf8'));
     for (const k of sleutels) assert.equal(typeof ribbon.comment?.[k], 'string', `${taal}: comment.${k}`);
   }
-  const nl = JSON.parse(readFileSync(new URL('nl/ribbon.json', map), 'utf8'));
-  assert.equal(nl.comment.textHighlight, 'Tekst markeren');
+  const tr = JSON.parse(readFileSync(new URL('tr/ribbon.json', map), 'utf8'));
+  assert.equal(tr.comment.textHighlight, 'Metin vurgulama');
 });

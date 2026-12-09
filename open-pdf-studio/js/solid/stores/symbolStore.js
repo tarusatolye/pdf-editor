@@ -4,7 +4,8 @@ import { nen1414Categorieen, laadNen1414 } from '../data/nen1414-laden.js';
 import { NL_CATEGORIES } from '../data/nlSymbolLibrary.js';
 import { INB_CATEGORIES } from '../data/inbSymbolLibrary.js';
 import { GDT_CATEGORIES } from '../data/gdtSymbolLibrary.js';
-import { matchesLocale, DEFAULT_INDUSTRY, DEFAULT_COUNTRY } from '../data/symbolLocales.js';
+import i18next from 'i18next';
+import { matchesLocale, DEFAULT_INDUSTRY, DEFAULT_COUNTRY, symbolNameKey } from '../data/symbolLocales.js';
 import { state } from '../../core/state.js';
 import { savePreferences } from '../../core/preferences.js';
 import { registerPaletteDock } from './paletteOrder.js';
@@ -146,7 +147,7 @@ const filteredCategories = createMemo(() => {
         ...cat,
         // Naam, id en bij parametrische symbolen ook de maten (K100/5 en
         // de oude schrijfwijze Koker 100x100x5).
-        symbols: cat.symbols.filter(s => symboolPastBijZoekterm(s, q, searchTermsFor))
+        symbols: cat.symbols.filter(s => symboolPastBijZoekterm(s, q, searchTermsFor) || (cat.builtin && symboolPastBijZoekterm({ name: i18next.t(symbolNameKey(s), { ns: 'ribbon', defaultValue: '' }) }, q)))
       }))
       .filter(cat => cat.symbols.length > 0);
   }

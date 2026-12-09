@@ -2,9 +2,9 @@
  * Version Bump Script
  * Updates every version field in the repository at once (#667).
  *
- * Versieschema: JJJJ.W.N — het jaar, het ISO-weeknummer zonder voorloopnul
- * (1–53) en een volgnummer vanaf 0, bijvoorbeeld 2026.43.4. De releasetag is
- * vJJJJ.W.N. De app, de interne crates en pakketten, hun lockfile-items en de
+ * Versieschema: A.B.C zonder voorloopnullen. C: herstel of verbetering, B: een
+ * nieuw onderdeel, A: een wijziging die het hele programma raakt. De releasetag
+ * is vA.B.C. De app, de interne crates en pakketten, hun lockfile-items en de
  * bundels volgen allemaal hetzelfde nummer.
  *
  * Usage:
@@ -12,8 +12,8 @@
  *   node scripts/bump-version.js --check [tag]  schrijft niets; faalt als een
  *                                               versieveld afwijkt van de
  *                                               andere of van de tag
- * Example: node scripts/bump-version.js 2026.43.5
- *          node scripts/bump-version.js --check v2026.43.5
+ * Example: node scripts/bump-version.js 1.0.1
+ *          node scripts/bump-version.js --check v1.0.1
  */
 
 const fs = require('fs');
@@ -22,8 +22,8 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(root, '..');
 
-// JJJJ.W.N zonder voorloopnullen, week 1 t/m 53. De tag is hetzelfde met een v.
-const VERSIE_SCHEMA = /^([1-9]\d{3})\.([1-9]|[1-4]\d|5[0-3])\.(0|[1-9]\d*)$/;
+// A.B.C zonder voorloopnullen. De tag is hetzelfde met een v.
+const VERSIE_SCHEMA = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const TAG_SCHEMA = new RegExp(`^v${VERSIE_SCHEMA.source.slice(1)}`);
 
 function isGeldigeVersie(versie) {
@@ -239,7 +239,7 @@ function controleer({ basis = repoRoot, verwacht } = {}) {
   const pins = GEPUBLICEERDE_RELEASES.map(lees);
   const versie = verwacht ?? velden[0].versies[0];
   const fouten = [];
-  if (!isGeldigeVersie(versie)) fouten.push(`version "${versie}" does not follow YYYY.W.N`);
+  if (!isGeldigeVersie(versie)) fouten.push(`version "${versie}" does not follow A.B.C`);
   for (const { pad, versies } of velden) {
     if (versies.length === 0) fouten.push(`${pad}: no version field found`);
     for (const v of versies) if (v !== versie) fouten.push(`${pad}: ${v} (expected ${versie})`);
@@ -247,7 +247,7 @@ function controleer({ basis = repoRoot, verwacht } = {}) {
   const pinFouten = [];
   for (const { pad, versies } of pins) {
     if (versies.length === 0) pinFouten.push(`${pad}: no version field found`);
-    for (const v of versies) if (!isGeldigeVersie(v)) pinFouten.push(`${pad}: ${v} does not follow YYYY.W.N`);
+    for (const v of versies) if (!isGeldigeVersie(v)) pinFouten.push(`${pad}: ${v} does not follow A.B.C`);
   }
   return { versie, velden, pins, fouten, pinFouten };
 }
@@ -275,8 +275,8 @@ function zetVersie(versie, { basis = repoRoot, log = console.log } = {}) {
 }
 
 function ongeldig(waarde, soort) {
-  const voorbeeld = soort === 'tag' ? 'vYYYY.W.N (e.g. v2026.43.5)' : 'YYYY.W.N (e.g. 2026.43.5)';
-  console.error(`Invalid ${soort}: "${waarde}". Expected ${voorbeeld}: year, ISO week without a leading zero (1-53), sequence number from 0.`);
+  const voorbeeld = soort === 'tag' ? 'vA.B.C (e.g. v1.0.1)' : 'A.B.C (e.g. 1.0.1)';
+  console.error(`Invalid ${soort}: "${waarde}". Expected ${voorbeeld}, without leading zeros.`);
   return 1;
 }
 
@@ -289,7 +289,7 @@ function hoofd(args) {
     for (const f of pinFouten) console.warn(`  WARNING: ${f}`);
     if (fouten.length) {
       console.error(`\nVersion fields do not match ${tag ?? versie}:\n  ${fouten.join('\n  ')}`);
-      console.error('Set them with: node open-pdf-studio/scripts/bump-version.js <YYYY.W.N>');
+      console.error('Set them with: node open-pdf-studio/scripts/bump-version.js <A.B.C>');
       return 1;
     }
     console.log(`\nAll version fields are ${versie}${tag ? ` (tag ${tag})` : ''}`);
@@ -300,7 +300,7 @@ function hoofd(args) {
   if (!versie) {
     console.error('Usage: node scripts/bump-version.js <version>');
     console.error('       node scripts/bump-version.js --check [tag]');
-    console.error('Example: node scripts/bump-version.js 2026.43.5');
+    console.error('Example: node scripts/bump-version.js 1.0.1');
     return 1;
   }
   if (!isGeldigeVersie(versie)) return ongeldig(versie, 'version');

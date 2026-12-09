@@ -108,7 +108,7 @@ test('bij meer dan twee keer zo groot volgt een waarschuwing', () => {
 });
 
 test('niets om te zetten wordt ook gezegd', () => {
-  const text = formatCmykReport(tFor('nl'), { report: emptyReport(), profileName: 'P', sizeBefore: 10, sizeAfter: 10 });
+  const text = formatCmykReport(tFor('tr'), { report: emptyReport(), profileName: 'P', sizeBefore: 10, sizeAfter: 10 });
   assert.match(text, /RGB/);
 });
 
@@ -133,10 +133,10 @@ test('de onthouden keuze wordt gecontroleerd', () => {
   assert.equal(PDFX_STANDAARD.intent, 'relative');
 });
 
-test('alle nieuwe teksten staan in het Engels en het Nederlands, met dezelfde plaatshouders', () => {
+test('alle nieuwe teksten staan in het Engels en het Turks, met dezelfde plaatshouders', () => {
   const placeholders = (s) => (s.match(/\{\{\w+\}\}/g) || []).sort();
   const en = menu('en').pdfxCmyk;
-  const nl = menu('nl').pdfxCmyk;
+  const nl = menu('tr').pdfxCmyk;
   assert.ok(en && nl);
   const flat = (o, prefix = '') =>
     Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[prefix + k, v]] : flat(v, `${prefix}${k}.`)));

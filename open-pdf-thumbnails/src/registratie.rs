@@ -33,7 +33,7 @@ pub const CLSID_WAARDE: u128 = 0xCB423985_4932_4B94_8BD3_C515D63CB768;
 /// De shell-extensie voor miniaturen (de IID van IThumbnailProvider).
 pub const MINIATUUR_SHELLEX: &str = "{E357FCCD-A995-4576-B01F-234630154E96}";
 pub const DLL_NAAM: &str = "open-pdf-thumbnails.dll";
-pub const OMSCHRIJVING: &str = "Open PDF Studio PDF thumbnail provider";
+pub const OMSCHRIJVING: &str = "tPDF PDF thumbnail provider";
 pub const VORIGE_WAARDE: &str = "PreviousPdfThumbnailHandler";
 pub const EXTENSIE: &str = ".pdf";
 

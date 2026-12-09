@@ -358,3 +358,26 @@
 .status-review-new span {
   font-weight: 600;
 }
+
+.status-item {
+  white-space: nowrap;
+}
+
+/* In a narrow window the controls that the ribbon also has make room, so the
+   tool name and the annotation count stay readable. */
+@media (max-width: 1500px) {
+  .status-zoom-fit-controls,
+  .status-fullscreen-controls { display: none; }
+}
+
+@media (max-width: 1350px) {
+  .status-rotate-controls { display: none; }
+}
+
+@media (max-width: 1100px) {
+  .status-viewmode-controls { display: none; }
+}
+
+.status-bar .status-bar-left {
+  gap: 6px;
+}

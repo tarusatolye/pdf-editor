@@ -419,10 +419,10 @@ test('Kleur en Breedte in het lint gaan via zetOpmaak, niet meer via de losse li
   assert.doesNotMatch(werkbalk, /function zetOpmaak/);
 });
 
-test('de uitleg bij Kleur en Breedte staat in alle 40 talen', () => {
+test('de uitleg bij Kleur en Breedte staat in beide talen', () => {
   const map = new URL('../i18n/locales/', import.meta.url);
   const talen = readdirSync(map);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = JSON.parse(readFileSync(new URL('en/ribbon.json', map), 'utf8')).comment.propertiesHint;
   assert.ok(en && en.length > 20);
   for (const taal of talen) {

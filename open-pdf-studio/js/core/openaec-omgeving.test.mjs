@@ -71,7 +71,7 @@ test('bedrading: dialogen in de werkmap, beheerde modus alleen via core/beheerd.
   assert.notEqual(installeer, -1);
   assert.ok(installeer < main.indexOf("get('view') === 'printqueue'"), 'vóór het printwachtrijvenster');
   // Eén schakelaar voor de beheerde modus: geen tweede vlag uit __OPENAEC__.
-  for (const bestand of ['js/ui/chrome/updater.js', 'js/help/previous-version.js', 'js/help/whats-new-trigger.js']) {
+  for (const bestand of ['js/ui/chrome/updater.js', 'js/help/whats-new-trigger.js']) {
     const bron = lees(bestand);
     assert.match(bron, /magMelden\(/, bestand);
     assert.doesNotMatch(bron, /openaec-omgeving/, bestand);

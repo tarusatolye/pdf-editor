@@ -22,7 +22,7 @@ const SLEUTELS = {
 const plaatshouders = (s) => [...String(s).matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort();
 
 test('every locale has the attachment strings with the English placeholders', () => {
-  assert.ok(talen.length >= 40);
+  assert.equal(talen.length, 2);
   for (const [ns, sleutels] of Object.entries(SLEUTELS)) {
     const en = json('en', ns);
     for (const taal of talen) {

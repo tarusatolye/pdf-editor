@@ -9,9 +9,9 @@ const LOCALES = new URL('./locales/', import.meta.url);
 const lees = (taal) => JSON.parse(readFileSync(new URL(`${taal}/preferences.json`, LOCALES), 'utf8'));
 const SLEUTELS = ['title', 'show', 'help', 'unavailable', 'otherHandler', 'defaultApp', 'replaceTitle', 'replaceConfirm', 'failed'];
 
-test('alle 40 talen hebben de miniatuurteksten, niet leeg', () => {
+test('beide talen hebben de miniatuurteksten, niet leeg', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const d = lees(taal).explorerThumbnails;
     assert.ok(d, `${taal}: explorerThumbnails ontbreekt`);
@@ -50,7 +50,7 @@ test('de invulplek {{name}} staat waar het Engels hem heeft, en nergens anders',
 test('de vraag noemt de productnaam en houdt de witregel', () => {
   for (const taal of readdirSync(LOCALES)) {
     const d = lees(taal).explorerThumbnails;
-    assert.match(d.replaceConfirm, /Open PDF Studio/, taal);
+    assert.match(d.replaceConfirm, /tPDF/, taal);
     assert.match(d.replaceConfirm, /\n\n/, taal);
   }
 });

@@ -117,6 +117,10 @@ function DesktopApp() {
             </svg>
             <h2>{t('noDocuments')}</h2>
             <p>{t('noDocumentsHint')}</p>
+            <button type="button" class="placeholder-open-btn"
+              onClick={() => import('../pdf/loader.js').then(m => m.openPDFFile())}>
+              {t('open')}
+            </button>
             {/* De webversie bewaart geen sessie. Dat zeggen is eerlijker dan
                 een voorkeur die daar nooit iets doet (#456). */}
             <Show when={meldLegeStart({ inTauri: isTauri() })}>

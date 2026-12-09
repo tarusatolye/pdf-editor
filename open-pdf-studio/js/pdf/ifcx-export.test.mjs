@@ -498,7 +498,7 @@ test('the existing .ifcreport export is unchanged', () => {
     createdAt: null, modifiedAt: null,
   });
   // The ribbon button still exports the report.
-  assert.match(lees('../solid/components/ribbon/HomeTab.jsx'), /exportIfcReport\(\)/);
+  assert.match(lees('../solid/components/app-menu/ExportPanel.jsx'), /exportIfcReport\(\)/);
 });
 
 test('the export is wired: menu card, dialog, MCP bridge, Rust server and tool catalogue', () => {

@@ -20,21 +20,21 @@ test('first aid, prohibited lift, exit and warning labels match the inspected im
     assert.equal(NAMES[id], name, id);
     assert.equal(createHash('sha256').update(readFileSync(new URL(id + '.png', assets))).digest('hex'), sha, id);
   }
-  assert.equal(CATEGORY_META.Tr.name, 'NL NEN 1414 — Eerste hulp en redding');
-  assert.equal(CATEGORY_META.Tv.name, 'NL NEN 1414 — Verbodstekens');
-  assert.equal(CATEGORY_META.Tn.name, 'NL NEN 1414 — Vluchtwegen');
-  assert.equal(CATEGORY_META.Tw.name, 'NL NEN 1414 — Waarschuwingen');
+  assert.equal(CATEGORY_META.Tr.name, 'NEN 1414 — Eerste hulp en redding');
+  assert.equal(CATEGORY_META.Tv.name, 'NEN 1414 — Verbodstekens');
+  assert.equal(CATEGORY_META.Tn.name, 'NEN 1414 — Vluchtwegen');
+  assert.equal(CATEGORY_META.Tw.name, 'NEN 1414 — Waarschuwingen');
 });
 
-test('all 40 languages carry the four corrected categories and Dutch matches catalogue metadata', () => {
+test('both languages carry the four corrected categories', () => {
   const langs = readdirSync(locales, { withFileTypes: true }).filter(d => d.isDirectory());
-  assert.equal(langs.length, 40);
+  assert.equal(langs.length, 2);
   for (const lang of langs) {
     const categories = JSON.parse(readFileSync(new URL(lang.name + '/ribbon.json', locales))).symbolPalette.categories;
     for (const prefix of ['Tr', 'Tv', 'Tn', 'Tw']) {
       const value = categories['nen1414-' + prefix.toLowerCase()];
-      assert.ok(value.startsWith('NL NEN 1414 — ') && value.length > 15, lang.name + prefix);
-      if (lang.name === 'nl') assert.equal(value, CATEGORY_META[prefix].name);
+      const onder = lang.name === 'tr' ? 'Güvenlik işaretleri — ' : lang.name === 'en' ? 'Safety signs — ' : 'NEN 1414 — ';
+      assert.ok(value.startsWith(onder) && value.length > onder.length, lang.name + prefix);
     }
   }
 });

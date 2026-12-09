@@ -74,7 +74,7 @@ test('new document, insert page and resize pages list both US series', () => {
   }
   assert.match(bron('../solid/components/dialogs/NewDocDialog.jsx'), /US_PAPIERFORMATEN\.map\(/);
   assert.match(bron('../solid/components/dialogs/ResizePagesDialog.jsx'), /US_PAPIERFORMATEN\.map\(/);
-  for (const taal of ['en', 'nl']) {
+  for (const taal of ['en', 'tr']) {
     const d = JSON.parse(bron(`../i18n/locales/${taal}/dialogs.json`)).newDoc;
     assert.equal(typeof d.usArchitectural, 'string');
     assert.equal(typeof d.usEngineering, 'string');

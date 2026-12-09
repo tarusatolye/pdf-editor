@@ -110,9 +110,9 @@ test('Import and Load preset in the shortcuts tab go through the confirmation', 
   assert.match(bron, /await vervang\(presetOverrides\(preset\)\)/);
 });
 
-test('all 40 locales have the preset texts, translated', () => {
+test('both locales have the preset texts, translated', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const lees = (l) => JSON.parse(readFileSync(join(LOCALES, l, 'preferences.json'), 'utf8')).keyboardShortcuts;
   const en = lees('en');
   for (const l of locales) {

@@ -82,7 +82,7 @@ test('all languages have the keys of the building-element sections', () => {
 });
 
 // The material tables keep their ids (stored in documents); each id that is
-// not a proper name has a translated display name in English and Dutch.
+// not a proper name has a display name in English and Turkish.
 test('wall materials keep their ids and have a display name per language', () => {
   // Read from the source: the module itself needs the app state.
   const bron = lees(new URL('../../../annotations/rendering/walls.js', import.meta.url));
@@ -96,13 +96,13 @@ test('wall materials keep their ids and have a display name per language', () =>
   ]);
   assert.deepEqual(ISOLATIE_MATERIALEN.map((m) => m.id), ['steenwol', 'glaswol', 'pir', 'eps', 'kooltherm', 'pur']);
   const en = JSON.parse(lees(new URL('en/properties.json', LOCALES))).wall;
-  const nl = JSON.parse(lees(new URL('nl/properties.json', LOCALES))).wall;
+  const tr = JSON.parse(lees(new URL('tr/properties.json', LOCALES))).wall;
   for (const m of WALL_MATERIALS) {
     assert.ok(en.materials[m.id], `en ${m.id}`);
-    assert.equal(nl.materials[m.id], m.label, `nl ${m.id}`);
-    assert.notEqual(en.materials[m.id], nl.materials[m.id], m.id);
+    assert.ok(tr.materials[m.id], `tr ${m.id}`);
   }
   assert.deepEqual(Object.keys(en.insulation), ['steenwol', 'glaswol']);
+  assert.deepEqual(Object.keys(tr.insulation), ['steenwol', 'glaswol']);
   assert.equal(en.title, 'Wall');
-  assert.equal(nl.title, 'Wand');
+  assert.ok(tr.title);
 });

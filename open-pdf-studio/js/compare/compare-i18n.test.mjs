@@ -20,9 +20,9 @@ function plat(obj, prefix = '', out = {}) {
   return out;
 }
 
-test('all 40 languages have the same compare keys as English, none empty', () => {
+test('both languages have the same compare keys as English, none empty', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = plat(compare('en'));
   assert.ok(Object.keys(en).length >= 90);
   for (const taal of talen) {

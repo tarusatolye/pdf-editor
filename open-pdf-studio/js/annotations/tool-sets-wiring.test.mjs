@@ -90,7 +90,7 @@ const SAME_AS_ENGLISH = new Set(['OK', 'Volume', 'Tool set']);
 
 test('every locale has Tool Sets texts, translated, with the English placeholders', () => {
   const langs = readdirSync(LOCALES);
-  assert.equal(langs.length, 40);
+  assert.equal(langs.length, 2);
   const en = json('en', 'properties.json');
   const enKeys = Object.keys(en.toolSets).sort();
   assert.ok(enKeys.length >= 40);

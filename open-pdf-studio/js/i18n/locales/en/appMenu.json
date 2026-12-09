@@ -4,8 +4,6 @@
   "open": "Open",
   "save": "Save",
   "saveAs": "Save As...",
-  "saveSuperCloud": "Save in the SuperCloud",
-  "comingSoon": "Coming soon",
   "print": "Print",
   "import": "Import",
   "export": "Export",
@@ -17,7 +15,7 @@
   "closeAll": "Close all",
   "aboutPanel": {
     "title": "About",
-    "appName": "PDF Editor",
+    "appName": "tPDF",
     "tagline": "High-performance PDF & CAD/BIM workstation.",
     "description": "View, annotate, compare, edit, and manage technical PDF documents with a full-featured editor built on open standards.",
     "companyName": "Tarus",
@@ -162,7 +160,11 @@
     "officeText": "Text",
     "officeFailed": "Document export failed.",
     "protect": "Document Security",
-    "protectDesc": "Set or remove passwords and permissions (AES-256)"
+    "protectDesc": "Set or remove passwords and permissions (AES-256)",
+    "exportSvg": "SVG",
+    "exportSvgDesc": "Save the current page as a vector drawing",
+    "exportIfcReport": "IFC report",
+    "exportIfcReportDesc": "Create an IFC report from the markups in this document"
   },
   "pdfxCmyk": {
     "profile": "Output profile",

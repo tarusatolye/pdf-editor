@@ -100,7 +100,7 @@ test('installeren schrijft, verwijderen ruimt op (beide installer-varianten)', (
 test('de drie menunamen bestaan in elke installertaal', () => {
   for (const naam of ['opdsVerbCombineHere', 'opdsVerbCombine', 'opdsVerbConvert', 'opdsVerbConvertCombine']) {
     assert.ok(lijst.some((v) => v.label === `$(${naam})`), `${naam} gebruikt`);
-    for (const taal of ['LANG_ENGLISH', 'LANG_DUTCH']) {
+    for (const taal of ['LANG_ENGLISH', 'LANG_DUTCH', 'LANG_TURKISH']) {
       assert.match(strings, new RegExp(`LangString ${naam} \\$\\{${taal}\\} "[^"]+\\(\\$\\{PRODUCTNAME\\}\\)"`), `${naam} ${taal}`);
     }
   }

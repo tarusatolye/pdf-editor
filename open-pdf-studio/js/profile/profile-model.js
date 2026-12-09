@@ -6,7 +6,7 @@
 //   {
 //     "format": "open-pdf-studio/profile",
 //     "version": 1,
-//     "app": "Open PDF Studio", "appVersion": "2026.49.2",
+//     "app": "tPDF", "appVersion": "2026.49.2",
 //     "exportedAt": "2026-12-04T10:00:00.000Z",
 //     "parts": ["preferences", "shortcuts", "workspace", "toolSets", "symbols", "standards"],
 //     "data": { "<part>": { ... } }
@@ -46,7 +46,7 @@ import { migreerGeladenVoorkeuren, MIGRATIE_VLAGGEN } from '../core/voorkeuren-m
 export const PROFILE_FORMAT = 'open-pdf-studio/profile';
 export const PROFILE_VERSION = 1;
 export const PROFILE_EXTENSION = 'opdsprofile';
-export const PROFILE_APP = 'Open PDF Studio';
+export const PROFILE_APP = 'tPDF';
 
 /** The parts of a profile, in the order the dialog lists them. */
 export const PROFILE_PARTS = Object.freeze(['preferences', 'shortcuts', 'workspace', 'toolSets', 'symbols', 'standards']);

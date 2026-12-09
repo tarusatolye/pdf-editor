@@ -7,7 +7,7 @@ import { composeFrameWithTitleBlock, zichtbaarVak, KADER_MARGE_PT, schaalDa, vel
 
 const R = new URL('../../src-tauri/resources/', import.meta.url);
 const kader = readFileSync(new URL('kaders/grootformaat_a1_liggend.pdf', R));
-const onderhoek = readFileSync(new URL('onderhoeken/openaec.pdf', R));
+const onderhoek = readFileSync(new URL('fixtures/onderhoek-voorbeeld.pdf', import.meta.url));
 
 test('de meegeleverde onderhoek staat niet op de oorsprong (dat is precies het geval dat misging)', async () => {
   const d = await PDFDocument.load(onderhoek);

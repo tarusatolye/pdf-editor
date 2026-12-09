@@ -20,14 +20,14 @@ test('tellen, boog en gereedschapspalet gebruiken een vertaalsleutel', () => {
 
 test('elke taal heeft drawing.count en drawing.arc', () => {
   const talen = fs.readdirSync(LOCALES);
-  assert.ok(talen.length >= 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const d = JSON.parse(fs.readFileSync(new URL(`${taal}/ribbon.json`, LOCALES), 'utf8'));
     assert.ok(d.drawing?.count, `${taal}: drawing.count`);
     assert.ok(d.drawing?.arc, `${taal}: drawing.arc`);
   }
   const en = JSON.parse(fs.readFileSync(new URL('en/ribbon.json', LOCALES), 'utf8'));
-  const nl = JSON.parse(fs.readFileSync(new URL('nl/ribbon.json', LOCALES), 'utf8'));
+  const tr = JSON.parse(fs.readFileSync(new URL('tr/ribbon.json', LOCALES), 'utf8'));
   assert.equal(en.drawing.count, 'Count');
-  assert.equal(nl.drawing.count, 'Tellen');
+  assert.equal(tr.drawing.count, 'Sayma');
 });

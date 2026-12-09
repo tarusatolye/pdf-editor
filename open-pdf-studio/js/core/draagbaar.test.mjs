@@ -12,7 +12,6 @@ import {
   ALLEEN_GEINSTALLEERD, GEEN_DRAAGBAAR, RELEASES_URL, _vergeetDraagbaar, functieBeschikbaar,
   isDraagbaar, leesDraagbaar, normaliseerDraagbaar, zipNaam,
 } from './draagbaar.js';
-import { pickAssets, pickDownloadUrl } from '../help/previous-version.js';
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(hier, '../..');
@@ -63,24 +62,7 @@ test('leesDraagbaar: een fout (oudere backend, browser) telt als niet draagbaar'
 
 test('zipnaam en releasepagina', () => {
   assert.equal(zipNaam('v2026.45.1'), 'Open.PDF.Studio_2026.45.1_x64_portable.zip');
-  assert.match(RELEASES_URL, /^https:\/\/github\.com\/OpenAEC-Foundation\/open-pdf-studio\/releases\/latest$/);
-});
-
-test('vorige versie: draagbaar kiest de zip, nooit een installer', () => {
-  const assets = pickAssets({
-    html_url: 'pagina',
-    assets: [
-      { name: 'Open.PDF.Studio_2026.44.4_x64-setup.exe', browser_download_url: 'sys' },
-      { name: 'Open.PDF.Studio_2026.44.4_x64_user-setup.exe', browser_download_url: 'usr' },
-      { name: 'Open.PDF.Studio_2026.44.4_x64_portable.zip', browser_download_url: 'zip' },
-      { name: 'Open.PDF.Studio_2026.44.4_x64_portable.zip.sha256', browser_download_url: 'hash' },
-    ],
-  });
-  assert.equal(assets.winPortable, 'zip');
-  assert.equal(pickDownloadUrl(assets, 'Windows NT', { portable: true }), 'zip');
-  assert.equal(pickDownloadUrl(assets, 'Windows NT'), 'usr');
-  // Een release van vóór de zip: de pagina, geen installer.
-  assert.equal(pickDownloadUrl({ ...assets, winPortable: null }, 'Windows NT', { portable: true }), 'pagina');
+  assert.match(RELEASES_URL, /^https:\/\/github\.com\/tarusatolye\/pdf-editor\/releases\/latest$/);
 });
 
 test('Rust registreert portable_status en weigert wat een installatie vraagt', () => {

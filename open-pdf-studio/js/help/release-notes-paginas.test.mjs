@@ -65,7 +65,7 @@ test('a page is asked for once and then comes from the cache', async () => {
   assert.equal(eerste.more, true, 'a full page: an older one may follow');
   assert.equal(eerste.offline, false);
   assert.equal(verzoeken.length, 1);
-  assert.match(verzoeken[0], /^https:\/\/api\.github\.com\/repos\/OpenAEC-Foundation\/open-pdf-studio\/releases\?per_page=30&page=1$/);
+  assert.match(verzoeken[0], /^https:\/\/api\.github\.com\/repos\/tarusatolye\/pdf-editor\/releases\?per_page=30&page=1$/);
 
   const weer = await fetchReleasePage(1);
   assert.deepEqual(weer, eerste);

@@ -10,8 +10,8 @@ const lees = (taal) => JSON.parse(readFileSync(new URL(`${taal}/common.json`, LO
 const SLEUTELS = ['updateTitle', 'updateAvailable', 'fileAssoc', 'explorerThumbnails', 'virtualPrinter', 'notWritable'];
 const talen = readdirSync(LOCALES);
 
-test('alle 40 talen hebben de draagbare teksten, niet leeg', () => {
-  assert.equal(talen.length, 40);
+test('beide talen hebben de draagbare teksten, niet leeg', () => {
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const d = lees(taal).portable;
     assert.ok(d, `${taal}: portable ontbreekt`);

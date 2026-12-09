@@ -105,12 +105,12 @@ export const NAMES = {
 
 // Build categories from prefix
 export const CATEGORY_META = {
-  'Tb': { name: 'NL NEN 1414 — Brandbeveiliging', color: '#dc2626' },
-  'Tbk': { name: 'NL NEN 1414 — Blussystemen', color: '#b91c1c' },
-  'Td': { name: 'NL NEN 1414 — Deuren', color: '#92400e' },
-  'Tn': { name: 'NL NEN 1414 — Vluchtwegen', color: '#ca8a04' },
-  'Tr': { name: 'NL NEN 1414 — Eerste hulp en redding', color: '#6b7280' },
-  'Tv': { name: 'NL NEN 1414 — Verbodstekens', color: '#059669' },
-  'Tw': { name: 'NL NEN 1414 — Waarschuwingen', color: '#2563eb' },
+  'Tb': { name: 'NEN 1414 — Brandbeveiliging', color: '#dc2626' },
+  'Tbk': { name: 'NEN 1414 — Blussystemen', color: '#b91c1c' },
+  'Td': { name: 'NEN 1414 — Deuren', color: '#92400e' },
+  'Tn': { name: 'NEN 1414 — Vluchtwegen', color: '#ca8a04' },
+  'Tr': { name: 'NEN 1414 — Eerste hulp en redding', color: '#6b7280' },
+  'Tv': { name: 'NEN 1414 — Verbodstekens', color: '#059669' },
+  'Tw': { name: 'NEN 1414 — Waarschuwingen', color: '#2563eb' },
 };
 

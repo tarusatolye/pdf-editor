@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version tag vYYYY.W.N (year, ISO week, sequence); must match the version fields'
+        description: 'Version tag vA.B.C; must match the version fields'
         required: true
-        default: 'v2026.49.4'
+        default: 'v1.0.0'
 
 concurrency:
   group: release-${{ inputs.version || github.ref_name }}

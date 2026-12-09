@@ -25,8 +25,8 @@ test('geen dubbele gereedschappen in het menu', () => {
   assert.equal(new Set(namen).size, namen.length);
 });
 
-test('elk label is vertaald in alle 40 talen', () => {
-  assert.equal(talen.length, 40);
+test('elk label is vertaald in beide talen', () => {
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const ribbon = json(taal, 'ribbon');
     for (const { label } of MOBIELE_GEREEDSCHAPPEN) {

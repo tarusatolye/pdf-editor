@@ -122,7 +122,7 @@ test('alle locales kennen de teksten van "Opslaan als PDF" en de velkop, vertaal
   const en = lees('en');
   const enCommon = leesCommon('en');
   const talen = readdirSync(map);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const print = lees(taal);
     const common = leesCommon(taal);
@@ -143,6 +143,4 @@ test('alle locales kennen de teksten van "Opslaan als PDF" en de velkop, vertaal
     // Het achtervoegsel is een stuk bestandsnaam: geen verboden tekens, komt vóór ".pdf".
     assert.doesNotMatch(print.fileSuffix, /[<>:"/\\|?*\x00-\x1f]|\.pdf$/i, `${taal} print.fileSuffix`);
   }
-  // Chinees in het schrift van dat bestand.
-  assert.match(lees('zh').saveAsPdf, /[一-鿿]/);
 });

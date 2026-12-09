@@ -1,9 +1,8 @@
 // De achtergrondkleur rond en tussen de pagina's (#859).
 //
-// Voorkeur `pageBackgroundColor`: '' = standaard (wat de app altijd deed:
-// lichtgrijs #e0e0e0 op het canvas van de enkele-paginaweergave en het tweede
-// paneel, het thema rond doorlopende pagina's, donker in Vergelijken), of een
-// eigen kleur '#rrggbb' die overal rond de pagina geldt.
+// Voorkeur `pageBackgroundColor`: '' = standaard (de achtergrond van het thema,
+// --theme-bg, in elke weergave), of een eigen kleur '#rrggbb' die overal rond
+// de pagina geldt.
 //
 // Alleen de weergave leest de kleur: het canvas van de viewport en het tweede
 // paneel via achtergrondKleur(), de rest via de CSS-variabele --page-area-bg
@@ -34,9 +33,37 @@ export function eigenAchtergrond() {
   return _eigen;
 }
 
+// getComputedStyle per tekenbeurt is te duur: onthouden per themanaam.
+let _themaNaam = null;
+let _themaKleur = '';
+
+/** --theme-bg van het actieve thema; zonder DOM of stylesheet het lichtgrijs. */
+export function themaAchtergrond(root = globalThis.document?.documentElement ?? null) {
+  const naam = root?.getAttribute?.('data-theme') ?? '';
+  if (_themaKleur && naam === _themaNaam) return _themaKleur;
+  let kleur = '';
+  try {
+    kleur = globalThis.getComputedStyle?.(root).getPropertyValue('--theme-bg').trim() ?? '';
+  } catch { /* geen DOM */ }
+  if (!kleur) return STANDAARD_ACHTERGROND;
+  _themaNaam = naam;
+  _themaKleur = kleur;
+  return kleur;
+}
+
 /** De kleur om rond de pagina op een canvas te vullen. */
 export function achtergrondKleur() {
-  return _eigen || STANDAARD_ACHTERGROND;
+  return _eigen || themaAchtergrond();
+}
+
+/** De weergaven op canvas opnieuw laten tekenen (andere kleur of ander thema). */
+export function tekenAchtergrondOpnieuw(venster = typeof window !== 'undefined' ? window : null) {
+  // De enkele-paginaweergave tekent het canvas opnieuw (de render-lus wordt
+  // wakker van dirty); het tweede paneel luistert naar de gebeurtenis.
+  if (venster?.__pdfViewport) venster.__pdfViewport.dirty = true;
+  try {
+    if (venster?.dispatchEvent && typeof CustomEvent !== 'undefined') venster.dispatchEvent(new CustomEvent(ACHTERGROND_GEWIJZIGD));
+  } catch { /* geen DOM */ }
 }
 
 /**
@@ -56,11 +83,6 @@ export function zetPaginaAchtergrond(kleur, {
   } catch { /* geen DOM */ }
   if (nieuw === _eigen) return false;
   _eigen = nieuw;
-  // De enkele-paginaweergave tekent het canvas opnieuw (de render-lus wordt
-  // wakker van dirty); het tweede paneel luistert naar de gebeurtenis.
-  if (venster?.__pdfViewport) venster.__pdfViewport.dirty = true;
-  try {
-    if (venster?.dispatchEvent && typeof CustomEvent !== 'undefined') venster.dispatchEvent(new CustomEvent(ACHTERGROND_GEWIJZIGD));
-  } catch { /* geen DOM */ }
+  tekenAchtergrondOpnieuw(venster);
   return true;
 }

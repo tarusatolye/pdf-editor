@@ -119,8 +119,6 @@ Restart Claude Desktop. The **open-pdf-studio** tools appear in the 🔌 menu.
   the extension that asked, as a proposal: nothing is drawn until it applies
   it. A task is cancelled when the user switches or closes the document or
   when its source, page or scale changes.
-- **`app_accounts_status`** / **`app_accounts_fetch`** — check sign-in and call
-  any `/me/*` Accounts API from the signed-in app.
 
 A few of the many PDF tools: `app_open_pdf`, `app_new_blank_pdf`,
 `app_go_to_page`, `app_set_zoom` / `app_fit_width`, `app_create_annotation`,

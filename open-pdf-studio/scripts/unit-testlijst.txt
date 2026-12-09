@@ -154,7 +154,6 @@ js/annotations/link/link-maken.test.mjs
 js/annotations/link/link-i18n.test.mjs
 js/annotations/link/link-paginas.test.mjs
 js/annotations/link/link-mcp.test.mjs
-js/help/previous-version.test.mjs
 js/help/virusscanner-melding.test.mjs
 js/quantities/engine.test.mjs
 js/quantities/staat-eenheden.test.mjs
@@ -1014,6 +1013,7 @@ js/pdf/bitmap-orchestrator-cap.test.mjs
 js/pdf/saver/gedeelde-resources.test.mjs
 
 js/solid/data/nen1414-metadata.test.mjs
+js/solid/data/symbool-namen-tr.test.mjs
 js/annotations/rendering/pdf-only-thin-lines.test.mjs
 js/ui/panels/miniatuur-kolommen.test.mjs
 # Clipboard across document windows (#1274)
@@ -1043,7 +1043,6 @@ js/annotations/kader-auto-passend.test.mjs
 js/annotations/wolk-boog.test.mjs
 js/pdf/wolkrand-rondgang.test.mjs
 scripts/hoofdvenster-popup.test.mjs
-js/account/account-model.test.mjs
 js/ui/setup/wiel-beleid.test.mjs
 js/help/feedback-contact.test.mjs
 js/pdf/weergave-geschiedenis.test.mjs

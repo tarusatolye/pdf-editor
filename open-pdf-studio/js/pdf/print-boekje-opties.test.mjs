@@ -291,7 +291,7 @@ test('alle locales hebben de teksten voor afdrukwijzen en boekje-opties, vertaal
   const en = lees('en');
   assert.deepEqual(plaatshouders(en.bookletManualNote), ['reverse']);
   const talen = readdirSync(map);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const p = lees(taal);
     for (const sleutel of sleutels) {

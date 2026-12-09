@@ -20,7 +20,7 @@ export const LIBRARY_CONTENTS_API = `https://api.github.com/repos/${LIBRARY_REPO
 
 // De index noemt alleen sector-ids; nette NL-labels horen bij de app.
 export const SECTOR_LABELS = {
-  aec: 'AEC (Bouw)',
+  aec: 'Bouw',
   electrical: 'Elektrotechniek',
   process: 'Proces / P&ID',
   mep: 'Installatietechniek (MEP)',

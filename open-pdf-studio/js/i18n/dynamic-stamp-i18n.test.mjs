@@ -29,9 +29,9 @@ function teksten(taal) {
 const EN = teksten('en');
 const SLEUTELS = Object.keys(EN).sort();
 
-test('all 40 languages have every dynamic-stamp text, not empty', () => {
+test('both languages have every dynamic-stamp text, not empty', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   assert.ok(SLEUTELS.length >= 70, `${SLEUTELS.length} keys`);
   for (const taal of talen) {
     const t = teksten(taal);

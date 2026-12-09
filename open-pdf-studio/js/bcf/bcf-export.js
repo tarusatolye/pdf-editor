@@ -92,7 +92,7 @@ function markupXml(topic, opts) {
  * @returns {Uint8Array} .bcfzip bytes
  */
 export function buildBcfZip(annotations, options = {}) {
-  const projectName = options.projectName || 'PDF Editor project';
+  const projectName = options.projectName || 'tPDF project';
   const snapshots = options.snapshots || new Map();
 
   const entries = [

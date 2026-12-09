@@ -407,10 +407,10 @@ test('klassiek DWF of een pakket zonder bladen: een duidelijke fout, geen stilte
   assert.equal(ok.paginas.length, 2);
 });
 
-test('elke taal heeft de meldingen, met de plaatshouders van het Engels', () => {
+test('beide talen hebben de meldingen, met de plaatshouders van het Engels', () => {
   const map = hier('../../i18n/locales/');
   const talen = readdirSync(map);
-  assert.ok(talen.length >= 40);
+  assert.equal(talen.length, 2);
   const en = JSON.parse(readFileSync(`${map}en/dialogs.json`, 'utf8')).dwfOpen;
   const ph = (s) => [...String(s).matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort();
   for (const taal of talen) {

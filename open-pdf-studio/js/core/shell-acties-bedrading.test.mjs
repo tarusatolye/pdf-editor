@@ -63,8 +63,8 @@ test('de twee venstertekst-sleutels staan in elke taal', () => {
     assert.equal(typeof json.mergePdfs?.combineTitle, 'string', `${taal} combineTitle`);
     assert.equal(typeof json.mergePdfs?.combineButton, 'string', `${taal} combineButton`);
   }
-  const nl = JSON.parse(lees('js/i18n/locales/nl/dialogs.json'));
-  assert.equal(nl.mergePdfs.combineTitle, 'Combineren tot één PDF');
+  const tr = JSON.parse(lees('js/i18n/locales/tr/dialogs.json'));
+  assert.equal(tr.mergePdfs.combineTitle, 'Tek bir PDF’de birleştir');
   const en = JSON.parse(lees('js/i18n/locales/en/dialogs.json'));
   assert.equal(en.mergePdfs.combineTitle, 'Combine into one PDF');
   assert.equal(en.mergePdfs.combineButton, 'Combine');

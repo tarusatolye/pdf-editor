@@ -219,7 +219,7 @@ test('alle locales hebben de boekjesteksten, vertaald en met dezelfde plaatshoud
   const plaatshouders = (s) => [...s.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort();
   const en = lees('en');
   const talen = readdirSync(map);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const p = lees(taal);
     for (const sleutel of sleutels) {

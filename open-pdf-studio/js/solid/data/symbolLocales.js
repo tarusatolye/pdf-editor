@@ -7,7 +7,7 @@
 // categorieën zetten. YAGNI: voorlopig alleen AEC + NL.
 
 export const INDUSTRIES = [
-  { id: 'aec', name: 'AEC (Bouw)' },
+  { id: 'aec', name: 'Bouw' },
 ];
 
 export const COUNTRIES = [
@@ -54,6 +54,17 @@ export function matchesLocale(cat, industry, country) {
 export function categoryLabel(t, cat) {
   if (!cat?.builtin) return cat?.name;
   return t(`symbolPalette.categories.${cat.id}`, { defaultValue: cat.name });
+}
+
+// Names of built-in symbols follow the app language too. The id is the key
+// (dots become underscores: i18next reads a dot as a level). A symbol with no
+// translation keeps the name it came with.
+export function symbolNameKey(sym) {
+  return `symbolPalette.symbolNames.${String(sym.id).replace(/\./g, '_')}`;
+}
+export function symbolLabel(t, sym, cat) {
+  if (!sym?.id || (cat && !cat.builtin)) return sym?.name;
+  return t(symbolNameKey(sym), { defaultValue: sym.name });
 }
 
 // Sector names in the Industry list of the library settings. The online

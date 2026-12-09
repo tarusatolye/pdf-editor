@@ -363,12 +363,12 @@ const BEELDEN = {
       // Linkerpaneel: pagina 2 (plattegrond); rechterpaneel: pagina 4 (bestek).
       await klik(page, { x: 400, y: 700 });
       await lint(page, 'home');
-      await page.click('#next-page-ribbon');
+      await page.keyboard.press('PageDown');
       await pauze(page, 800);
       await page.click('#fit-page-ribbon');
       await pauze(page, 1200);
       await klik(page, { x: 1000, y: 700 });
-      for (let i = 0; i < 3; i++) { await page.click('#next-page-ribbon'); await pauze(page, 600); }
+      for (let i = 0; i < 3; i++) { await page.keyboard.press('PageDown'); await pauze(page, 600); }
       await page.click('#fit-page-ribbon');
       await pauze(page, 1500);
       await lint(page, 'view');

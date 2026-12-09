@@ -132,7 +132,7 @@ test('wiring: Ctrl+W closes one view, the tab bar renders a tab per view, closin
   const split = readFileSync(new URL('../../pdf/split-view/split-view.js', import.meta.url), 'utf8');
   assert.match(split, /export function leesWeergaveStand\(doc\)/);
   assert.match(split, /export async function zetWeergaveStand\(doc, stand\)/);
-  const locales = ['en', 'nl'];
+  const locales = ['en', 'tr'];
   for (const l of locales) {
     const common = JSON.parse(readFileSync(new URL(`../../i18n/locales/${l}/common.json`, import.meta.url), 'utf8'));
     assert.ok(common.tabs.newTabForDocument, `${l}: tabs.newTabForDocument`);

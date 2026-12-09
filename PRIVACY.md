@@ -1,6 +1,6 @@
 # Privacy
 
-Open PDF Studio is a desktop application that works on your files, on your
+tPDF is a desktop application that works on your files, on your
 computer. This page lists everything the app sends over the network, what it
 writes into your files, and how you can check both yourself.
 
@@ -42,12 +42,9 @@ address and the app's user agent; the app adds no identifier of its own.
 | --- | --- | --- |
 | Help → Check for updates | `github.com` | a request for the release manifest and, when you install, the installer download |
 | First start after an update: What's New | `api.github.com` | a request for the list of releases (cached for an hour) |
-| Help → Previous version | `api.github.com`, `github.com` | a request for the list of releases, then the download you choose |
 | Extensions panel: catalogue, install and update | `raw.githubusercontent.com`, `api.github.com`, `github.com`, and the catalogues and links you add | requests for the catalogue and the package you choose |
 | Symbol library: online collections | `raw.githubusercontent.com`, `api.github.com` | requests for the collection index and the collections you download |
 | Help → Feedback, when you press Send | `open-feedback-studio.pages.dev` | the text you typed and what you chose to attach |
-| Sign in with your OpenAEC account, when you press Sign in | `cloud.open-aec.eu` | the standard sign-in exchange (OAuth with PKCE) in your web browser; after that the app asks the same address for a fresh token when it needs one and, on Sign out, to withdraw it. The tokens stay in the credential store of your computer, shared by the OpenAEC tools |
-| "Create one" and "Open the SuperCloud" in the account window | `cloud.open-aec.eu` and the address of your environment | opened in your web browser, only when you click them; nothing from the app |
 | Signing with a timestamp | the timestamp server you configure | a hash of the signature, never the document |
 | File → Open from URL | the address you enter | a request for that file |
 | Links in About and in messages (`open-aec.com`, `github.com`, `developer.microsoft.com`) | opened in your web browser, only when you click them | nothing from the app |
@@ -65,7 +62,6 @@ Local only, never the internet:
   the tools (page text, screenshots, annotations) can go to that service under
   its own terms;
 - printing on Linux and macOS talks to the local print service;
-- the sign-in flow returns to the app through `localhost`;
 - `ipc.localhost` is the internal channel between the window and the app.
 
 ### Managed mode

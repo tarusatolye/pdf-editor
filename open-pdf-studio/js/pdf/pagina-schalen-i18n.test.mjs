@@ -13,9 +13,9 @@ const LOCALES = join(HIER, '../i18n/locales');
 const blok = (taal) => JSON.parse(readFileSync(join(LOCALES, taal, 'context.json'), 'utf8')).thumbnail || {};
 const plaatshouders = (tekst) => [...String(tekst).matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort();
 
-test('all 40 languages have the same thumbnail keys as English, none empty, same placeholders', () => {
+test('both languages have the same thumbnail keys as English, none empty, same placeholders', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   const en = blok('en');
   for (const taal of talen) {
     const b = blok(taal);
@@ -27,11 +27,11 @@ test('all 40 languages have the same thumbnail keys as English, none empty, same
   }
 });
 
-test('the page scale texts are translated in Dutch, German, French and Spanish', () => {
+test('the page scale texts are translated in Turkish', () => {
   const en = blok('en');
   const sleutels = Object.keys(en).filter((k) => /scale/i.test(k) || k === 'pickScaleArea');
   assert.ok(sleutels.length >= 15, sleutels.join(', '));
-  for (const taal of ['nl', 'de', 'fr', 'es']) {
+  for (const taal of ['tr']) {
     const b = blok(taal);
     const gelijk = sleutels.filter((k) => b[k] === en[k]);
     assert.deepEqual(gelijk, [], `${taal} keeps English text`);

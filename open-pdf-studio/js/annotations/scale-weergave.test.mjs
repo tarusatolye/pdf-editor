@@ -61,7 +61,7 @@ test('every place that shows a scale uses the one formatter', () => {
   assert.match(bron('../solid/components/properties-panel/PropertiesPanel.jsx'), /scaleDisplayLabel\(cur, annotProps\.scaleRegionUnits\)/);
   assert.match(bron('../solid/components/dialogs/ScaleRegionDialog.jsx'), /scaleDisplayLabel\(scaleString\(\), units\(\)\)/);
 
-  for (const taal of ['en', 'nl']) {
+  for (const taal of ['en', 'tr']) {
     const d = JSON.parse(bron(`../i18n/locales/${taal}/dialogs.json`));
     assert.match(d.calibration.currentScale, /\{\{scale\}\}/, taal);
   }

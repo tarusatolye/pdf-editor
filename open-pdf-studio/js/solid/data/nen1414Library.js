@@ -42,7 +42,7 @@ export const NEN1414_CATEGORIES = (() => {
   for (const id of ALL_IDS) {
     const prefix = getPrefix(id);
     if (!catMap.has(prefix)) {
-      const meta = CATEGORY_META[prefix] || { name: `NL NEN 1414 — ${prefix}`, color: '#666' };
+      const meta = CATEGORY_META[prefix] || { name: `NEN 1414 — ${prefix}`, color: '#666' };
       catMap.set(prefix, {
         id: `nen1414-${prefix.toLowerCase()}`,
         name: meta.name,

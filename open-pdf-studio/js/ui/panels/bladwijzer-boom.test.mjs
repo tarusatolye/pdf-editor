@@ -177,9 +177,9 @@ test('een wees (ouder bestaat niet) telt als wortel, net als in de saver', () =>
   assert.deepEqual(boom(uit), ['b', 'a', 'wees']);
 });
 
-test('alle 40 talen hebben de nieuwe bladwijzeropdrachten', () => {
+test('beide talen hebben de nieuwe bladwijzeropdrachten', () => {
   const talen = readdirSync(LOCALES);
-  assert.equal(talen.length, 40);
+  assert.equal(talen.length, 2);
   for (const taal of talen) {
     const ctx = JSON.parse(readFileSync(join(LOCALES, taal, 'context.json'), 'utf8')).bookmark;
     for (const s of ['nestUnderNew', 'indent', 'outdent', 'deleteBookmarks']) {

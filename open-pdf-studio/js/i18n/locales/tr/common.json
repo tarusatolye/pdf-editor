@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so PDF Editor cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so tPDF cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "Dosya depolamadan okunamadı. Yeniden deneyin.",
   "hostInvalidPdf": "{{name}} geçerli bir PDF dosyası değil ve açılamadı.",
-  "hostNoContact": "PDF Editor'yu içeren sayfa yanıt vermiyor, bu nedenle dosyalar açılamıyor veya kaydedilemiyor. Sayfayı yeniden yükleyip tekrar deneyin.",
+  "hostNoContact": "tPDF'yi içeren sayfa yanıt vermiyor, bu nedenle dosyalar açılamıyor veya kaydedilemiyor. Sayfayı yeniden yükleyip tekrar deneyin.",
   "hostSaveConflict": "Bu dosyayı bu arada başka biri kaydetti. Değişiklikleriniz ayrı bir kopya olarak kaydedildi: {{name}}. Sonraki kayıtlar bu kopyaya gider.",
   "hostSaveNotLocked": "Bu dosya size ayrılmış değil, bu yüzden başkaları da aynı anda değiştirebilir. Değişiklikleriniz yeni sürümler olarak kaydedilir; hiçbir şeyin üzerine yazılmaz.",
   "hostReadOnlySave": "Bu dosya salt okunur açıldı, bu yüzden değişiklikler buna kaydedilemez. Bir kopya indirmek için Farklı Kaydet'i kullanın.",
@@ -167,9 +167,9 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Geçersiz sayfa aralığı. Lütfen geçerli sayfa numaraları girin.",
-  "appName": "PDF Editor",
+  "appName": "tPDF",
   "noDocuments": "PDF Seçilmedi",
-  "noDocumentsHint": "Bir PDF dosyasını görüntülemek ve açıklama eklemek için \"PDF Aç\" düğmesine tıklayın",
+  "noDocumentsHint": "Bir PDF dosyasını görüntülemek ve açıklama eklemek için \"Aç\" düğmesine tıklayın",
   "solid": "Düz",
   "dashed": "Kesikli",
   "dotted": "Noktalı",
@@ -357,7 +357,7 @@
     "fileAssoc": "Bu taşınabilir kopya Windows'a kayıtlı değil. PDF dosyalarını bununla açmak için bir PDF'ye sağ tıklayın, Birlikte aç > Başka bir uygulama seç'i seçin ve bu klasördeki open-pdf-studio.exe dosyasını seçin.",
     "explorerThumbnails": "Dosya Gezgini'ndeki PDF küçük resimleri yalnızca yüklü sürümde kullanılabilir.",
     "virtualPrinter": "Sanal yazıcı yalnızca yüklü sürümde kullanılabilir: Windows'a yönetici haklarıyla eklenir.",
-    "notWritable": "PDF Editor {{dir}} klasörüne yazamıyor, bu yüzden ayarlarınız bu sefer kullanıcı profilinizde saklanıyor. Taşınabilir klasörü USB bellek veya Belgeler klasörünüz gibi yazılabilir bir konuma taşıyın."
+    "notWritable": "tPDF {{dir}} klasörüne yazamıyor, bu yüzden ayarlarınız bu sefer kullanıcı profilinizde saklanıyor. Taşınabilir klasörü USB bellek veya Belgeler klasörünüz gibi yazılabilir bir konuma taşıyın."
   },
   "protectedPdfNoPrint": "Bu belgenin izinleri yazdırmaya izin vermiyor.",
   "share": {
@@ -387,34 +387,5 @@
     "insertLink": "Insert link"
   },
   "xfdfImportMerged": "Imported {{count}} annotations from XFDF ({{duplicates}} already present, {{replies}} new replies)",
-  "measureNoScale": "No scale set: this measurement is not the real size. Set the scale with Drawing > Calibrate.",
-  "account": {
-    "title": "OpenAEC account",
-    "signIn": "Sign in",
-    "signOut": "Sign out",
-    "later": "Later",
-    "close": "Close",
-    "cancel": "Cancel",
-    "signInTitle": "Sign in with your OpenAEC account",
-    "signInSubtitle": "One account for all OpenAEC tools and the SuperCloud",
-    "signInText": "You sign in through your browser. After that you are signed in to every OpenAEC tool on this computer.",
-    "noAccount": "No account yet?",
-    "createAccount": "Create one",
-    "waitingTitle": "Continue in your browser",
-    "waitingText": "Sign in and allow the OpenAEC tools. You will come back here automatically.",
-    "signedInAs": "Signed in as {{name}}",
-    "signedInText": "You are signed in to all OpenAEC tools on this computer.",
-    "environments": "Your environments",
-    "noEnvironments": "You are not a member of an environment in the SuperCloud yet.",
-    "openCloud": "Open the SuperCloud",
-    "errorCancelled": "Signing in was cancelled.",
-    "errorTimeout": "Signing in took too long. Please try again.",
-    "errorPort": "Signing in is not possible right now: another OpenAEC tool is already signing in. Finish that first.",
-    "errorDenied": "You did not give the OpenAEC tools access.",
-    "errorOffline": "No connection to the OpenAEC cloud. Check your internet connection.",
-    "errorStore": "You signed in, but the app cannot keep it in your computer's credential store.",
-    "errorGeneric": "Signing in did not work. Please try again.",
-    "statusSignedIn": "Signed in: {{name}}",
-    "statusSignedOut": "Not signed in"
-  }
+  "measureNoScale": "No scale set: this measurement is not the real size. Set the scale with Drawing > Calibrate."
 }

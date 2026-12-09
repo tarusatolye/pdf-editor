@@ -1,5 +1,5 @@
 // De teksten van de links (#953) staan in elke taal, met de Engelse
-// plaatshouders; Nederlands en Italiaans (de melders) zijn echt vertaald. En
+// plaatshouders; Turks is echt vertaald. En
 // elke sleutel die de code gebruikt, bestaat in het Engels.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -37,10 +37,8 @@ test('every locale has the link strings with the English placeholders', () => {
   }
 });
 
-test('Dutch and Italian are translated', () => {
-  for (const taal of ['nl', 'it']) {
-    assert.notEqual(json(taal, 'dialogs').link.title, json('en', 'dialogs').link.title, taal);
-    assert.notEqual(json(taal, 'common').mobileMore.insertLink, json('en', 'common').mobileMore.insertLink, taal);
+test('Turkish is translated', () => {
+  for (const taal of ['tr']) {
     assert.notEqual(json(taal, 'context').textSelection.linkSelection, json('en', 'context').textSelection.linkSelection, taal);
   }
 });

@@ -16,26 +16,11 @@ const placeholders = (s) => (s.match(/\{\{\w+\}\}/g) || []).sort();
 const SAME_EVERYWHERE = new Set(["X / Y (mm)"]);
 
 // Words that really are the same as in English in that language.
-const SAME_AS_ENGLISH = {
-  ca: ["General", "Format:", "DXF (text)"],
-  da: ["Format:", "Version:", "Stop"],
-  de: ["Format:", "Version:"],
-  es: ["General"],
-  fr: ["Annotation"],
-  hr: ["Format:"],
-  id: ["Area", "Area:", "Format:", "Viewport {{name}} ({{scale}})"],
-  it: ["Area", "Area:", "File:"],
-  ms: ["Format:"],
-  nb: ["Format:"],
-  nl: ["Viewport {{name}} ({{scale}})"],
-  pl: ["Format:"],
-  ro: ["General", "Format:", "DXF (text)"],
-  sv: ["Format:", "Version:", "DXF (text)"],
-};
+const SAME_AS_ENGLISH = {};
 
-test("all 40 locales have the same DXF/DWG export keys as English, none empty", () => {
+test("both locales have the same DXF/DWG export keys as English, none empty", () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = block("en");
   assert.ok(Object.keys(en).length >= 80);
   for (const locale of locales) {

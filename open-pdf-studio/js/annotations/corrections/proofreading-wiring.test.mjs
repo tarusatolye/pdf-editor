@@ -1,6 +1,6 @@
 // Proofreading mode (#508, part 2): wiring in the modules that cannot run
 // under node (canvas, pdf.js, Solid), the overlay drawing, and the strings in
-// all 40 locales. The behaviour itself is tested in text-model.test.mjs,
+// both locales. The behaviour itself is tested in text-model.test.mjs,
 // proofreading.test.mjs, proofreading-apply.test.mjs and
 // pdf/proofreading-roundtrip.test.mjs.
 
@@ -56,9 +56,9 @@ test('the inline input is Windows style: square corners, no shadow', () => {
   assert.match(blok, /box-shadow: none;/);
 });
 
-test('all 40 locales have the strings of the mode, translated, with F2 in the tooltip', () => {
+test('both locales have the strings of the mode, translated, with F2 in the tooltip', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const lees = (l) => JSON.parse(readFileSync(join(LOCALES, l, 'ribbon.json'), 'utf8')).proofread || {};
   const en = lees('en');
   for (const l of locales) {

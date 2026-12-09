@@ -199,7 +199,7 @@ const pageNavVan = (locale) => JSON.parse(readFileSync(join(LOCALES, locale, 'co
 
 test('alle talen hebben de namen voor volgende en vorige pagina', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = pageNavVan('en');
   assert.equal(en.nextPage, 'Next Page');
   assert.equal(en.previousPage, 'Previous Page');

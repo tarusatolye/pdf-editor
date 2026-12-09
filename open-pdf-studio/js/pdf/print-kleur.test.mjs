@@ -160,7 +160,7 @@ const printBlok = (locale) => JSON.parse(readFileSync(join(LOCALES, locale, 'dia
 
 test('elke taal heeft de teksten van de kleurmodus, niet leeg en niet het Engels', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = printBlok('en');
   const gekopieerd = [];
   for (const locale of locales) {

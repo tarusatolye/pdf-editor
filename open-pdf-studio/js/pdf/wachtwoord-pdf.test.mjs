@@ -273,9 +273,9 @@ const teksten = (l) => ({
   save: lees(l, 'common').protectedPdfReadOnly,
 });
 
-test('all 40 locales have the password texts, translated', () => {
+test('both locales have the password texts, translated', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = teksten('en');
   for (const l of locales) {
     const t = teksten(l);

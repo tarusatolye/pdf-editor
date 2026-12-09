@@ -634,8 +634,8 @@ export async function dwfxNaarPdf(bytes, { titel } = {}) {
   if (!bladen.length) throw new Error('NO_SHEETS');
   const pdf = await PDFDocument.create();
   if (titel) pdf.setTitle(titel);
-  pdf.setCreator('Open PDF Studio');
-  pdf.setProducer('Open PDF Studio');
+  pdf.setCreator('tPDF');
+  pdf.setProducer('tPDF');
   const staat = {
     pakket, pdf, beelden: new Map(), fonts: new Map(), helvetica: null, waarschuwingen: new Set(),
   };

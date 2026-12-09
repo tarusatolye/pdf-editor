@@ -173,7 +173,7 @@ test('de voorkeur staat in Gedrag > Navigatie, met vertaling en uitleg in elke t
   const lees = (taal) => JSON.parse(readFileSync(new URL(`${taal}/preferences.json`, locales), 'utf8'));
   const en = lees('en').behavior;
   assert.equal(en.smoothScrolling, 'Smooth scrolling');
-  assert.equal(lees('nl').behavior.smoothScrolling, 'Vloeiend scrollen');
+  assert.equal(lees('tr').behavior.smoothScrolling, 'Yumuşak kaydırma');
   for (const taal of readdirSync(locales)) {
     const b = lees(taal).behavior;
     for (const sleutel of ['smoothScrolling', 'smoothScrollingHint']) {

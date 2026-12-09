@@ -24,20 +24,11 @@ const blocks = (locale) => {
 };
 
 // Words that really are the same as in English in that language.
-const SAME_AS_ENGLISH = {
-  da: ['batchOcr.start', 'batchOcr.stop', 'scanner.title', 'scanner.device', 'scanner.scan', 'scanner.stop', 'organize.scan'],
-  de: ['scanner.device'],
-  fr: ['scanner.device'],
-  it: ['scanner.device'],
-  ms: ['batchOcr.output'],
-  nb: ['batchOcr.start'],
-  nl: ['scanner.device'],
-  pt: ['scanner.device'],
-};
+const SAME_AS_ENGLISH = {};
 
-test('all 40 locales have the batch OCR and scanner texts, none empty, same placeholders', () => {
+test('both locales have the batch OCR and scanner texts, none empty, same placeholders', () => {
   const locales = readdirSync(LOCALES);
-  assert.equal(locales.length, 40);
+  assert.equal(locales.length, 2);
   const en = blocks('en');
   assert.ok(Object.keys(en.batchOcr).length >= 40);
   assert.ok(Object.keys(en.scanner).length >= 30);
