@@ -7483,7 +7483,7 @@ select.ste-field { padding: 2px 4px; cursor: pointer; }
 .optimize-side-title { font-size: 10px; font-weight: 600; color: var(--theme-text-secondary); text-transform: uppercase; margin: 6px 4px 2px; }
 .optimize-preset { display: flex; justify-content: space-between; gap: 6px; padding: 5px 8px; font-size: 11px; color: var(--theme-text); }
 .optimize-preset:hover { background: var(--theme-hover); }
-.optimize-preset.is-active { background: var(--theme-active); color: var(--theme-bg); }
+.optimize-preset.is-active { background: var(--theme-active); color: #fff; }
 .optimize-preset-dpi { color: var(--theme-text-secondary); }
 .optimize-preset.is-active .optimize-preset-dpi { color: inherit; }
 .optimize-user-list { flex: 1; overflow-y: auto; min-height: 0; }
