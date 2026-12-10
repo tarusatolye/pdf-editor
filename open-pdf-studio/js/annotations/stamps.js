@@ -6,6 +6,7 @@ import { recordAdd } from '../core/undo-manager.js';
 import { showProperties } from '../ui/panels/properties-panel.js';
 import { redrawAnnotations, redrawContinuous } from './rendering.js';
 import { updateStatusMessage } from '../ui/chrome/status-bar.js';
+import i18next from '../i18n/config.js';
 import { openDialog } from '../bridge.js';
 import { BUILTIN_STAMP_DEFAULT_WIDTH, BUILTIN_STAMP_DEFAULT_HEIGHT, BUILT_IN_STAMPS } from './stamp-defaults.js';
 import { overrideStampMaat } from './svg-real-size.js';
@@ -42,7 +43,7 @@ export function kiesStempelVooraf() {
   wisStempelKeuze();
   const kies = (keuze) => {
     zetStempelKeuze(keuze);
-    updateStatusMessage('Click on the page to place the stamp');
+    updateStatusMessage(i18next.t('statusbar:messages.clickToPlaceStamp'));
   };
   const stop = () => {
     import('../tools/manager.js')
@@ -74,7 +75,7 @@ export async function kiesUitPalet(keuze) {
     console.error('[stamp] palette could not activate the tool', err);
   }
   zetStempelKeuze(keuze);
-  updateStatusMessage('Click on the page to place the stamp');
+  updateStatusMessage(i18next.t('statusbar:messages.clickToPlaceStamp'));
 }
 
 // Place the stamp chosen in the picker at (x, y) on the clicked page.
@@ -134,7 +135,7 @@ function placeStamp(stamp, x, y, page) {
     redrawAnnotations();
   }
 
-  updateStatusMessage(`Stamp "${stamp.name}" placed`);
+  updateStatusMessage(i18next.t('statusbar:messages.stampPlaced', { name: stamp.name }));
 }
 
 
@@ -149,7 +150,7 @@ export async function placeOverrideStamp(x, y, klikPagina) {
 
   const overrides = state.toolOverrides;
   if (!overrides?.stampSvg && !overrides?.stampImage) {
-    updateStatusMessage('No stamp data provided');
+    updateStatusMessage(i18next.t('statusbar:messages.noStampData'));
     return;
   }
 
@@ -158,7 +159,7 @@ export async function placeOverrideStamp(x, y, klikPagina) {
   if (overrides.stampSvg) {
     const result = await rasterizeSvg(overrides.stampSvg);
     if (!result) {
-      updateStatusMessage('Failed to render stamp SVG');
+      updateStatusMessage(i18next.t('statusbar:messages.stampRenderFailed'));
       return;
     }
     img = result.img;
@@ -285,7 +286,7 @@ export async function placeOverrideStamp(x, y, klikPagina) {
   if (getActiveDocument()?.viewMode === 'continuous') redrawContinuous();
   else redrawAnnotations();
 
-  updateStatusMessage(`${overrides.stampName || 'Stamp'} placed`);
+  updateStatusMessage(i18next.t('statusbar:messages.stampNamePlaced', { name: overrides.stampName || i18next.t('statusbar:messages.stampDefaultName') }));
 }
 
 /**
@@ -330,7 +331,7 @@ export async function kiesStempelAfbeelding() {
     return { img, dataUrl };
   } catch (err) {
     console.error('Failed to load custom stamp:', err);
-    updateStatusMessage('Could not load the image for the stamp');
+    updateStatusMessage(i18next.t('statusbar:messages.stampImageLoadFailed'));
     return null;
   }
 }
@@ -379,9 +380,9 @@ async function plaatsAfbeeldingStempel({ img, dataUrl }, x, y, pagina) {
       redrawAnnotations();
     }
 
-    updateStatusMessage('Custom stamp placed');
+    updateStatusMessage(i18next.t('statusbar:messages.customStampPlaced'));
   } catch (err) {
     console.error('Failed to place custom stamp:', err);
-    updateStatusMessage('Could not load the image for the stamp');
+    updateStatusMessage(i18next.t('statusbar:messages.stampImageLoadFailed'));
   }
 }

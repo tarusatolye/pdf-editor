@@ -197,7 +197,7 @@ test('het gereedschap Deur / Raam in wand gebruikt de gedeelde regels voor breed
   assert.match(tool, /state\._typeLengthCommit = _commitTypedWidth/);
   // Zonder getypte breedte beslist het blad onder de klik (en daarmee het symbool).
   assert.match(tool, /_session\.widthMm != null \? \{ widthMm: _session\.widthMm \} : \{\}/);
-  assert.match(lees('../solid/components/TypeLengthHUD.jsx'), /case 'wallDoor':\s+case 'wallWindow':\s+return 'type width \+ Enter';/);
+  assert.match(lees('../solid/components/TypeLengthHUD.jsx'), /case 'wallDoor':\s+case 'wallWindow':\s+return t\('width'\);/);
   // app_floorplan gebruikt dezelfde standaardbreedte.
   assert.match(lees('./mcp-plattegrond.js'), /standaardOpeningBreedteMm\(soort, imperiaal\)/);
 });

@@ -83,6 +83,26 @@
   white-space: nowrap;
 }
 
+/* Rechts: een lange statusmelding of gereedschapstip blijft op één regel en
+   wordt met ... afgekapt; het midden (paginanavigatie) blijft op zijn plek. */
+.status-bar-right {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.status-bar-right .status-message-item {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.status-message-text {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 /* Paginaschaal van de huidige pagina (#1325): een compacte keuzelijst,
    vierkant, zo breed als de gekozen schaal. Dimmer als er geen eigen
    paginaschaal is (de documentschaal of niets geldt). In het midden naast

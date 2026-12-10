@@ -599,6 +599,11 @@ export async function handleKeydown(e) {
     }
   }
 
+  // Een open dialoog (ook een bevestiging) houdt de documentsneltoetsen
+  // tegen: Ctrl+Z, Ctrl+S, Ctrl+A e.d. mogen er niet achter werken en iets
+  // anders ongedaan maken. De dialoog regelt zijn eigen toetsen.
+  if (dialoogOpen && (ctrl || e.altKey)) return;
+
   // CAD-style two-letter command chords (AutoCAD-style: "TR"=Trim, "EX"=Extend,
   // "L"=Line, "C"=Circle, "M"=Move, "CO"=Copy, "TR"=Trim, "EX"=Extend, ...).
   // Buffer alphabetic keys for ~1.2s; on each keystroke check for a match.

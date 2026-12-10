@@ -89,3 +89,21 @@ test('main.js importeert het snelheidsmodule als eerste module', () => {
   const imports = [...main.matchAll(/^import\s[\s\S]*?['"]([^'"]+)['"];/gm)].map((m) => m[1]);
   assert.equal(imports[0], './pdf/pdf-lib-snelheid.js');
 });
+
+test('de stempel van pdf-lib in /Info wordt tPDF: nieuw, ingelezen en opnieuw bewaard', async () => {
+  const nieuw = await voorbeeld();
+  assert.equal(nieuw.getProducer(), 'tPDF');
+  assert.equal(nieuw.getCreator(), 'tPDF');
+  const geladen = await PDFDocument.load(await nieuw.save());
+  assert.equal(geladen.getProducer(), 'tPDF');
+  assert.equal(geladen.getCreator(), 'tPDF');
+  // Een Creator van het document zelf blijft staan.
+  const eigen = await PDFDocument.create({ updateMetadata: false });
+  eigen.addPage([100, 100]);
+  eigen.setCreator('Eigen programma');
+  const terug = await PDFDocument.load(await eigen.save());
+  assert.equal(terug.getCreator(), 'Eigen programma');
+  assert.equal(terug.getProducer(), 'tPDF');
+  const bytes = Buffer.from(await terug.save()).toString('latin1');
+  assert.ok(!bytes.includes('Hopding'));
+});

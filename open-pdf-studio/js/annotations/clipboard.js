@@ -5,6 +5,7 @@ import { cloneAnnotationsInPlace } from './paste-in-place.js';
 import { relinkPastedCorrections } from './corrections/model.js';
 import { generateImageId } from '../utils/helpers.js';
 import { updateStatusMessage } from '../ui/chrome/status-bar.js';
+import i18next from '../i18n/config.js';
 import { showProperties, showMultiSelectionProperties } from '../ui/panels/properties-panel.js';
 import { redrawAnnotations, redrawContinuous } from './rendering.js';
 import { annotationCanvas, pdfContainer } from '../ui/dom-elements.js';
@@ -229,7 +230,7 @@ export function copyAnnotation(annotation, { geschiedenis = true } = {}) {
   // Every other copy by the user replaces the system clipboard too (#1353).
   if (geschiedenis && !imageOnSystemClipboard) markSystemClipboard();
 
-  updateStatusMessage('Annotation copied');
+  updateStatusMessage(i18next.t('statusbar:messages.annotationCopied'));
 }
 
 // Paste from the ribbon and the context menus (handles both images and
@@ -403,7 +404,7 @@ export async function pasteImageFromBlob(blob, { maat = null } = {}) {
     redrawAnnotations();
   }
 
-  updateStatusMessage('Image pasted');
+  updateStatusMessage(i18next.t('statusbar:messages.imagePasted'));
 }
 
 // Paste annotation from internal clipboard
@@ -462,7 +463,7 @@ export function pasteAnnotation({ bijMuis = true, _synced = false } = {}) {
     redrawAnnotations();
   }
 
-  updateStatusMessage('Annotation pasted');
+  updateStatusMessage(i18next.t('statusbar:messages.annotationPasted'));
 }
 
 // Duplicate selected annotation
@@ -488,7 +489,7 @@ export function copyAnnotations(annotations) {
   shareAnnotationClipboard(state.clipboardAnnotations);
   markSystemClipboard();
   state._pasteSeq = 0; // reset paste cascade (see copyAnnotation)
-  updateStatusMessage(`${annotations.length} annotations copied`);
+  updateStatusMessage(i18next.t('statusbar:messages.annotationsCopied', { count: annotations.length }));
 }
 
 // Paste multiple annotations from internal clipboard
@@ -556,7 +557,7 @@ export function pasteAnnotations({ _synced = false } = {}) {
     redrawAnnotations();
   }
 
-  updateStatusMessage(`${newAnnotations.length} annotations pasted`);
+  updateStatusMessage(i18next.t('statusbar:messages.annotationsPasted', { count: newAnnotations.length }));
 }
 
 // "Plakken op plaats" (paste in place) — GitHub issue #269.
@@ -618,6 +619,6 @@ export function pasteAnnotationsInPlace({ _synced = false } = {}) {
   }
 
   updateStatusMessage(newAnnotations.length === 1
-    ? 'Annotation pasted in place'
-    : `${newAnnotations.length} annotations pasted in place`);
+    ? i18next.t('statusbar:messages.annotationPastedInPlace')
+    : i18next.t('statusbar:messages.annotationsPastedInPlace', { count: newAnnotations.length }));
 }

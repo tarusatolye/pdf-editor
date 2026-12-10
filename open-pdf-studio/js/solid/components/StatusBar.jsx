@@ -528,9 +528,11 @@ export default function StatusBar() {
             <span>{watching()?.error ? t('watchFailed', { folder: watchFolder() }) : t('watchActive', { folder: watchFolder() })}</span>
           </button>
         </Show>
-        <div class="status-item">
+        <div class="status-item status-message-item">
           <Show when={state.statusMessageVisible}>
-            {state.statusMessage === 'Ready' ? t('ready', { defaultValue: 'Ready' }) : state.statusMessage}
+            <span class="status-message-text" title={state.statusMessage === 'Ready' ? t('ready', { defaultValue: 'Ready' }) : state.statusMessage}>
+              {state.statusMessage === 'Ready' ? t('ready', { defaultValue: 'Ready' }) : state.statusMessage}
+            </span>
           </Show>
         </div>
         {/* Zoom % chip removed — duplicated info with the editable zoom

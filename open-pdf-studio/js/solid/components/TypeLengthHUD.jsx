@@ -1,4 +1,6 @@
 import { Show } from 'solid-js';
+import i18next from '../../i18n/config.js';
+import { language } from '../../i18n/useTranslation.js';
 import {
   typeLengthBuffer,
   typeLengthCursor,
@@ -53,13 +55,15 @@ function _placeholder() {
 }
 
 function _basisPlaceholder() {
+  language(); // volgt de taalkeuze
+  const t = (k) => i18next.t(`statusbar:typeLength.${k}`);
   switch (state.currentTool) {
-    case 'enlarge': return 'type factor e.g. 1.5 + Enter';
-    case 'stretch': return 'type dx,dy e.g. 50,0 + Enter';
-    case 'offset':  return 'type distance + Enter';
+    case 'enlarge': return t('enlarge');
+    case 'stretch': return t('stretch');
+    case 'offset':  return t('offset');
     case 'wallDoor':
     case 'wallWindow':
-      return 'type width + Enter';
+      return t('width');
     case 'line':
     case 'arrow':
     case 'polyline':
@@ -67,8 +71,8 @@ function _basisPlaceholder() {
     case 'measureDistance':
     case 'measureArea':
     case 'measurePerimeter':
-      return 'type length + Enter';
-    default: return 'type value + Enter';
+      return t('length');
+    default: return t('value');
   }
 }
 

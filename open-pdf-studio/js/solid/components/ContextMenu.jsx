@@ -1040,7 +1040,7 @@ function PageMenuContent() {
 
       <MenuItem icon={handToolIcon} label={t('page.handTool')} checkbox={true} checked={isCurrentTool('hand')} onClick={() => setTool('hand')} />
       <MenuItem icon={snapshotIcon} label={t('page.snapshotTool')} checkbox={true} checked={isCurrentTool('snapshot')} onClick={() => setTool('snapshot')} />
-      <MenuItem icon={selectTextPageIcon} label={t('page.selectText')} checkbox={true} checked={isCurrentTool('selectText')} onClick={() => setTool('selectText')} />
+      <MenuItem icon={selectTextPageIcon} label={t('page.selectText')} checkbox={true} checked={isCurrentTool('select') && !state.textHighlightMode} onClick={() => setTool('select')} />
       <MenuItem icon={zoomIcon} label={t('page.zoomInOutTool')} checkbox={true} checked={isCurrentTool('zoom')} onClick={() => setTool('zoom')} />
 
       <Separator />

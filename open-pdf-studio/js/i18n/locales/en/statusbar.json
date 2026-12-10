@@ -31,7 +31,8 @@
     "screenshot": "Screenshot",
     "pageLabelPick": "Pick Text for Page Label",
     "proofread": "Proofreading",
-    "count": "Count"
+    "count": "Count",
+    "parametricSymbol": "Parametric Symbol"
   },
   "toolLabel": "Tool:",
   "annotationsLabel": "Annotations:",
@@ -180,5 +181,53 @@
     "clear": "Clear Page Scale",
     "calibrate": "Scale Calibration..."
   },
-  "ready": "Ready"
+  "ready": "Ready",
+  "messages": {
+    "imageAdded": "Image added: {{name}}",
+    "stampPlaced": "Stamp \"{{name}}\" placed",
+    "annotationPasted": "Annotation pasted",
+    "annotationsPasted": "{{count}} annotations pasted",
+    "annotationPastedInPlace": "Annotation pasted in place",
+    "annotationsPastedInPlace": "{{count}} annotations pasted in place",
+    "annotationCopied": "Annotation copied",
+    "annotationsCopied": "{{count}} annotations copied",
+    "imagePasted": "Image pasted",
+    "clickToPlaceStamp": "Click on the page to place the stamp",
+    "noStampData": "No stamp data provided",
+    "stampRenderFailed": "Failed to render stamp SVG",
+    "stampNamePlaced": "{{name}} placed",
+    "stampDefaultName": "Stamp",
+    "stampImageLoadFailed": "Could not load the image for the stamp",
+    "customStampPlaced": "Custom stamp placed",
+    "openPdfFirstImages": "Open a PDF first to add images",
+    "imageAddFailed": "Failed to add image"
+  },
+  "typeLength": {
+    "enlarge": "type factor e.g. 1.5 + Enter",
+    "stretch": "type dx,dy e.g. 50,0 + Enter",
+    "offset": "type distance + Enter",
+    "width": "type width + Enter",
+    "length": "type length + Enter",
+    "value": "type value + Enter"
+  },
+  "stickyPopup": {
+    "reply": "Reply",
+    "user": "User",
+    "options": "Options",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "icons": {
+      "comment": "Comment",
+      "note": "Note",
+      "help": "Help",
+      "insert": "Insert Text",
+      "key": "Key",
+      "newparagraph": "New Paragraph",
+      "paragraph": "Paragraph",
+      "check": "Check",
+      "circle": "Circle",
+      "cross": "Cross",
+      "star": "Star"
+    }
+  }
 }

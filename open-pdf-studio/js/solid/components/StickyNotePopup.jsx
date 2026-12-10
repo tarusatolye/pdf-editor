@@ -10,14 +10,13 @@ import { cloneAnnotation } from '../../annotations/factory.js';
 import { recordModify } from '../../core/undo-manager.js';
 import { paginaNaarClient, clientNaarPagina } from '../../pdf/weergave-ruimte.js';
 import { WEERGAVE_GEDRAAID } from '../../pdf/weergave-draaien.js';
+import { useTranslation } from '../../i18n/useTranslation.js';
 
-// Icon name to label mapping
-const ICON_LABELS = {
-  comment: 'Comment', note: 'Note', help: 'Help',
-  insert: 'Insert Text', key: 'Key', newparagraph: 'New Paragraph',
-  paragraph: 'Paragraph', check: 'Check', circle: 'Circle',
-  cross: 'Cross', star: 'Star'
-};
+// Icon names that have a label in statusbar:stickyPopup.icons
+const ICON_NAMES = new Set([
+  'comment', 'note', 'help', 'insert', 'key', 'newparagraph',
+  'paragraph', 'check', 'circle', 'cross', 'star'
+]);
 
 function lighten(hex, amount = 0.85) {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -49,6 +48,7 @@ function popupCanvas(a) {
 }
 
 function StickyNotePopup(props) {
+  const { t } = useTranslation('statusbar');
   let headerRef;
   let textareaRef;
   let popupRef;
@@ -145,14 +145,35 @@ function StickyNotePopup(props) {
     }
   };
 
-  onMount(() => {
-    if (textareaRef) {
-      textareaRef.focus();
+  // De balon opent vaak tijdens de muisdruk waarmee de notitie is geplaatst;
+  // de standaardactie van die druk zet de focus daarna terug op de pagina.
+  // Daarom de focus nog eens vragen na die druk, zodat de eerste toetsen niet
+  // als gereedschapssneltoets verloren gaan.
+  const focusTextarea = () => {
+    if (textareaRef && textareaRef.isConnected && document.activeElement !== textareaRef) {
+      textareaRef.focus({ preventScroll: true });
     }
+  };
+  let focusTimers = [];
+  const stopFocusRetry = () => {
+    document.removeEventListener('mouseup', onOpeningMouseUp, true);
+    focusTimers.forEach(clearTimeout);
+    focusTimers = [];
+  };
+  function onOpeningMouseUp() {
+    focusTimers.push(setTimeout(focusTextarea, 0));
+  }
+
+  onMount(() => {
+    focusTextarea();
+    focusTimers.push(setTimeout(focusTextarea, 0), setTimeout(focusTextarea, 60));
+    document.addEventListener('mouseup', onOpeningMouseUp, true);
+    focusTimers.push(setTimeout(stopFocusRetry, 400));
     document.addEventListener('mousedown', handleOutsideClick);
   });
 
   onCleanup(() => {
+    stopFocusRetry();
     document.removeEventListener('mousedown', handleOutsideClick);
     const a = ann();
     if (a) a._popupFocused = false;
@@ -285,7 +306,10 @@ function StickyNotePopup(props) {
   const headerBg = () => accentColor();
   const borderColor = () => darken(accentColor(), 0.3);
 
-  const iconLabel = () => ICON_LABELS[(ann()?.icon || 'comment').toLowerCase()] || 'Note';
+  const iconLabel = () => {
+    const name = (ann()?.icon || 'comment').toLowerCase();
+    return t(`stickyPopup.icons.${ICON_NAMES.has(name) ? name : 'note'}`);
+  };
 
   const formatDate = (isoStr) => {
     if (!isoStr) return '';
@@ -339,7 +363,7 @@ function StickyNotePopup(props) {
       >
         <div class="sticky-popup-title-row">
           <span class="sticky-popup-label">
-            <b>{iconLabel()}</b> - [{ann()?.author || 'User'}]
+            <b>{iconLabel()}</b> - [{ann()?.author || t('stickyPopup.user')}]
           </span>
           <span class="sticky-popup-date">
             {formatDate(ann()?.modifiedAt || ann()?.createdAt)}
@@ -360,7 +384,7 @@ function StickyNotePopup(props) {
         <div class="sticky-popup-footer-left">
           <button
             class="sticky-popup-menu-btn"
-            title="Options"
+            title={t('stickyPopup.options')}
             onClick={(e) => {
               e.stopPropagation();
               const rect = e.currentTarget.getBoundingClientRect();
@@ -371,7 +395,7 @@ function StickyNotePopup(props) {
           >&#8230;</button>
           <button
             class="sticky-popup-lock-btn"
-            title={locked() ? 'Locked' : 'Unlocked'}
+            title={locked() ? t('stickyPopup.locked') : t('stickyPopup.unlocked')}
             onClick={(e) => {
               e.stopPropagation();
               const a = ann();
@@ -386,7 +410,7 @@ function StickyNotePopup(props) {
             }}
           >{locked() ? '\u{1F512}' : '\u{1F513}'}</button>
         </div>
-        <button class="sticky-popup-reply-btn" style={{ 'border-color': borderColor() }}>Reply</button>
+        <button class="sticky-popup-reply-btn" style={{ 'border-color': borderColor() }}>{t('stickyPopup.reply')}</button>
       </div>
       {/* Edge resize handles */}
       <div class="sticky-popup-edge edge-t" onMouseDown={(e) => handleEdgeResize('t', e)} />

@@ -31,7 +31,8 @@
     "screenshot": "Ekran Görüntüsü",
     "pageLabelPick": "Sayfa Etiketi için Metin Seç",
     "proofread": "Düzelti",
-    "count": "Sayma"
+    "count": "Sayma",
+    "parametricSymbol": "Parametrik Sembol"
   },
   "toolLabel": "Araç:",
   "annotationsLabel": "Açıklamalar:",
@@ -180,5 +181,53 @@
     "clear": "Sayfa Ölçeğini Temizle",
     "calibrate": "Ölçek Kalibrasyonu..."
   },
-  "ready": "Hazır"
+  "ready": "Hazır",
+  "messages": {
+    "imageAdded": "Görsel eklendi: {{name}}",
+    "stampPlaced": "\"{{name}}\" damgası yerleştirildi",
+    "annotationPasted": "Açıklama yapıştırıldı",
+    "annotationsPasted": "{{count}} açıklama yapıştırıldı",
+    "annotationPastedInPlace": "Açıklama yerine yapıştırıldı",
+    "annotationsPastedInPlace": "{{count}} açıklama yerine yapıştırıldı",
+    "annotationCopied": "Açıklama kopyalandı",
+    "annotationsCopied": "{{count}} açıklama kopyalandı",
+    "imagePasted": "Görsel yapıştırıldı",
+    "clickToPlaceStamp": "Damgayı yerleştirmek için sayfaya tıklayın",
+    "noStampData": "Damga verisi verilmedi",
+    "stampRenderFailed": "Damga SVG'si çizilemedi",
+    "stampNamePlaced": "{{name}} yerleştirildi",
+    "stampDefaultName": "Damga",
+    "stampImageLoadFailed": "Damga görseli yüklenemedi",
+    "customStampPlaced": "Özel damga yerleştirildi",
+    "openPdfFirstImages": "Görsel eklemek için önce bir PDF açın",
+    "imageAddFailed": "Görsel eklenemedi"
+  },
+  "typeLength": {
+    "enlarge": "çarpan yazın, örn. 1,5 + Enter",
+    "stretch": "dx,dy yazın, örn. 50,0 + Enter",
+    "offset": "mesafe yazın + Enter",
+    "width": "genişlik yazın + Enter",
+    "length": "uzunluk yazın + Enter",
+    "value": "değer yazın + Enter"
+  },
+  "stickyPopup": {
+    "reply": "Yanıtla",
+    "user": "Kullanıcı",
+    "options": "Seçenekler",
+    "locked": "Kilitli",
+    "unlocked": "Kilitli değil",
+    "icons": {
+      "comment": "Yorum",
+      "note": "Not",
+      "help": "Yardım",
+      "insert": "Metin Ekle",
+      "key": "Anahtar",
+      "newparagraph": "Yeni Paragraf",
+      "paragraph": "Paragraf",
+      "check": "Onay",
+      "circle": "Daire",
+      "cross": "Çarpı",
+      "star": "Yıldız"
+    }
+  }
 }

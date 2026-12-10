@@ -14,9 +14,19 @@
 // 5000 objecten krijgt de event-loop op enorme bestanden nog enkele tientallen
 // keren ruimte, zodat de opslaan-melding blijft bewegen. Een aanroeper die zelf
 // een waarde meegeeft, houdt die. main.js importeert dit module als eerste.
+//
+// Ook de stempel in /Info: pdf-lib zet bij elk inlezen en aanmaken zijn eigen
+// naam en webadres als Producer (en als Creator, als die ontbreekt). Dat staat
+// dan in elk bewaard of nieuw document. Hier wordt precies die stempel door
+// 'tPDF' vervangen; een Creator van het document zelf blijft staan.
 import { PDFDocument } from 'pdf-lib';
 
 export const OBJECTEN_PER_TIK = 5000;
+
+// pdf-lib schrijft 'pdf-lib (<adres>)'; alleen het begin is nodig om het te herkennen.
+export const PDF_LIB_STEMPEL_BEGIN = 'pdf-lib (';
+const isStempel = (s) => typeof s === 'string' && s.startsWith(PDF_LIB_STEMPEL_BEGIN);
+export const PRODUCT_NAAM = 'tPDF';
 
 const VERSNELD = Symbol.for('open-pdf-studio.pdfLibSnelheid');
 
@@ -32,6 +42,15 @@ export function versnelPdfLib(Klasse = PDFDocument) {
   Klasse.prototype.save = function save(opties) {
     return bewaar.call(this, { objectsPerTick: OBJECTEN_PER_TIK, ...(opties || {}) });
   };
+  const infoBijwerken = Klasse.prototype.updateInfoDict;
+  if (typeof infoBijwerken === 'function') {
+    Klasse.prototype.updateInfoDict = function updateInfoDict(...args) {
+      const uit = infoBijwerken.apply(this, args);
+      if (isStempel(this.getProducer())) this.setProducer(PRODUCT_NAAM);
+      if (isStempel(this.getCreator())) this.setCreator(PRODUCT_NAAM);
+      return uit;
+    };
+  }
   Klasse[VERSNELD] = true;
 }
 

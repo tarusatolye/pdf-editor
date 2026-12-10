@@ -91,7 +91,7 @@ function plaats(template, ctx, values, x, y, page) {
     showProperties(ann);
   }
   redraw();
-  updateStatusMessage(`Stamp "${ds.template.name}" placed`);
+  updateStatusMessage(i18next.t('statusbar:messages.stampPlaced', { name: ds.template.name }));
   return ann;
 }
 

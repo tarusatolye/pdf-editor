@@ -128,7 +128,7 @@ export function plaatsAfbeeldingAnnotatie(img, dataUrl, plek) {
 // from disk (gelinkte afbeelding) instead of being a one-time embed.
 export async function addImageFromFile(filePath, opts = {}) {
   if (!getActiveDocument()?.pdfDoc) {
-    updateStatusMessage('Open a PDF first to add images');
+    updateStatusMessage(i18next.t('statusbar:messages.openPdfFirstImages'));
     return;
   }
 
@@ -140,7 +140,7 @@ export async function addImageFromFile(filePath, opts = {}) {
     });
   } catch (e) {
     console.error('Failed to add image from file:', e);
-    updateStatusMessage('Failed to add image');
+    updateStatusMessage(i18next.t('statusbar:messages.imageAddFailed'));
   }
 }
 
@@ -153,7 +153,7 @@ export async function addImageFromFile(filePath, opts = {}) {
  */
 export async function addImageFromBytes(bytes, naam = 'image.jpg') {
   if (!getActiveDocument()?.pdfDoc) {
-    updateStatusMessage('Open a PDF first to add images');
+    updateStatusMessage(i18next.t('statusbar:messages.openPdfFirstImages'));
     return null;
   }
   const { img, dataUrl } = await laadAfbeeldingBytes(bytes, naam);
@@ -196,7 +196,7 @@ function plaatsGeladenAfbeelding(img, dataUrl, fileName, { linkedPath, page } = 
     linkedPath,
   });
 
-  updateStatusMessage(`Image added: ${fileName}`);
+  updateStatusMessage(i18next.t('statusbar:messages.imageAdded', { name: fileName }));
   return annotatie;
 }
 
@@ -208,7 +208,7 @@ function plaatsGeladenAfbeelding(img, dataUrl, fileName, { linkedPath, page } = 
  */
 export async function kiesEnPlaatsAfbeelding() {
   if (!getActiveDocument()?.pdfDoc) {
-    updateStatusMessage('Open a PDF first to add images');
+    updateStatusMessage(i18next.t('statusbar:messages.openPdfFirstImages'));
     return;
   }
   // De pagina van het moment van de opdracht (via het paginamenu: de
