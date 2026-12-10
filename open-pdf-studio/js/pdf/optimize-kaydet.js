@@ -4,6 +4,7 @@ import { getActiveDocument, state } from '../core/state.js';
 import { isTauri, saveFileDialog, writeBinaryFileAtomic } from '../core/platform.js';
 import { currentDocumentBytes } from './compress.js';
 import { optimizeDocument } from './optimize.js';
+import { makeRustReencoder } from './optimize-resim-rust.js';
 import i18next from '../i18n/config.js';
 
 function baseName() {

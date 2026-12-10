@@ -3753,7 +3753,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-cad"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "acadrust",
  "flate2",
@@ -3765,7 +3765,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-cmyk"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "flate2",
  "image",
@@ -3778,7 +3778,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-image"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "png 0.18.1",
  "zlib-rs",
@@ -3786,7 +3786,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-monochrome"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "flate2",
  "zlib-rs",
@@ -3794,7 +3794,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-render"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "flate2",
  "hayro-font",
@@ -3809,7 +3809,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-scan"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "flate2",
  "serde_json",
@@ -3817,7 +3817,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-security"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "aes",
  "cbc",
@@ -3832,7 +3832,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-signatures"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "base64 0.22.1",
  "cbc",
@@ -3949,7 +3949,7 @@ dependencies = [
 
 [[package]]
 name = "open-pdf-thumbnails"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "libloading 0.9.0",
  "windows 0.61.3",
@@ -4169,7 +4169,7 @@ dependencies = [
 
 [[package]]
 name = "pdfium-worker"
-version = "1.0.0"
+version = "1.1.1"
 dependencies = [
  "anyhow",
  "flate2",
