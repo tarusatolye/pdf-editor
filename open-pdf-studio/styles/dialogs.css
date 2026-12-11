@@ -1152,7 +1152,35 @@
 
 /* About Dialog */
 .about-dialog {
-  width: 480px;
+  width: 720px;
+  height: 600px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+}
+
+/* The About window has the same size on both tabs; the content of a tab
+   scrolls inside it. */
+.about-dialog .modal-header,
+.about-dialog .modal-footer,
+.about-dialog .optimize-tabs {
+  flex-shrink: 0;
+}
+.about-dialog .about-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.about-dialog .about-pane[hidden] {
+  display: none;
+}
+.about-dialog .about-pane-scroll {
+  overflow-y: auto;
+  padding: 16px 20px;
+  background: var(--theme-surface);
+}
+.about-dialog .wn-dont-show.is-hidden {
+  visibility: hidden;
 }
 
 .about-dialog .bs-about-panel {

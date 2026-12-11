@@ -94,7 +94,7 @@ import { bijlageInhoud } from '../annotations/bijlage-store.js';
 import { layersForSave, currentLayerId } from '../annotations/annotatie-lagen.js';
 import { vormVan, vakPadPdf } from '../annotations/rendering/textbox-vorm.js';
 import { annotationsForSave as annotationsForSharedReviewSave, afterPdfSaved } from '../review/shared-review-hooks.js';
-import { heeftNietWinAnsi, pdfTextString, toWinAnsiText, winAnsiLiteral, asciiPdfName } from './saver/pdf-text.js';
+import { heeftNietWinAnsi, pdfTextString, toWinAnsiText, winAnsiLiteral, asciiPdfName, winAnsiLiteralTr, heeftTurksTeken, turksNaarBasis, turksEncoding } from './saver/pdf-text.js';
 import { typemachineVak, typemachineRegelBreedte } from './saver/typemachine.js';
 import { catmullRomSpline } from '../tools/tools/spline-tool.js';
 import { buildFilledAreaAP, buildMeasureAreaAP, buildPolylineMeasureAP,
@@ -2179,7 +2179,11 @@ async function _savePDFNu(saveAsPath, activeDoc, { alleenAnnotaties = false, mom
             const stdStampNames = {
               'Approved': 'Approved', 'Rejected': 'NotApproved', 'Not Approved': 'NotApproved',
               'Draft': 'Draft', 'Confidential': 'Confidential', 'Final': 'Final',
-              'For Review': 'ForComment', 'Void': 'Expired', 'As Is': 'AsIs', 'Revised': 'Experimental'
+              'For Review': 'ForComment', 'Void': 'Expired', 'As Is': 'AsIs', 'Revised': 'Experimental',
+              // Turkish set: same standard names as their English counterparts.
+              'Onaylandı': 'Approved', 'Reddedildi': 'NotApproved', 'Onaylanmadı': 'NotApproved',
+              'Taslak': 'Draft', 'Gizli': 'Confidential', 'Nihai': 'Final',
+              'İnceleme İçin': 'ForComment', 'Geçersiz': 'Expired', 'Olduğu Gibi': 'AsIs', 'Revize Edildi': 'Experimental'
             };
             const pdfStampName = stdStampNames[ann.stampName] || ann.stampName || 'Draft';
 
@@ -2249,11 +2253,11 @@ async function _savePDFNu(saveAsPath, activeDoc, { alleenAnnotaties = false, mom
               const [sr, sg, sb] = hexToRgb(ann.stampColor || ann.color || '#ef4444');
               const fontSize = Math.min(visH * 0.45, 22);
               // Breedte en string over dezelfde (WinAnsi-)tekst.
-              const stampTekst = toWinAnsiText(ann.stampText);
+              const stampTekst = toWinAnsiText(turksNaarBasis(ann.stampText));
               const textW = stampTekst.length * fontSize * 0.58;
               const textX = (visW - textW) / 2;
               const textY = (visH - fontSize) / 2.4;
-              const escaped = winAnsiLiteral(stampTekst);
+              const escaped = winAnsiLiteralTr(ann.stampText);
               const k = 0.5522847498;
               const r = Math.min(visW, visH) * 0.15;
               const rrect = (rx, ry, rw, rh, cr) => {
@@ -2265,7 +2269,7 @@ async function _savePDFNu(saveAsPath, activeDoc, { alleenAnnotaties = false, mom
               };
               let s = `q\n${stPrefix}0 0 ${visW} ${visH} re W n\n2 w ${sr} ${sg} ${sb} RG\n${rrect(0, 0, visW, visH, r)}S\n`;
               s += `BT\n/F1 ${fontSize} Tf\n${sr} ${sg} ${sb} rg\n${textX} ${textY} Td\n(${escaped}) Tj\nET\nQ\n`;
-              const fontDict = context.obj({ Type: 'Font', Subtype: 'Type1', BaseFont: 'Helvetica-Bold', Encoding: 'WinAnsiEncoding' });
+              const fontDict = context.obj({ Type: 'Font', Subtype: 'Type1', BaseFont: 'Helvetica-Bold', Encoding: heeftTurksTeken(ann.stampText) ? turksEncoding(context) : 'WinAnsiEncoding' });
               const apStream = context.stream(s, {
                 Type: 'XObject', Subtype: 'Form', BBox: [0, 0, bboxW, bboxH],
                 Resources: context.obj({ Font: context.obj({ F1: fontDict }) })

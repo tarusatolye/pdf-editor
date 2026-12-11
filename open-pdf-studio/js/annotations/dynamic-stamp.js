@@ -288,7 +288,7 @@ export function createDynamicStamp(template, ctx = {}, given = {}) {
 
 // Scope/owner of the library are not part of a placed stamp.
 function stripForStamp(t) {
-  const { scope, owner, readOnly, ...rest } = t;
+  const { scope, owner, readOnly, lang, ...rest } = t;
   return rest;
 }
 
@@ -486,7 +486,7 @@ export function parseTemplateSet(input) {
 
 // ── Built-in dynamic templates ───────────────────────────────────────────
 
-export const BUILTIN_DYNAMIC_TEMPLATES = Object.freeze([
+export const BUILTIN_DYNAMIC_TEMPLATES_EN = Object.freeze([
   {
     id: 'builtin-approved-dated', name: 'Approved (date, user)', color: '#1e8e3e', border: 'rounded', borderWidth: 2,
     lines: [
@@ -518,4 +518,44 @@ export const BUILTIN_DYNAMIC_TEMPLATES = Object.freeze([
       { text: 'Date: {date}', fontSize: 9, bold: false, align: 'left' },
     ],
   },
-].map((t) => Object.freeze({ ...normalizeTemplate(t).template, scope: 'builtin', readOnly: true })));
+].map((t) => Object.freeze({ ...normalizeTemplate(t).template, scope: 'builtin', readOnly: true, lang: 'en' })));
+
+// Turkse tegenhangers (eigen ids; de Engelse blijven zoals ze waren, want
+// geplaatste stempels in bestanden dragen hun sjabloon zelf mee). Zelfde
+// kleuren, randen en opbouw.
+export const BUILTIN_DYNAMIC_TEMPLATES_TR = Object.freeze([
+  {
+    id: 'builtin-tr-approved-dated', name: 'Onaylandı (tarih, kullanıcı)', color: '#1e8e3e', border: 'rounded', borderWidth: 2,
+    lines: [
+      { text: 'ONAYLANDI', fontSize: 18, bold: true, align: 'center' },
+      { text: '{user} · {date}', fontSize: 9, bold: false, align: 'center' },
+    ],
+  },
+  {
+    id: 'builtin-tr-received', name: 'Teslim alındı', color: '#1a5fb4', border: 'rounded', borderWidth: 2,
+    lines: [
+      { text: 'TESLİM ALINDI', fontSize: 18, bold: true, align: 'center' },
+      { text: '{datetime}', fontSize: 9, bold: false, align: 'center' },
+    ],
+  },
+  {
+    id: 'builtin-tr-reviewed', name: 'İncelendi', color: '#b35c00', border: 'square', borderWidth: 2,
+    lines: [
+      { text: 'İNCELENDİ', fontSize: 16, bold: true, align: 'center' },
+      { text: '{user} · {date}', fontSize: 9, bold: false, align: 'center' },
+      { text: '{page} / {pages}', fontSize: 8, bold: false, align: 'center' },
+    ],
+  },
+  {
+    id: 'builtin-tr-approved-by', name: 'Onaylayan', color: '#1e8e3e', border: 'square', borderWidth: 2,
+    lines: [
+      { text: 'ONAYLANDI', fontSize: 16, bold: true, align: 'center' },
+      { text: 'Onaylayan: {Onaylayan}', fontSize: 9, bold: false, align: 'left' },
+      { text: 'Proje no: {Proje no}', fontSize: 9, bold: false, align: 'left' },
+      { text: 'Tarih: {date}', fontSize: 9, bold: false, align: 'left' },
+    ],
+  },
+].map((t) => Object.freeze({ ...normalizeTemplate(t).template, scope: 'builtin', readOnly: true, lang: 'tr' })));
+
+/** Alle ingebouwde sjablonen: Engels eerst (volgorde van vroeger), dan Turks. */
+export const BUILTIN_DYNAMIC_TEMPLATES = Object.freeze([...BUILTIN_DYNAMIC_TEMPLATES_EN, ...BUILTIN_DYNAMIC_TEMPLATES_TR]);

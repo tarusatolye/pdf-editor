@@ -45,68 +45,68 @@ import WallRibbonControls from './WallRibbonControls.jsx';
 import { startNewCount } from '../../stores/countStore.js';
 
 // Nieuwe telling (#1004): het telpictogram met een plusteken.
-const countNewIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-linecap="round" stroke-width="2"><path d="M3 6v12M7 6v12M11 6v12M1 15.5L14 9"/><path d="M18.5 12v8M14.5 16h8"/></svg>`;
+const countNewIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M5 5V21M10 5V21M15 5V21"/><path class="da" d="M5 5V21M10 5V21M15 5V21"/><path class="xdk" d="M2.5 22L18 4"/><path class="xda" d="M2.5 22L18 4"/><circle class="oa" cx="24" cy="24" r="6.5"/><path class="ol" d="M19.9 22.5A4.4 4.4 0 0 1 23.4 19.6"/><path class="sb" d="M21.14 24H26.86M24 21.14V26.86"/></svg>`;
 
 // Schaalcontrole (#629): een maatlijn met een vinkje.
-const scaleCheckIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h12M3 6v6M15 6v6"/><path d="M12 18l3 3 6-7" stroke-width="2"/></svg>`;
+const scaleCheckIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M3 6H25V16H3Z"/><g class="ik-d"><path class="sa" d="M7 6V11M11 6V13M15 6V11M19 6V13"/><path class="sl" d="M4.5 7.5H10"/></g><circle class="oa" cx="23" cy="23" r="7"/><path class="sb" d="M19.85 23.2L22.3 26.5L26.5 20.2"/></svg>`;
 
 // Generic placeholder icons for buttons without a dedicated icon
-const placeholderIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="0" stroke-dasharray="3 2"/><path d="M9 9 L15 15 M15 9 L9 15" stroke-width="1"/></svg>`;
-const wallIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18v8H3zM3 14l6-6M7 16l8-8M13 16l8-8M19 16l2-2"/></svg>`;
+const placeholderIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 5H27V27H5Z"/><path class="xs" d="M5 5H27V27H5Z" stroke-dasharray="3 2.5"/><path class="sa" d="M11 11L21 21M21 11L11 21"/></svg>`;
+const wallIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M3 10H29V22H3Z"/><path class="sa" d="M3 16L9 10M3 22L15 10M10 22L22 10M17 22L29 10M24 22L29 17"/><path class="sk" d="M3 10H29V22H3Z"/></svg>`;
 // Door and window hosted by a wall (#1229): the wall with a gap, the door leaf
 // with its swing, the window as a frame with glass.
-const wallDoorIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 18h5M19 18h3M7 18V6M7 6a12 12 0 0 1 12 12"/></svg>`;
-const wallWindowIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h4M18 12h4M6 9h12v6H6zM6 12h12"/></svg>`;
-const arcIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 Q 12 4 20 20"/></svg>`;
-const splineIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 C 7 2, 13 2, 12 12 S 17 22 21 7"/></svg>`;
-const splineArrowIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 C 8 9, 14 7, 19 9"/><path d="M14 6 L 20 9 L 16 13.5"/></svg>`;
-const hatchIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18"/><path d="M3 9 L9 3 M3 15 L15 3 M3 21 L21 3 M9 21 L21 9 M15 21 L21 15" stroke-width="1"/></svg>`;
-const imageIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg>`;
-const removeImageIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="13" height="13"/><circle cx="7" cy="7" r="1.3"/><path d="M3 12l3.5-3.5 3 3"/><path d="M14.5 14.5l6.5 6.5M21 14.5l-6.5 6.5"/></svg>`;
-const moveIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>`;
-const spotCoordIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 L 11 13 M8 20 h8 M12 17 v6"/><circle cx="13" cy="11" r="3.2"/><path d="M13 6.5 v1.5 M13 14 v1.5 M8.5 11 h1.5 M16 11 h1.5"/></svg>`;
-const filletIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 H 9.5 A 6.5 6.5 0 0 0 16 13.5 V 4"/><path d="M4 4 H 10.5 M20 20 H 13.5" stroke-dasharray="2 2" stroke-width="1"/></svg>`;
-const chamferIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 H 8 L 16 4 H 20"/><path d="M4 4 H 8 M20 20 H 16" stroke-dasharray="2 2" stroke-width="1"/></svg>`;
-const copyAnnIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="12" height="12"/><rect x="4" y="4" width="12" height="12"/></svg>`;
-const arrayIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><rect x="15" y="15" width="6" height="6"/></svg>`;
-const trimIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 L20 4 M16 16 L4 4"/></svg>`;
-const extendIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h14M14 8l4 4-4 4M19 4v16" stroke-linecap="round"/></svg>`;
-const pasteIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="4" width="12" height="16"/><rect x="9" y="2" width="6" height="3"/></svg>`;
+const wallDoorIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M2 22H9V29H2Z"/><path class="fa sk" d="M23 22H30V29H23Z"/><path class="xs" d="M9 6A20 20 0 0 1 27 22" stroke-dasharray="3 2.5"/><path class="xdk" d="M9 25.5V6"/><path class="xda" d="M9 25.5V6"/></svg>`;
+const wallWindowIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M2 11H9V21H2Z"/><path class="fa sk" d="M23 11H30V21H23Z"/><path class="fp" d="M9 11H23V21H9Z"/><path class="sk" d="M9 11H23V21H9Z"/><path class="xdk" d="M9 16H23"/><path class="xda" d="M9 16H23"/></svg>`;
+const arcIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M4 27A12 12 0 0 1 28 27"/><path class="da" d="M4 27A12 12 0 0 1 28 27"/><path class="xa" d="M1.7999999999999998 24.8h4.4v4.4h-4.4Z"/><path class="xa" d="M25.8 24.8h4.4v4.4h-4.4Z"/><path class="xa" d="M13.8 12.8h4.4v4.4h-4.4Z"/></svg>`;
+const splineIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M4 25C6 3 14 3 15 16S24 30 28 7"/><path class="da" d="M4 25C6 3 14 3 15 16S24 30 28 7"/><path class="xa" d="M1.7999999999999998 22.8h4.4v4.4h-4.4Z"/><path class="xa" d="M25.8 4.8h4.4v4.4h-4.4Z"/><circle class="xf" cx="15" cy="16" r="2.2"/></svg>`;
+const splineArrowIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M4 25C7 14 14 9 23 11"/><path class="da" d="M4 25C7 14 14 9 23 11"/><path class="xa" d="M20 5L29.5 12L21 19.5Z"/></svg>`;
+const hatchIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M4 4H28V28H4Z"/><path class="xs" d="M4 13L13 4M4 22L22 4M7 28L28 7M16 28L28 16M25 28L28 25"/><path class="sk" d="M4 4H28V28H4Z"/></svg>`;
+const imageIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M4 6H28V26H4Z"/><path class="xf" d="M5 26L13.120000000000001 14L19.6 21L22.72 18L27 26Z"/><circle class="xf" cx="22" cy="11.600000000000001" r="2.3"/><path class="sk" d="M4 6H28V26H4Z"/></svg>`;
+const removeImageIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M3 4H22V20H3Z"/><path class="xf" d="M4 20L10.219999999999999 10.4L15.35 16L17.82 13.6L21 20Z"/><circle class="xf" cx="17.25" cy="8.48" r="2.3"/><path class="sk" d="M3 4H22V20H3Z"/><circle class="ea" cx="23" cy="23" r="7"/><path class="el" d="M18.4 21.3A4.9 4.9 0 0 1 22.3 18.1"/><path class="sb" d="M20.228 20.228L25.772 25.772M25.772 20.228L20.228 25.772"/></svg>`;
+const moveIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M16 8V24M8 16H24"/><path class="da" d="M16 8V24M8 16H24"/><path class="xa" d="M16 2.5L21.5 9H10.5Z"/><path class="xa" d="M16 29.5L21.5 23H10.5Z"/><path class="xa" d="M2.5 16L9 10.5V21.5Z"/><path class="xa" d="M29.5 16L23 10.5V21.5Z"/></svg>`;
+const spotCoordIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M4 28L15.8 16.2"/><path class="da" d="M4 28L15.8 16.2"/><path class="dk" d="M3 29H13"/><path class="da" d="M3 29H13"/><path class="fp sk" d="M26 12a6 6 0 1 0-12 0a6 6 0 1 0 12 0"/><path class="xs" d="M20 2.5V7M20 17V21.5M10 12H14.5M25.5 12H30"/><circle class="xf" cx="20" cy="12" r="1.6"/></svg>`;
+const filletIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M4 27H15"/><path class="da" d="M4 27H15"/><path class="dk" d="M25 17V4"/><path class="da" d="M25 17V4"/><g class="ik-d"><path class="sa" d="M15 27H25V17" stroke-dasharray="3 2.5"/></g><path class="xdk" d="M15 27A10 10 0 0 0 25 17"/><path class="xda" d="M15 27A10 10 0 0 0 25 17"/></svg>`;
+const chamferIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M4 27H11"/><path class="da" d="M4 27H11"/><path class="dk" d="M25 13V4"/><path class="da" d="M25 13V4"/><g class="ik-d"><path class="sa" d="M11 27H25V13" stroke-dasharray="3 2.5"/></g><path class="xdk" d="M11 27L25 13"/><path class="xda" d="M11 27L25 13"/></svg>`;
+const copyAnnIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fl sk" d="M11 4H27V20H11Z"/><path class="fa sk" d="M4 11H20V27H4Z"/><g class="ik-d"><path class="sl" d="M6 13V25"/></g></svg>`;
+const arrayIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M3 3H14V14H3Z"/><path class="fl sk" d="M18 3H29V14H18Z"/><path class="fl sk" d="M3 18H14V29H3Z"/><path class="fl sk" d="M18 18H29V29H18Z"/></svg>`;
+const trimIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 10H15"/><path class="da" d="M3 10H15"/><path class="dk" d="M3 22H15"/><path class="da" d="M3 22H15"/><g class="ik-d"><path class="sa" d="M15 10H29M15 22H29" stroke-dasharray="3 2.5"/></g><path class="xdk" d="M16 3V29"/><path class="xda" d="M16 3V29"/></svg>`;
+const extendIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 10H13"/><path class="da" d="M3 10H13"/><path class="dk" d="M3 22H13"/><path class="da" d="M3 22H13"/><path class="xs" d="M13 10H22M13 22H22" stroke-dasharray="3 2.5"/><path class="xa" d="M21 6.5L26 10L21 13.5Z"/><path class="xa" d="M21 18.5L26 22L21 25.5Z"/><path class="xdk" d="M28 3V29"/><path class="xda" d="M28 3V29"/></svg>`;
+const pasteIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M5 6H27V29H5Z"/><path class="fp" d="M9 10H23V25H9Z"/><path class="fq" d="M23 10V25H9"/><path class="sk" d="M9 10H23V25H9Z"/><path class="fk sk" d="M11 3H21V9H11Z"/><g class="ik-d"><path class="sa" d="M12 15H20"/><path class="sa" d="M12 19H18"/></g></svg>`;
 // Plakken op plaats: klembord-icoon met richtkruis (exacte positie).
-const pasteInPlaceIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="4" width="12" height="16"/><rect x="9" y="2" width="6" height="3"/><circle cx="12" cy="13" r="2.5"/><path d="M12 8.5v2M12 15.5v2M7.5 13h2M14.5 13h2"/></svg>`;
-const cutIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 L20 4 M16 16 L4 4"/></svg>`;
-const deleteIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg>`;
-const tableIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg>`;
-const knipselIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="13" height="10" stroke-dasharray="3 2"/><path d="M16 9h5v10H9v-4"/></svg>`;
-const knipselPlakIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="7" width="12" height="13"/><path d="M8 7V4h8v3"/><path d="M12 12l4 4-4 4" stroke-linecap="round"/></svg>`;
-const scaleRegionIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" stroke-dasharray="3 2"/><text x="12" y="16" font-size="8" font-weight="bold" text-anchor="middle" fill="currentColor" stroke="none">1:N</text></svg>`;
-const labelIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12l5-5h13v10H7z"/><circle cx="11" cy="12" r="1.5"/></svg>`;
+const pasteInPlaceIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M5 6H27V29H5Z"/><path class="fp sk" d="M9 10H23V25H9Z"/><path class="fk sk" d="M11 3H21V9H11Z"/><circle class="fp" cx="16" cy="17.5" r="3.5"/><path class="xs" d="M16 17.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0"/><g class="ik-d"><path class="xs" d="M16 11.5V13.5M16 21.5V23.5M10.5 17.5H12.5M19.5 17.5H21.5"/></g></svg>`;
+const cutIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M11.5 21L25 4"/><path class="da" d="M11.5 21L25 4"/><path class="dk" d="M20.5 21L7 4"/><path class="da" d="M20.5 21L7 4"/><path class="fa sk" d="M13 24.5a4 4 0 1 0-8 0a4 4 0 1 0 8 0"/><path class="fa sk" d="M27 24.5a4 4 0 1 0-8 0a4 4 0 1 0 8 0"/><circle class="xf" cx="16" cy="15.2" r="1.9"/></svg>`;
+const deleteIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M8 9H24L22.8 27a2 2 0 0 1-2 2H11.2a2 2 0 0 1-2-2Z"/><path class="fk" d="M24 9L22.8 27a2 2 0 0 1-2 2H18L19.5 9Z"/><path class="sk" d="M8 9H24L22.8 27a2 2 0 0 1-2 2H11.2a2 2 0 0 1-2-2Z"/><path class="fa sk" d="M12 3.5H20V6.5H12Z"/><path class="dk" d="M4.5 8H27.5"/><path class="da" d="M4.5 8H27.5"/><path class="sa" d="M13 13.5V24M19 13.5V24"/><g class="ik-d"><path class="sl" d="M10.4 12V22"/></g></svg>`;
+const tableIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M4 6H28V26H4Z"/><path class="fa" d="M4 6H28V12H4Z"/><path class="sa" d="M4 18.5H28M12 6V26M20 6V26"/><path class="sk" d="M4 6H28V26H4Z"/><path class="sk" d="M4 12H28"/></svg>`;
+const knipselIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M11 10H28V28H11Z"/><path class="fq" d="M24 10H28V28H24Z"/><path class="sk" d="M11 10H28V28H11Z"/><g class="ik-d"><path class="sa" d="M15 19H24"/><path class="sa" d="M15 23H22"/></g><path class="xs" d="M3 4H19V18H3Z" stroke-dasharray="3 2.5"/><circle class="xf" cx="3" cy="4" r="1.5"/><circle class="xf" cx="19" cy="18" r="1.5"/></svg>`;
+const knipselPlakIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M4 8H21V29H4Z"/><path class="fk sk" d="M8.5 5H16.5V10H8.5Z"/><path class="fp" d="M7.5 12H17.5V25H7.5Z"/><path class="sk" d="M7.5 12H17.5V25H7.5Z"/><path class="xdk" d="M16 22H24"/><path class="xda" d="M16 22H24"/><path class="xa" d="M23 16.5L30 22L23 27.5Z"/></svg>`;
+const scaleRegionIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="xs" d="M3 5H29V27H3Z" stroke-dasharray="3 2.5"/><path class="fa sk" d="M7 12H25V21H7Z"/><g class="ik-d"><path class="sa" d="M11 12V16M15 12V18M19 12V16M23 12V18"/></g><path class="sl" d="M8.5 13.5H14"/></svg>`;
+const labelIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M3 16L11.5 7.5A2 2 0 0 1 13 7H26a2 2 0 0 1 2 2V23a2 2 0 0 1-2 2H13a2 2 0 0 1-1.5-.5Z"/><path class="fk" d="M28 17V23a2 2 0 0 1-2 2H13a2 2 0 0 1-1.5-.5L9 22Z"/><path class="sk" d="M3 16L11.5 7.5A2 2 0 0 1 13 7H26a2 2 0 0 1 2 2V23a2 2 0 0 1-2 2H13a2 2 0 0 1-1.5-.5Z"/><circle class="fp" cx="11" cy="16" r="2.2"/><circle class="sk" cx="11" cy="16" r="2.2"/><g class="ik-d"><path class="sl" d="M16 12.5H24"/></g><path class="sa" d="M16 17H24"/></svg>`;
 // L-shape outline tool
-const lShapeIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3v12h12v6H6 4V3z" stroke-linejoin="round"/></svg>`;
+const lShapeIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M6 4H17V16H28V28H6Z"/><path class="fk" d="M17 16H28V28H6V24H17Z"/><path class="sk" d="M6 4H17V16H28V28H6Z"/><g class="ik-d"><path class="sl" d="M8.4 6V26M18.6 18.4H26"/></g><path class="xa" d="M14.8 13.8h4.4v4.4h-4.4Z"/></svg>`;
 // Radius dimension: circle with a centre-to-rim line and 'R'
-const radiusIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="13" r="8"/><path d="M11 13 L19 8"/><text x="4" y="8" font-size="8" font-weight="bold" fill="currentColor" stroke="none">R</text></svg>`;
+const radiusIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M5 19a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/><path class="da" d="M5 19a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/><path class="xdk" d="M15 19L22.1 11.9"/><path class="xda" d="M15 19L22.1 11.9"/><circle class="xf" cx="15" cy="19" r="2"/><g class="ik-d"><path class="sa" d="M3.5 3.5V11.5M3.5 3.5H7A2.7 2.7 0 0 1 7 8.9H3.5M7.2 8.9L10 11.5"/></g></svg>`;
 // Diameter dimension: circle with a through line and diameter glyph
-const diameterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M4 12 H20"/><path d="M8 5 L16 19" stroke-width="1"/></svg>`;
+const diameterIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M6 16a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/><path class="da" d="M6 16a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/><path class="xdk" d="M8.9 23.1L23.1 8.9"/><path class="xda" d="M8.9 23.1L23.1 8.9"/><circle class="xf" cx="8.9" cy="23.1" r="2.2"/><circle class="xf" cx="23.1" cy="8.9" r="2.2"/></svg>`;
 // Explode: a shape bursting into separate segments
-const explodeIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4 L9 9 M20 4 L15 9 M4 20 L9 15 M20 20 L15 15"/><rect x="10" y="10" width="4" height="4"/></svg>`;
+const explodeIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="xdk" d="M4 4L11 11"/><path class="xda" d="M4 4L11 11"/><path class="xdk" d="M28 4L21 11"/><path class="xda" d="M28 4L21 11"/><path class="xdk" d="M4 28L11 21"/><path class="xda" d="M4 28L11 21"/><path class="xdk" d="M28 28L21 21"/><path class="xda" d="M28 28L21 21"/><path class="fa sk" d="M12 12H20V20H12Z"/><g class="ik-d"><path class="sl" d="M13.5 14.5H16.5"/></g></svg>`;
 // Join: two segments merging into one at a node
-const joinIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7 L12 12 L21 7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>`;
+const joinIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 8L16 21L29 8"/><path class="da" d="M3 8L16 21L29 8"/><circle class="xa" cx="16" cy="21" r="3.6"/><g class="ik-d"><path class="xs" d="M16 9V14" stroke-dasharray="3 2.5"/></g></svg>`;
 // Split: a line divided at a mid node
-const splitIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 16 L11 16 M13 16 L21 16"/><path d="M12 10 L12 22" stroke-width="1"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>`;
+const splitIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 22H14"/><path class="da" d="M3 22H14"/><path class="dk" d="M18 22H29"/><path class="da" d="M18 22H29"/><path class="xs" d="M16 6V27" stroke-dasharray="3 2.5"/><circle class="xa" cx="16" cy="22" r="3"/></svg>`;
 // Break: a line with a removed middle span (gap)
-const breakIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12 L9 12 M15 12 L21 12"/><path d="M9 8 L9 16 M15 8 L15 16" stroke-width="1"/></svg>`;
+const breakIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 16H11"/><path class="da" d="M3 16H11"/><path class="dk" d="M21 16H29"/><path class="da" d="M21 16H29"/><path class="xs" d="M11 9V23M21 9V23"/><g class="ik-d"><path class="sa" d="M13 16H19" stroke-dasharray="3 2.5"/></g></svg>`;
 // Lengthen: a line with a double arrow along its axis
-const lengthenIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 H21"/><path d="M6 9 L3 12 L6 15"/><path d="M18 9 L21 12 L18 15"/></svg>`;
+const lengthenIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M8 16H24"/><path class="da" d="M8 16H24"/><path class="xa" d="M2.5 16L9 10.5V21.5Z"/><path class="xa" d="M29.5 16L23 10.5V21.5Z"/><g class="ik-d"><path class="sa" d="M16 11V21"/></g></svg>`;
 // Offset: two parallel lines with an arrow between them
-const offsetIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M3 17h18"/><path d="M12 7v10"/><path d="M9 14l3 3 3-3"/></svg>`;
+const offsetIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 8H29"/><path class="da" d="M3 8H29"/><path class="xdk" d="M3 25H29"/><path class="xda" d="M3 25H29"/><path class="xs" d="M16 11.5V19"/><path class="xa" d="M11.5 17.5L16 23L20.5 17.5Z"/></svg>`;
 // Stretch: a solid box being pulled into a dashed box
-const stretchIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="7" height="9"/><rect x="14" y="8" width="7" height="9" stroke-dasharray="3 2"/><path d="M11 12.5h2.5"/><path d="M13 10.5l2 2-2 2"/></svg>`;
+const stretchIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M3 9H18V23H3Z"/><path class="xs" d="M18 9H29V23H18" stroke-dasharray="3 2.5"/><path class="xs" d="M11 16H21"/><path class="xa" d="M20 11.5L28 16L20 20.5Z"/><g class="ik-d"><path class="sl" d="M5 11V21"/></g></svg>`;
 // Enlarge: small square growing into a big square
-const enlargeIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="6" height="6"/><rect x="15" y="3" width="6" height="6" stroke-dasharray="3 2"/><path d="M9.5 17.5L14 13"/><path d="M14 8.5v4.5h-4.5"/></svg>`;
+const enlargeIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M3 18H13V28H3Z"/><path class="xs" d="M14 3H29V18H14Z" stroke-dasharray="3 2.5"/><path class="xs" d="M9 23L19 13"/><path class="xa" d="M23 9L15.8 11.2L20.8 16.2Z"/></svg>`;
 // Collection create: group objects into a bracketed set
-const collectionCreateIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/><path d="M11 7 H16 V13" stroke-width="1" stroke-dasharray="2 2"/></svg>`;
+const collectionCreateIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="xs" d="M14 9H23V18" stroke-dasharray="3 2.5"/><path class="fa sk" d="M3 3H14V15H3Z"/><path class="fl sk" d="M18 18H29V29H18Z"/><circle class="xf" cx="23" cy="9" r="2.2"/></svg>`;
 // Collection explode: dissolve a group back into loose objects
-const collectionExplodeIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="9" y="15" width="6" height="6"/></svg>`;
+const collectionExplodeIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa sk" d="M3 3H13V13H3Z"/><path class="fa sk" d="M19 3H29V13H19Z"/><path class="fa sk" d="M11 19H21V29H11Z"/><g class="ik-d"><path class="xs" d="M15 8H17M16 14V17"/></g></svg>`;
 
 function copySelected() {
   const sel = getActiveDocument()?.selectedAnnotations || [];
@@ -156,12 +156,12 @@ function rotateSelected() {
 
 // Pictogrammen van de snapmodi: de lijn of vorm in de lijnkleur, de
 // snapmarkering erop zoals die bij het tekenen verschijnt.
-const snapMasterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h4v9a2 2 0 0 0 4 0V3h4v9a6 6 0 0 1-12 0z"/><path d="M6 7h4M14 7h4"/><path d="M4 19l-1.5 1.5M12 21.5v2M20 19l1.5 1.5" stroke-width="1.2"/></svg>`;
-const snapEndpointIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21L14 10"/><rect x="13" y="4" width="7" height="7" stroke-width="1.8"/></svg>`;
-const snapMidpointIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L8.5 15.2M15.5 10L22 5"/><path d="M12 7.5l4.5 8h-9z" stroke-width="1.8"/></svg>`;
-const snapVertexIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l6-9M15 12l6 9"/><path d="M12 5l4 4-4 4-4-4z" stroke-width="1.8"/></svg>`;
-const snapStartPointIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14L21 3"/><circle cx="7" cy="17" r="3.6" stroke-width="1.8"/><circle cx="7" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg>`;
-const snapCenterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2.4" stroke-width="1.2"/><circle cx="12" cy="12" r="3.4" stroke-width="1.8"/><path d="M12 6.5v11M6.5 12h11" stroke-width="1"/></svg>`;
+const snapMasterIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M6 4H13V15a3 3 0 0 0 6 0V4H26V15a10 10 0 0 1-20 0Z"/><path class="fk" d="M26 15a10 10 0 0 1-10 10V18a3 3 0 0 0 3-3V4H26Z"/><path class="sk" d="M6 4H13V15a3 3 0 0 0 6 0V4H26V15a10 10 0 0 1-20 0Z"/><path class="xa" d="M6 4H13V10H6Z"/><path class="xa" d="M19 4H26V10H19Z"/><g class="ik-d"><path class="sl" d="M8.5 11V17"/></g><path class="xs" d="M16 28.5V30"/></svg>`;
+const snapEndpointIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 29L20 12"/><path class="da" d="M3 29L20 12"/><path class="xa" d="M19 4H28V13H19Z"/></svg>`;
+const snapMidpointIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 29L29 3"/><path class="da" d="M3 29L29 3"/><path class="xa" d="M16 8L24 22H8Z"/></svg>`;
+const snapVertexIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 29L12.5 15"/><path class="da" d="M3 29L12.5 15"/><path class="dk" d="M29 29L19.5 15"/><path class="da" d="M29 29L19.5 15"/><path class="xa" d="M16 3L24 11L16 19L8 11Z"/></svg>`;
+const snapStartPointIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M12 20L29 3"/><path class="da" d="M12 20L29 3"/><circle class="xa" cx="9" cy="23" r="6"/><circle class="fp" cx="9" cy="23" r="1.8"/></svg>`;
+const snapCenterIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="sa" d="M5 16a11 11 0 1 0 22 0a11 11 0 1 0-22 0" stroke-dasharray="3 2.5"/><circle class="xa" cx="16" cy="16" r="3.6"/><g class="ik-d"><path class="xs" d="M16 8V11.5M16 20.5V24M8 16H11.5M20.5 16H24"/></g></svg>`;
 
 // Eén snapmodus in de lintgroep 'Snap': een aan/uit-knop die de
 // bijbehorende voorkeur schakelt en meteen bewaart (net als de
@@ -212,7 +212,7 @@ export function DrawingGroups() {
     <>
 
         {/* SELECTION */}
-        <RibbonGroup label={t('drawing.selection')}>
+        <RibbonGroup label={t('drawing.selection')} fam="nav">
           <RibbonButton id="dr-select" title={t('home.select')} icon={selectCommentsIcon} label={t('home.select')}
             disabled={noPdf()} active={state.currentTool === 'select' && !state.textHighlightMode} onClick={() => setTool('select')} />
           <RibbonButton id="dr-pan" title={t('home.handTool')} icon={handIcon} label={t('home.hand')}
@@ -241,7 +241,7 @@ export function DrawingGroups() {
         {/* DRAW — uniform grid of small icon-only buttons (CAD toolbar style).
             All buttons are 26×26 size=small; the compact group's flex-wrap CSS
             wraps them into rows. */}
-        <RibbonGroup label={t('drawing.draw')} compact>
+        <RibbonGroup label={t('drawing.draw')} compact fam="measure">
           {/* Row 1 */}
           <RibbonButton size="small" id="dr-line" title={t('comment.line')} icon={lineIcon}
             disabled={ro()} active={state.currentTool === 'line'} onClick={() => setTool('line')} />
@@ -296,7 +296,7 @@ export function DrawingGroups() {
         {/* SNAP — object-snap-modi direct naast de tekeninstrumenten.
             Zelfde voorkeuren als het Voorkeuren-dialog, zodat het engine-
             gedeelte (snap-engine.js) ze bij elke muisbeweging leest. */}
-        <RibbonGroup label={t('drawing.snapGroup')}>
+        <RibbonGroup label={t('drawing.snapGroup')} fam="measure">
           <RibbonButton id="dr-snap-master" title={t('drawing.snapObjectSnapTip')} label={t('drawing.snapObjectSnap')}
             icon={snapMasterIcon} extraClass="snap-knop" active={state.preferences.enableObjectSnap === true}
             pressed={state.preferences.enableObjectSnap === true ? 'true' : 'false'}
@@ -315,7 +315,7 @@ export function DrawingGroups() {
             Deelt exact dezelfde preference (state.preferences.lineContinue) als
             het vinkje in het eigenschappen-paneel — één bron van waarheid. */}
         <Show when={state.currentTool === 'line'}>
-          <RibbonGroup label={t('comment.line') || 'Lijn'}>
+          <RibbonGroup label={t('comment.line') || 'Lijn'} fam="measure">
             <label class="ribbon-checkbox-option" title={t('drawing.lineContinueTip') || 'Elke klik verbindt het volgende segment met het vorige'}>
               <input
                 type="checkbox"
@@ -332,13 +332,13 @@ export function DrawingGroups() {
             metrische op een metrisch blad) en de locatielijn die de klikken
             volgen: hartlijn, linkervlak of rechtervlak. */}
         <Show when={state.currentTool === 'wall'}>
-          <RibbonGroup label={tProperties('quantities.type.wall')}>
+          <RibbonGroup label={tProperties('quantities.type.wall')} fam="measure">
             <WallRibbonControls />
           </RibbonGroup>
         </Show>
 
         <Show when={state.currentTool === 'cloud' || state.currentTool === 'cloudPolyline'}>
-          <RibbonGroup label={t('comment.cloud')}>
+          <RibbonGroup label={t('comment.cloud')} fam="measure">
             <label class="ribbon-checkbox-option">
               <input type="checkbox" checked={state.preferences.cloudAttachNote === true}
                 onChange={(e) => { state.preferences.cloudAttachNote = e.currentTarget.checked; savePreferences(); }} />
@@ -353,7 +353,7 @@ export function DrawingGroups() {
             (#1004) begint met één klik een volgende groep (eigen naam en
             kleur, nummering weer vanaf 1); Enter doet hetzelfde. */}
         <Show when={state.currentTool === 'count'}>
-          <RibbonGroup label={t('drawing.countGroup')}>
+          <RibbonGroup label={t('drawing.countGroup')} fam="measure">
             <RibbonButton id="dr-count-new" title={t('drawing.countNewTip')} icon={countNewIcon}
               label={t('drawing.countNew')} disabled={ro()} onClick={() => startNewCount()} />
             <CountGroupRibbonControls />
@@ -362,7 +362,7 @@ export function DrawingGroups() {
 
         {/* VECTORKNIPSEL — een gebied uit deze tekening knippen en elders
             vectorieel plakken. Zie js/pdf/vector-embed.js. */}
-        <RibbonGroup label={t('drawing.snippetGroup') || 'Knipsel'}>
+        <RibbonGroup label={t('drawing.snippetGroup') || 'Knipsel'} fam="measure">
           <RibbonButton id="btn-vector-snippet"
             title={t('drawing.vectorSnippetTitle') || 'Knip een gebied uit deze tekening; het blijft vector'}
             icon={knipselIcon}
@@ -393,7 +393,7 @@ export function DrawingGroups() {
 
         {/* SCHAAL — moved here from the Opmerkingen tab: full labelled buttons
             for Schaalgebied + Schaalgebied op pagina. */}
-        <RibbonGroup label={t('measure.scaleGroup') || 'Schaal'}>
+        <RibbonGroup label={t('measure.scaleGroup') || 'Schaal'} fam="measure">
           {/* Documentschaal: referentielijn of een standaardschaal, metrisch
               en imperiaal (#972). Was alleen via het contextmenu van een
               meting bereikbaar. */}
@@ -412,7 +412,7 @@ export function DrawingGroups() {
             onClick={() => setTool('scaleRegion')} />
           <RibbonButton id="btn-create-scale-region-full-page"
             title={t('comment.scaleRegionFullPageTitle') || 'Place a scale region covering the whole page'}
-            icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" stroke-dasharray="2 2"/><text x="12" y="15" font-size="7" font-weight="bold" text-anchor="middle" fill="currentColor" stroke="none">1:N</text></svg>`}
+            icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M8 5H24V27H8Z"/><path class="sk" d="M8 5H24V27H8Z"/><path class="xs" d="M3 3H29V29H3Z" stroke-dasharray="3 2.5"/><path class="sa" d="M12 14V18M16 14V20M20 14V18"/></svg>`}
             label={t('comment.scaleRegionFullPage') || 'Schaalgebied op pagina'}
             disabled={ro()}
             onClick={() => {
@@ -437,7 +437,7 @@ export function DrawingGroups() {
             toolpalette (NL IFC Bouw), bij de andere constructieve objecten. */}
 
         {/* ANNOTATE */}
-        <RibbonGroup label={t('drawing.annotate')}>
+        <RibbonGroup label={t('drawing.annotate')} fam="markup">
           <RibbonButtonStack>
             <RibbonButton size="small" id="dr-area" title={t('measure.measureArea') || 'Oppervlakte meten'} icon={measureAreaIcon} label={t('drawing.area') || 'Oppervlakte'}
               disabled={ro()} active={state.currentTool === 'measureArea'} onClick={() => setTool('measureArea')} />
@@ -489,7 +489,7 @@ export function DrawingGroups() {
 
         {/* MODIFY — icon-only buttons (issue #278: "Wijzigen" toont alleen
             iconen; volledige naam blijft als tooltip beschikbaar). */}
-        <RibbonGroup label={t('drawing.modify')} iconOnly>
+        <RibbonGroup label={t('drawing.modify')} iconOnly fam="edit">
           {/* Bloksgewijs: 3 kolommen × 2 kleine iconen zodat de groep een
               net, gelijkmatig blok vormt i.p.v. een mix van grote losse
               knoppen en een kleine stapel. */}
@@ -522,7 +522,7 @@ export function DrawingGroups() {
             == selectedAnnotations.length > 0. Bij deselectie verdwijnt de
             volledige RibbonGroup (geen lege groep-kop). (issue #280) */}
         <Show when={contextualTabsVisible()}>
-        <RibbonGroup label={t('drawing.edit')}>
+        <RibbonGroup label={t('drawing.edit')} fam="edit">
           <RibbonButtonStack>
             <RibbonButton size="small" id="dr-trim" title={t('drawing.trim')} icon={trimIcon} label={t('drawing.trim')}
               disabled={ro()} active={state.currentTool === 'trim'} onClick={() => setTool('trim')} />
@@ -564,7 +564,7 @@ export function DrawingGroups() {
         </Show>
 
         {/* CLIPBOARD */}
-        <RibbonGroup label={t('drawing.clipboard')}>
+        <RibbonGroup label={t('drawing.clipboard')} fam="doc">
           <RibbonButton id="dr-paste" title={t('drawing.paste')} icon={pasteIcon} label={t('drawing.paste')}
             disabled={ro()} onClick={() => pasteFromClipboard()} />
           <RibbonButton id="dr-paste-in-place" title={t('drawing.pasteInPlace')} icon={pasteInPlaceIcon} label={t('drawing.pasteInPlace')}
@@ -582,7 +582,7 @@ export function DrawingGroups() {
         </RibbonGroup>
 
         {/* COLLECTION */}
-        <RibbonGroup label={t('drawing.collection')}>
+        <RibbonGroup label={t('drawing.collection')} fam="doc">
           <RibbonButtonStack>
             <RibbonButton size="small" id="dr-coll-create" title={t('drawing.collectionCreate')} icon={collectionCreateIcon} label={t('drawing.collectionCreate')}
               disabled={ro()} onClick={() => createCollection()} />

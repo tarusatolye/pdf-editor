@@ -1,9 +1,8 @@
 import { createSignal, createMemo, For, Show, onMount, onCleanup } from 'solid-js';
-import Dialog from '../Dialog.jsx';
 import { useTranslation } from '../../../i18n/useTranslation.js';
 import {
   getReleases, getActiveLang, setActiveLang,
-  isLoading, getError, closeWhatsNew,
+  isLoading, getError,
   hasMoreToLoad, isLoadingOlder, isOlderUnavailable, getSinceVersion, getCurrentVersion
 } from '../../stores/whatsNewStore.js';
 import { parseBilingualBody, renderMarkdown } from '../../../help/release-notes.js';
@@ -11,10 +10,8 @@ import { notesVoorTaal } from '../../../help/release-notes-keuze.js';
 import {
   monthHeadings, monthLabel, isNewSince, isNewerThanInstalled, splitLongNotes
 } from '../../../help/release-notes-overzicht.js';
-import { loadOlderReleases } from '../../../help/whats-new-trigger.js';
-import { state } from '../../../core/state.js';
-import { savePreferences } from '../../../core/preferences.js';
-import { getAppVersion, isTauri } from '../../../core/platform.js';
+import { loadOlderReleases, isWhatsNewPrepared, loadWhatsNewForTab } from '../../../help/whats-new-trigger.js';
+import { isTauri } from '../../../core/platform.js';
 import { isGehost } from '../../../core/gehost.js';
 import { openExtern } from '../../../core/extern-openen.js';
 import { openDialog } from '../../stores/dialogStore.js';
@@ -46,13 +43,15 @@ function sectionsOf(rel) {
 const NEAR_END_PX = 600;
 const LIST_KEYS = ['PageUp', 'PageDown', 'Home', 'End'];
 
-export default function WhatsNewDialog() {
+// Body of the "What's new" tab of the About window (AboutDialog.jsx). The
+// window, its footer and the "seen" bookkeeping belong to AboutDialog; this
+// part is the list itself, shared by every way of opening it.
+export default function WhatsNewPanel(props) {
   const { t, language } = useTranslation('appMenu');
   const { t: tDialogs } = useTranslation('dialogs');
   // Uitleg over een waarschuwing van een virusscanner (#761): één keer, de
   // eerste keer dat dit venster opent (help/virusscanner-melding.js).
   const virusUitleg = neemInReleasenotes({ inTauri: isTauri() });
-  const [dontShow, setDontShow] = createSignal(true);
   let listRef;
 
   // Taal-tabs alleen tonen als minstens één release daadwerkelijk een
@@ -89,7 +88,8 @@ export default function WhatsNewDialog() {
   // window, also inside the list: the browser on macOS does not move a
   // scrolling element for Home and End by itself.
   const onKeyDown = (e) => {
-    if (!listRef || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || !LIST_KEYS.includes(e.key)) return;
+    // The panel stays mounted while the About tab is shown: then it is hidden.
+    if (!listRef || listRef.offsetParent === null || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || !LIST_KEYS.includes(e.key)) return;
     const active = document.activeElement;
     if (active && active !== document.body && !active.closest?.('.whats-new-dialog')) return;
     if (active?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active?.tagName || '')) return;
@@ -102,30 +102,18 @@ export default function WhatsNewDialog() {
   };
 
   onMount(() => {
+    // Opened from the tab itself (not through the ribbon or the start-up
+    // check): nothing has been fetched for this window yet.
+    if (!isWhatsNewPrepared()) loadWhatsNewForTab();
     document.addEventListener('keydown', onKeyDown);
     listRef?.focus({ preventScroll: true });
   });
   onCleanup(() => document.removeEventListener('keydown', onKeyDown));
 
-  const close = async () => {
-    if (dontShow()) {
-      try {
-        const v = await getAppVersion();
-        if (v) {
-          state.preferences.lastSeenReleaseVersion = v;
-          savePreferences();
-        }
-      } catch {
-        /* ignore */
-      }
-    }
-    closeWhatsNew();
-  };
-
   // Het feedbackvenster opent met het onderwerp en de gevraagde gegevens al
   // ingevuld; dit venster maakt er plaats voor.
   const meldWaarschuwing = async () => {
-    await close();
+    await props.onClose?.();
     openDialog('feedback', feedbackVoorinvulling(tDialogs));
   };
 
@@ -139,31 +127,8 @@ export default function WhatsNewDialog() {
     </button>
   );
 
-  const footer = (
-    <>
-      <label class="wn-dont-show">
-        <input
-          type="checkbox"
-          checked={dontShow()}
-          onChange={(e) => setDontShow(e.currentTarget.checked)}
-        />
-        {t('whatsNew.dontShowAgain')}
-      </label>
-      <button type="button" class="wn-close-btn" onClick={close}>
-        {t('whatsNew.close')}
-      </button>
-    </>
-  );
-
   return (
-    <Dialog
-      title={t('whatsNew.title')}
-      dialogClass="whats-new-dialog"
-      onClose={close}
-      footer={footer}
-      footerClass="whats-new-footer"
-      bodyClass="whats-new-body"
-    >
+    <>
       <Show when={hasAnyDutch()}>
         <div class="wn-tabs">
           {langTab('nl', t('whatsNew.tabNl'))}
@@ -263,6 +228,6 @@ export default function WhatsNewDialog() {
           </div>
         </Show>
       </div>
-    </Dialog>
+    </>
   );
 }

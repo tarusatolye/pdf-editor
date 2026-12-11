@@ -6,8 +6,10 @@
  *    we fetch GitHub releases (cached for 1h) and pop the dialog; the versions
  *    newer than the last-seen version are marked as new.
  *
- *  - `openWhatsNewManual()` is the Help-menu / About entry — always opens
- *    the dialog with everything we can fetch, regardless of last-seen.
+ *  - `openWhatsNewManual()` is the Help-ribbon entry — always opens the About
+ *    window on its "What's new" tab with everything we can fetch, regardless
+ *    of last-seen. Opening that tab from inside the About window goes through
+ *    `loadWhatsNewForTab()` (the window is open already).
  *
  *  - `loadOlderReleases()` adds the next page of earlier releases while the
  *    dialog is open (the user scrolls to the end, or asks for it).
@@ -40,9 +42,22 @@ function isPrerelease(version) {
 let opened = 0;
 let loadedPage = 0;
 let showPrereleases = false;
+// Has the list of the open window been started (loaded or loading)?
+let prepared = false;
+
+export function isWhatsNewPrepared() {
+  return prepared;
+}
+
+/** The About window closed: the next opening starts its list afresh. */
+export function resetWhatsNewList() {
+  opened += 1;
+  prepared = false;
+}
 
 function startList(currentVersion) {
   opened += 1;
+  prepared = true;
   loadedPage = 0;
   showPrereleases = isPrerelease(currentVersion);
   setReleases([]);
@@ -136,6 +151,24 @@ export async function openWhatsNewManual() {
   setError(null);
   openWhatsNew({ activeLang: pickLang(), loading: true });
 
+  const page = await firstPage(currentVersion);
+  if (mine !== opened) return;
+  showFirstPage(page, versions);
+  setLoading(false);
+  if (page.releases.length === 0) setError(page.offline ? 'offline' : 'empty');
+}
+
+/**
+ * The "What's new" tab was opened from inside the open About window: fetch
+ * the list for it (same result as openWhatsNewManual, without opening anything).
+ */
+export async function loadWhatsNewForTab() {
+  let currentVersion = '';
+  try { currentVersion = await getAppVersion(); } catch { /* ignore */ }
+  const versions = { since: previousVersion(currentVersion), current: currentVersion };
+  const mine = startList(currentVersion);
+  setLoading(true);
+  setError(null);
   const page = await firstPage(currentVersion);
   if (mine !== opened) return;
   showFirstPage(page, versions);

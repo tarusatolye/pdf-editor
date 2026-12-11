@@ -144,6 +144,59 @@ export function winAnsiLiteral(text, options) {
   return uit;
 }
 
+// Turkse letters die WinAnsi mist (Ğ ğ Ş ş İ ı). In een stempel-appearance
+// krijgen ze een vrije WinAnsi-code (0x81, 0x8D, 0x8F, 0x90, 0x9D: niet
+// gedefinieerd; 0x7F) en het lettertype een /Differences-lijst met de
+// standaard Latin-glyphnamen, die elk lettertype van de standaard 14 heeft.
+// Zonder dit werd 'İ' een 'I' en 'ş' een 's'.
+const TURKS = [
+  ['Ğ', 0x81, 'Gbreve', 'G'],
+  ['Ş', 0x8D, 'Scedilla', 'S'],
+  ['İ', 0x8F, 'Idotaccent', 'I'],
+  ['ğ', 0x90, 'gbreve', 'g'],
+  ['ş', 0x9D, 'scedilla', 's'],
+  ['ı', 0x7F, 'dotlessi', 'i'],
+];
+const TURKS_CODE = new Map(TURKS.map(([ch, code]) => [ch, code]));
+const TURKS_BASIS = new Map(TURKS.map(([ch, , , basis]) => [ch, basis]));
+
+/** Staat er een Turkse letter in die WinAnsi mist? */
+export function heeftTurksTeken(text) {
+  for (const ch of String(text ?? '')) if (TURKS_CODE.has(ch)) return true;
+  return false;
+}
+
+/** De tekst met die letters als hun basisletter (G, S, I, g, s, i): voor breedtes. */
+export function turksNaarBasis(text) {
+  let uit = '';
+  for (const ch of String(text ?? '')) uit += TURKS_BASIS.get(ch) ?? ch;
+  return uit;
+}
+
+/**
+ * Als winAnsiLiteral, maar de Turkse letters krijgen hun eigen code (zie
+ * hierboven). Voor tekst zonder die letters is de uitvoer gelijk aan die van
+ * winAnsiLiteral. Het lettertype moet turksEncoding() gebruiken.
+ */
+export function winAnsiLiteralTr(text, options) {
+  let uit = '';
+  for (const ch of String(text ?? '')) {
+    const code = TURKS_CODE.get(ch);
+    uit += code !== undefined ? '\\' + code.toString(8).padStart(3, '0') : winAnsiLiteral(ch, options);
+  }
+  return uit;
+}
+
+/**
+ * Het /Encoding van een lettertype dat de Turkse letters toont: WinAnsi met
+ * de /Differences voor die codes. `context` is de PDFContext.
+ */
+export function turksEncoding(context) {
+  const differences = [];
+  for (const [, code, glyph] of [...TURKS].sort((a, b) => a[1] - b[1])) differences.push(code, glyph);
+  return context.obj({ Type: 'Encoding', BaseEncoding: 'WinAnsiEncoding', Differences: differences });
+}
+
 /**
  * Naam voor een PDFName-waarde (bijv. stempel-/Name) uit vrije tekst.
  * pdf-lib codeert tekens boven 0xFF als een ongeldige '#20AC'-escape; de

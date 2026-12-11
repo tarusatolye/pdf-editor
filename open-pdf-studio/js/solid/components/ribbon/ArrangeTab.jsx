@@ -45,7 +45,7 @@ export default function ArrangeTab() {
   return (
     <div class="ribbon-content active" id="tab-arrange">
       <AdaptiveGroups>
-        <RibbonGroup label={t('arrange.alignment')}>
+        <RibbonGroup label={t('arrange.alignment')} fam="edit">
           <div class="ribbon-grid-col">
             <button class="ribbon-row-btn" id="arr-align-left" title={t('arrange.alignLeft')} disabled={isPdfAReadOnly()} onClick={alignLeft}>
               <span ref={el => { el.innerHTML = alignLeftIcon; }} />
@@ -110,7 +110,7 @@ export default function ArrangeTab() {
           </div>
         </RibbonGroup>
 
-        <RibbonGroup label={t('arrange.distribute')}>
+        <RibbonGroup label={t('arrange.distribute')} fam="edit">
           <RibbonButtonStack>
             <RibbonButton size="medium" id="arr-dist-space-h" title={t('arrange.spaceHorizontally')} icon={distSpaceHIcon} label={t('arrange.spaceH')}
               disabled={isPdfAReadOnly()} onClick={distributeSpaceH} />
@@ -137,7 +137,7 @@ export default function ArrangeTab() {
           </RibbonButtonStack>
         </RibbonGroup>
 
-        <RibbonGroup label={t('arrange.size')}>
+        <RibbonGroup label={t('arrange.size')} fam="edit">
           <div class="ribbon-big-icon" ref={el => { el.innerHTML = sameSize16Icon; }}></div>
           <div class="ribbon-grid-col">
             <button class="ribbon-row-btn" id="arr-same-size" title={t('arrange.sameSize')} disabled={isPdfAReadOnly()} onClick={sameSize}><span>{t('arrange.sameSize')}</span></button>
@@ -149,7 +149,7 @@ export default function ArrangeTab() {
             disabled={isPdfAReadOnly()} onClick={() => { fitBoxToText(); }} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('arrange.rotate')}>
+        <RibbonGroup label={t('arrange.rotate')} fam="edit">
           <div class="ribbon-grid-col">
             <button class="ribbon-row-btn" id="arr-rotate-ccw" title={t('arrange.rotate90CCW')} disabled={isPdfAReadOnly()}
               onClick={() => {
@@ -184,7 +184,7 @@ export default function ArrangeTab() {
           </div>
         </RibbonGroup>
 
-        <RibbonGroup label={t('arrange.reflect')}>
+        <RibbonGroup label={t('arrange.reflect')} fam="edit">
           <div class="ribbon-grid-col">
             <button class="ribbon-row-btn" id="arr-flip-h" title={t('arrange.flipHorizontally')} disabled={isPdfAReadOnly()}
               onClick={() => {
@@ -209,7 +209,7 @@ export default function ArrangeTab() {
           </div>
         </RibbonGroup>
 
-        <RibbonGroup label={t('arrange.zOrder')}>
+        <RibbonGroup label={t('arrange.zOrder')} fam="edit">
           <div class="ribbon-grid-col">
             <button class="ribbon-row-btn" id="arr-bring-forward" title={t('arrange.bringForward')}
               disabled={isPdfAReadOnly()} onClick={() => bringForward(getActiveDocument()?.selectedAnnotations || [])}>

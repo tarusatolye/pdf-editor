@@ -15,7 +15,7 @@
 import { PDFName, PDFHexString, PDFBool } from 'pdf-lib';
 import { layoutDynamicStamp, fitLayout } from '../../annotations/dynamic-stamp-layout.js';
 import { dynamicStampText } from '../../annotations/dynamic-stamp.js';
-import { winAnsiLiteral } from './pdf-text.js';
+import { winAnsiLiteralTr, heeftTurksTeken, turksEncoding } from './pdf-text.js';
 
 export const DYN_STAMP_KEY = 'OPS_DynStamp';
 export const DYN_STAMP_LOCKED_KEY = 'OPS_StampLocked';
@@ -74,7 +74,7 @@ export function dynamicStampContent(ds, placement, { image = false } = {}) {
     for (const l of lines) {
       const x = dx + l.x * scale;
       const y = visH - (dy + l.baseline * scale);
-      s += `/${l.bold ? 'F2' : 'F1'} ${f(l.fontSize * scale)} Tf\n1 0 0 1 ${f(x)} ${f(y)} Tm\n(${winAnsiLiteral(l.text)}) Tj\n`;
+      s += `/${l.bold ? 'F2' : 'F1'} ${f(l.fontSize * scale)} Tf\n1 0 0 1 ${f(x)} ${f(y)} Tm\n(${winAnsiLiteralTr(l.text)}) Tj\n`;
     }
     s += 'ET\n';
   }
@@ -92,7 +92,9 @@ export async function writeDynamicStamp({ context, annotDict, ds, placement, emb
     try { imageRef = await embedImage(ds.template.image.dataUrl); } catch (_) { imageRef = null; }
   }
   const content = dynamicStampContent(ds, placement, { image: !!imageRef });
-  const font = (base) => context.obj({ Type: 'Font', Subtype: 'Type1', BaseFont: base, Encoding: 'WinAnsiEncoding' });
+  // Turkish letters missing in WinAnsi: own codes via /Differences (pdf-text.js).
+  const turks = heeftTurksTeken(dynamicStampText(ds));
+  const font = (base) => context.obj({ Type: 'Font', Subtype: 'Type1', BaseFont: base, Encoding: turks ? turksEncoding(context) : 'WinAnsiEncoding' });
   const resources = { Font: context.obj({ F1: font('Helvetica'), F2: font('Helvetica-Bold') }) };
   if (imageRef) resources.XObject = context.obj({ Im: imageRef });
   const ap = context.stream(content, {

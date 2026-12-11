@@ -23,8 +23,8 @@ import { draaiVanafKnop } from '../../../pdf/pagina-draaien.js';
 import { isPdfAReadOnly } from '../../../pdf/loader.js';
 import { compressIcon, splitDocumentIcon, openOcr, openDeletePages, openCompress } from './pagina-acties.js';
 
-const newDocIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`;
-const emailIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`;
+const newDocIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 4H15L21 10V27a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fq" d="M17 29V11H21V27a2 2 0 0 1-2 2Z"/><path class="sk" d="M5 4H15L21 10V27a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M15 4V8a2 2 0 0 0 2 2H21Z"/><path class="sa" d="M7 16H15"/><path class="sa" d="M7 20H17"/><path class="xa" d="M24 2L26.2 7.8L32 10L26.2 12.2L24 18L21.8 12.2L16 10L21.8 7.8Z"/></svg>`;
+const emailIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 7H27a2 2 0 0 1 2 2V24a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path class="fq" d="M3 20H29V24a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="sk" d="M5 7H27a2 2 0 0 1 2 2V24a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path class="xf" d="M3 9a2 2 0 0 1 2-2H27a2 2 0 0 1 2 2L16 18.5Z"/><path class="sk" d="M3.4 8.2L16 18.5L28.6 8.2"/><g class="ik-d"><path class="sk" d="M4 24.5L12 17M28 24.5L20 17"/><path class="sl" d="M5 9.5L14 16.8"/></g></svg>`;
 
 export default function HomeTab() {
   const { t } = useTranslation('ribbon');
@@ -33,7 +33,7 @@ export default function HomeTab() {
   return (
     <div class="ribbon-content active" id="tab-home">
       <AdaptiveGroups>
-        <RibbonGroup label={t('home.tools')}>
+        <RibbonGroup label={t('home.tools')} fam="nav">
           <RibbonButton id="tool-hand" title={t('home.handTool')} icon={handIcon} label={t('home.hand')}
             disabled={noPdf()} active={state.currentTool === 'hand'} onClick={() => setTool('hand')} />
           <RibbonButton id="tool-select" title={t('home.select') || 'Select'} icon={selectTextIcon} label={t('home.select') || 'Select'}
@@ -105,7 +105,7 @@ export default function HomeTab() {
           </SplitButton>
         </RibbonGroup>
 
-        <RibbonGroup label={t('home.view')}>
+        <RibbonGroup label={t('home.view')} fam="nav">
           <RibbonButtonStack>
             <RibbonButton size="small" id="zoom-in-ribbon" title={t('home.zoomIn')} icon={zoomInIcon} label={t('home.zoomIn')}
               disabled={noPdf()} onClick={() => zoomIn()} />
@@ -124,7 +124,7 @@ export default function HomeTab() {
 
         {/* Everyday markup, text and page actions: the same functions as on the
             Comment and Organize tabs. */}
-        <RibbonGroup label={t('home.markup')}>
+        <RibbonGroup label={t('home.markup')} fam="markup">
           <SplitButton
             id="home-highlight-split"
             dropdownTitle={t('comment.highlightMode')}
@@ -163,14 +163,14 @@ export default function HomeTab() {
             disabled={ro()} active={state.currentTool === 'signature'} onClick={() => setTool('signature')} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('comment.text')}>
+        <RibbonGroup label={t('comment.text')} fam="edit">
           <RibbonButton id="home-edit-text" title={t('home.editText')} icon={editTextIcon} label={t('home.editText')}
             disabled={ro()} active={state.currentTool === 'editText'} onClick={() => setTool('editText')} />
           <RibbonButton id="home-ocr" title={t('organize.ocr')} icon={ocrIcon} label={t('organize.ocr')}
             disabled={ro()} onClick={openOcr} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('organize.pages')}>
+        <RibbonGroup label={t('organize.pages')} fam="page">
           <RibbonButton id="home-insert-page" title={t('organize.insertPage')} icon={insertPageIcon} label={t('organize.insert')}
             disabled={ro()} onClick={() => showInsertPageDialog()} />
           <RibbonButton id="home-delete-page" title={t('organize.deletePage')} icon={deletePageIcon} label={t('organize.deleteLabel')}
@@ -189,7 +189,7 @@ export default function HomeTab() {
           </RibbonButtonStack>
         </RibbonGroup>
 
-        <RibbonGroup label={t('home.document') || 'Document'}>
+        <RibbonGroup label={t('home.document') || 'Document'} fam="doc">
           <RibbonButtonStack>
             <RibbonButton size="small" id="btn-home-new" title={t('home.newDocument') || 'Yeni Belge'}
               icon={newDocIcon} label={t('home.new') || 'Yeni'}

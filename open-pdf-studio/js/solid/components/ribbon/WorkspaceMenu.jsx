@@ -13,7 +13,7 @@ import { useTranslation } from '../../../i18n/useTranslation.js';
 import { autoShrinkLabel } from './autoShrinkLabel.js';
 import { volgPopup } from './ribbon-popup.js';
 
-export const WERKRUIMTE_ICOON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="16" y1="4" x2="16" y2="20"/><line x1="8" y1="9" x2="16" y2="9"/></svg>`;
+export const WERKRUIMTE_ICOON = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 4H27a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fa" d="M3 6a2 2 0 0 1 2-2H10V28H5a2 2 0 0 1-2-2Z"/><path class="fq" d="M22 4H27a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H22Z"/><path class="sk" d="M5 4H27a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="sk" d="M10 4V28M22 4V28"/><path class="sk" d="M10 11H22"/><path class="xs" d="M13 7.5H19"/><g class="ik-d"><path class="sa" d="M13 16H19"/><path class="sa" d="M13 20H19"/></g></svg>`;
 
 const toepassen = () => import('../../../ui/panels/werkruimte-toepassen.js');
 

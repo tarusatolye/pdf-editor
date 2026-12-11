@@ -43,6 +43,7 @@ import {
   maatlijnUitBestand, lijnBreedteUitBestand, pijlKopVullingUitBestand, meetlijnKoppenUitBestand,
 } from './maatlijn-uit-bestand.js';
 import { eigenTekststempel, tekststempelKleur } from './stempel-tekst.js';
+import { stempelNaamNaarTekst } from '../../annotations/stamp-defaults.js';
 import { koppenUitBestand, calloutKoppenUitBestand, leiderKoppenUitBestand } from '../lijnkoppen.js';
 import { kiesTekstvakTekst, runsZonderInspringing } from './tekstvak-tekst.js';
 import { inzetUitDsMarge, tolerantieVoorDsInzet } from '../../annotations/rendering/textbox-layout.js';
@@ -1944,7 +1945,7 @@ async function converteerPdfAnnotatie(annot, pageNum, viewport, stampImageMap, a
       };
       const pdfName = extraColors.stampPdfName || '';
       const appStampName = extraColors.stampName || pdfToAppName[pdfName] || pdfName || 'Draft';
-      const stampText = eigenTekst?.stampText || annot.subject || annot.contentsObj?.str || annot.contents || appStampName.toUpperCase();
+      const stampText = eigenTekst?.stampText || annot.subject || annot.contentsObj?.str || annot.contents || stempelNaamNaarTekst(appStampName);
       // Een teruggezette tekststempel tekent zijn kleur zelf: uit /C, anders
       // die van de ingebouwde stempel.
       const stampColor = eigenTekst

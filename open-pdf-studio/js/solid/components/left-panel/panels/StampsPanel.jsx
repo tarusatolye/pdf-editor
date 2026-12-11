@@ -3,7 +3,8 @@ import { activeTab, collapsed } from '../../../stores/leftPanelStore.js';
 import { useTranslation } from '../../../../i18n/useTranslation.js';
 import { BUILT_IN_STAMPS, kiesUitPalet, kiesStempelAfbeelding } from '../../../../annotations/stamps.js';
 import { stampTemplates } from '../../../../annotations/stamp-template-backend.js';
-import { stempelKiezerInhoud } from '../../../../annotations/stamp-picker-filter.js';
+import { stempelKiezerInhoud, taalGroepen } from '../../../../annotations/stamp-picker-filter.js';
+import { stempelTaal } from '../../../../annotations/stamp-defaults.js';
 import { stempelKeuze } from '../../../../annotations/stamp-keuze.js';
 import { zetPaletZichtbaar } from '../../../../annotations/stamp-palet-status.js';
 import { state } from '../../../../core/state.js';
@@ -15,7 +16,7 @@ import StampTemplatePreview from '../../dialogs/StampTemplatePreview.jsx';
 // the tool is kept active). The picker dialog is not opened while this panel
 // is showing.
 export default function StampsPanel() {
-  const { t } = useTranslation('dialogs');
+  const { t, language } = useTranslation('dialogs');
   const { t: tp } = useTranslation('properties');
 
   const zichtbaar = () => activeTab() === 'stamps' && !collapsed();
@@ -43,7 +44,10 @@ export default function StampsPanel() {
     builtInStamps: BUILT_IN_STAMPS,
     templates: templates(),
     geladen: loaded(),
+    taal: stempelTaal(language()),
   }));
+  // The built-in stamps per language set (Turkish UI: Turkish, then English).
+  const groepen = createMemo(() => taalGroepen(content().builtInStamps, stempelTaal(language())));
 
   const kies = async (keuze, sleutel) => {
     await kiesUitPalet(keuze);
@@ -68,21 +72,31 @@ export default function StampsPanel() {
           <div class="stamp-picker-hint">{t('stampPicker.builtInHidden')}</div>
         </Show>
         <Show when={content().builtInStamps.length > 0}>
-          <div class="stamps-palette-grid">
-            <For each={content().builtInStamps}>
-              {(stamp) => (
-                <button
-                  class="stamps-palette-builtin"
-                  classList={{ 'stamps-palette-chosen': isGekozen('v:' + stamp.name) }}
-                  style={{ 'border-color': stamp.color, color: stamp.color }}
-                  title={stamp.name}
-                  onClick={() => kies({ soort: 'vast', stamp }, 'v:' + stamp.name)}
-                >
-                  {stamp.text}
-                </button>
-              )}
-            </For>
-          </div>
+          <For each={groepen()}>
+            {(groep) => (
+              <>
+                {/* Two sets (Turkish UI): a heading per set. One set: no heading. */}
+                <Show when={groepen().length > 1}>
+                  <div class="stamps-palette-section">{t(`stampPalette.set_${groep.lang}`)}</div>
+                </Show>
+                <div class="stamps-palette-grid">
+                  <For each={groep.stamps}>
+                    {(stamp) => (
+                      <button
+                        class="stamps-palette-builtin"
+                        classList={{ 'stamps-palette-chosen': isGekozen('v:' + stamp.name) }}
+                        style={{ 'border-color': stamp.color, color: stamp.color }}
+                        title={stamp.name}
+                        onClick={() => kies({ soort: 'vast', stamp }, 'v:' + stamp.name)}
+                      >
+                        {stamp.text}
+                      </button>
+                    )}
+                  </For>
+                </div>
+              </>
+            )}
+          </For>
         </Show>
         <div class="stamps-palette-section">{t('stampPicker.dynamicTitle')}</div>
         <div class="stamps-palette-templates">

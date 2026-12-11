@@ -56,7 +56,7 @@ test('de knop staat in de groep Tekenen naast Lijn en Polylijn en start de stand
   assert.match(knop, /state\.toolOverrides = null;\s*setTool\('wall'\);/);
   // Niet afhankelijk van het paletland.
   assert.doesNotMatch(knop, /Country|nl-ifc-bouw/i);
-  assert.match(tab, /const wallIcon = `<svg viewBox="0 0 24 24"[^`]*stroke="currentColor"/);
+  assert.match(tab, /const wallIcon = `<svg class="ik" viewBox="0 0 32 32"/);
   // De paletwand blijft zijn eigen materiaal houden (manager.js wist ze niet).
   assert.match(lees('../../../tools/manager.js'), /if \(tool !== 'stamp' && tool !== 'wall'\) \{\s*state\.toolOverrides = null;/);
 });

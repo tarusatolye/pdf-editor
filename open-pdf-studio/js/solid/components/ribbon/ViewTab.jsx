@@ -54,13 +54,13 @@ export default function ViewTab() {
       .map((d, index) => ({ index, id: d?.id, naam: d?.fileName || '' }))
       .filter((d) => d.index !== state.activeDocumentIndex && d.naam && d.id !== actief?.id);
   };
-  const splitVerticalIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16"/><line x1="12" y1="4" x2="12" y2="20"/></svg>`;
-  const splitSyncIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="8" height="14"/><rect x="14" y="5" width="8" height="14"/><path d="M6 9v6M18 9v6M4.5 13.5L6 15l1.5-1.5M16.5 13.5L18 15l1.5-1.5"/></svg>`;
+  const splitVerticalIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 5H27a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="fq" d="M16 5H27a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H16Z"/><path class="sk" d="M5 5H27a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="xdk" d="M16 5V27"/><path class="xda" d="M16 5V27"/><g class="ik-d"><path class="sa" d="M6.5 11H12.5"/><path class="sa" d="M6.5 16H12.5"/></g></svg>`;
+  const splitSyncIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 5H12a1 1 0 0 1 1 1V26a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="fp" d="M20 5H27a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H20a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path class="sk" d="M5 5H12a1 1 0 0 1 1 1V26a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="sk" d="M20 5H27a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H20a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path class="xdk" d="M13 12.5H19M17 10.5L19 12.5L17 14.5"/><path class="xda" d="M13 12.5H19M17 10.5L19 12.5L17 14.5"/><path class="xdk" d="M19 19.5H13M15 17.5L13 19.5L15 21.5"/><path class="xda" d="M19 19.5H13M15 17.5L13 19.5L15 21.5"/><g class="ik-d"><path class="sa" d="M5.5 10H9.5"/><path class="sa" d="M22.5 10H26.5"/></g></svg>`;
 
   return (
     <div class="ribbon-content active" id="tab-view">
       <AdaptiveGroups>
-        <RibbonGroup label={t('view.pageDisplay')}>
+        <RibbonGroup label={t('view.pageDisplay')} fam="nav">
           <RibbonButton id="single-page" title={t('view.singlePage')} icon={singlePageIcon} label={t('view.single')}
             disabled={noPdf()} active={(state.documents[state.activeDocumentIndex]?.viewMode || 'single') === 'single'}
             onClick={() => setViewMode('single')} />
@@ -91,7 +91,7 @@ export default function ViewTab() {
           </RibbonButtonStack>
         </RibbonGroup>
 
-        <RibbonGroup label={t('view.splitGroup')}>
+        <RibbonGroup label={t('view.splitGroup')} fam="nav">
           <SplitButton
             id="split-view-btn"
             mainIcon={splitVerticalIcon}
@@ -142,10 +142,10 @@ export default function ViewTab() {
             onClick={() => zetSplitSync(!splitView()?.sync)} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('view.display') || 'Display'}>
+        <RibbonGroup label={t('view.display') || 'Display'} fam="nav">
           <RibbonButton id="thin-lines-toggle"
             title={t('view.thinLines') || 'Thin Lines'}
-            icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="6" x2="21" y2="6" stroke-width="0.5"/><line x1="3" y1="12" x2="21" y2="12" stroke-width="1.5"/><line x1="3" y1="18" x2="21" y2="18" stroke-width="0.5"/></svg>`}
+            icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="sa" d="M3 7H29" stroke-width="1"/><path class="sa" d="M3 25H29" stroke-width="1"/><path class="xdk" d="M3 16H29"/><path class="xda" d="M3 16H29"/></svg>`}
             label={t('view.thinLines') || 'Thin Lines'}
             disabled={noPdf()}
             active={state.preferences?.thinLines}
@@ -156,7 +156,7 @@ export default function ViewTab() {
             }} />
           <RibbonButton id="reader-mode-toggle"
             title={t('view.readerModeTip') || 'Remember this PDF\'s page, scroll position and zoom across closing and reopening it. While switched on, a small file is kept next to this PDF, so it also appears in cloud-synced folders (OneDrive, Dropbox, etc.); switching it off removes that file.'}
-            icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5C4 4.67 4.67 4 5.5 4H12v16H5.5A1.5 1.5 0 014 18.5v-13z"/><path d="M20 5.5c0-.83-.67-1.5-1.5-1.5H12v16h6.5a1.5 1.5 0 001.5-1.5v-13z"/><path d="M12 4v16" stroke-width="1"/></svg>`}
+            icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M16 6H7a3 3 0 0 0-3 3V25H16Z"/><path class="fp" d="M16 6H25a3 3 0 0 1 3 3V25H16Z"/><path class="fq" d="M24 6H25a3 3 0 0 1 3 3V25H24Z"/><path class="sk" d="M16 6H7a3 3 0 0 0-3 3V25H16Z"/><path class="sk" d="M16 6H25a3 3 0 0 1 3 3V25H16Z"/><path class="xdk" d="M16 6V25"/><path class="xda" d="M16 6V25"/><path class="xa" d="M20.5 5.5H24.5V13L22.5 11.2L20.5 13Z"/><g class="ik-d"><path class="sa" d="M7 12H12"/><path class="sa" d="M7 16H12"/><path class="sa" d="M7 20H12"/><path class="sa" d="M19 17H25"/><path class="sa" d="M19 21H25"/></g></svg>`}
             label={t('view.readerMode') || 'Reader Mode'}
             disabled={noPdf() || !readerTrackingPath(getActiveDocument()) || !!getActiveDocument()?._isLoading}
             active={!!getActiveDocument()?.readerModeActive}
@@ -178,7 +178,7 @@ export default function ViewTab() {
             }} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('view.panels')}>
+        <RibbonGroup label={t('view.panels')} fam="doc">
           <RibbonButton id="ribbon-nav-panel" title={t('view.navigationPanel')} icon={navigationIcon} label={t('view.navigation')}
             disabled={noPdf()} active={!leftPanelCollapsed()} onClick={() => toggleLeftPanel()} />
           <RibbonButton id="ribbon-properties-panel" title={t('view.propertiesPanel')} icon={propertiesIcon} label={t('view.propertiesLabel')}
@@ -200,10 +200,10 @@ export default function ViewTab() {
         </RibbonGroup>
 
         {/* Read aloud and the structure tags (#384). */}
-        <RibbonGroup label={t('view.accessibilityGroup')}>
+        <RibbonGroup label={t('view.accessibilityGroup')} fam="help">
           <RibbonButton id="ribbon-read-aloud"
             title={t('view.readAloudTitle')}
-            icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18 6a8.5 8.5 0 010 12"/></svg>`}
+            icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M3 12H8L15 6V26L8 20H3Z"/><path class="fk" d="M3 12H8L8 20H3Z"/><path class="sk" d="M3 12H8L15 6V26L8 20H3Z"/><g class="ik-d"><path class="sl" d="M5.2 14V18"/></g><path class="xdk" d="M19.5 11.5A6 6 0 0 1 19.5 20.5"/><path class="xda" d="M19.5 11.5A6 6 0 0 1 19.5 20.5"/><path class="xdk" d="M23.5 7A12 12 0 0 1 23.5 25"/><path class="xda" d="M23.5 7A12 12 0 0 1 23.5 25"/></svg>`}
             label={readAloudStatus() === 'playing' ? t('view.readAloudPause') : t('view.readAloud')}
             disabled={noPdf()}
             active={readAloudStatus() !== 'idle'}
@@ -213,27 +213,27 @@ export default function ViewTab() {
             })} />
           <RibbonButtonStack>
             <RibbonButton size="small" id="ribbon-tags-panel" title={t('view.tagsPanelTitle')}
-              icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg>`}
+              icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M5 4H14L28 18L18 28L4 14V5a1 1 0 0 1 1-1Z"/><path class="fk" d="M18 28L28 18L23 12.7L11.5 24.2Z"/><path class="sk" d="M5 4H14L28 18L18 28L4 14V5a1 1 0 0 1 1-1Z"/><circle class="fp sk" cx="10" cy="10" r="2.4"/><circle class="xf" cx="10" cy="10" r="1.1"/><g class="ik-d"><path class="sl" d="M6.4 7V12"/></g></svg>`}
               label={t('view.tagsPanel')}
               disabled={noPdf()}
               active={!leftPanelCollapsed() && leftPanelTab() === 'tags'}
               onClick={() => import('../../../ui/panels/left-panel.js').then((m) => m.switchLeftPanelTab('tags'))} />
             <RibbonButton size="small" id="ribbon-accessibility-check" title={t('view.accessibilityCheckTitle')}
-              icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>`}
+              icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M6 5H22a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="fq" d="M20 28V8H24V26a2 2 0 0 1-2 2Z"/><path class="sk" d="M6 5H22a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="sa" d="M8 20H16"/><path class="sa" d="M8 24H14"/><path class="xdk" d="M9 14L14 19L28 5"/><path class="xda" d="M9 14L14 19L28 5"/></svg>`}
               label={t('view.accessibilityCheck')}
               disabled={noPdf()}
               onClick={() => openDialog('accessibility-report')} />
           </RibbonButtonStack>
         </RibbonGroup>
 
-        <RibbonGroup label={t('view.appearance')}>
+        <RibbonGroup label={t('view.appearance')} fam="help">
           <ThemePicker />
         </RibbonGroup>
 
-        <RibbonGroup label={t('view.compareGroup') || 'Compare'}>
+        <RibbonGroup label={t('view.compareGroup') || 'Compare'} fam="markup">
           <RibbonButton id="ribbon-compare"
             title={t('compare.title') || 'Compare PDFs'}
-            icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="16"/><line x1="11" y1="12" x2="13" y2="12"/></svg>`}
+            icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 4H11L15 8V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fq" d="M11 28V9H15V26a2 2 0 0 1-2 2Z"/><path class="sk" d="M5 4H11L15 8V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M11 4V6a2 2 0 0 0 2 2H15Z"/><path class="fp" d="M19 4H25L29 8V26a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fq" d="M25 28V9H29V26a2 2 0 0 1-2 2Z"/><path class="sk" d="M19 4H25L29 8V26a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M25 4V6a2 2 0 0 0 2 2H29Z"/><path class="yl" d="M19.5 14H27V19H19.5Z"/><path class="sa" d="M6 12H9"/><path class="sa" d="M6 16H12"/><path class="sa" d="M6 20H11"/><path class="sa" d="M20 12H24"/><g class="ik-d"><path class="sa" d="M6 24H10"/><path class="sa" d="M20 24H26"/></g></svg>`}
             label={t('compare.title') || 'Compare'}
             disabled={(state.documents?.length || 0) < 1}
             active={compareActive()}
@@ -243,7 +243,7 @@ export default function ViewTab() {
             }} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('view.window') || 'Window'}>
+        <RibbonGroup label={t('view.window') || 'Window'} fam="doc">
           <RibbonButton id="ribbon-fullscreen"
             title={t('view.fullscreen') || 'Fullscreen'}
             icon={isFullscreen() ? fullscreenExitIcon : fullscreenIcon}
@@ -252,7 +252,7 @@ export default function ViewTab() {
             onClick={() => toggleFullscreen()} />
           <RibbonButton id="ribbon-keystroke-overlay"
             title={t('view.keystrokesHint')}
-            icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="1"/><line x1="6" y1="10" x2="6" y2="10.01"/><line x1="10" y1="10" x2="10" y2="10.01"/><line x1="14" y1="10" x2="14" y2="10.01"/><line x1="18" y1="10" x2="18" y2="10.01"/><line x1="7" y1="14" x2="17" y2="14"/></svg>`}
+            icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M5 7H27a2 2 0 0 1 2 2V23a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path class="fk" d="M3 20H29V23a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="sk" d="M5 7H27a2 2 0 0 1 2 2V23a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path class="fp" d="M6 10.5H9.5V14H6Z"/><path class="fp" d="M11.5 10.5H15V14H11.5Z"/><path class="fp" d="M17 10.5H20.5V14H17Z"/><path class="fp" d="M22.5 10.5H26V14H22.5Z"/><path class="xf" d="M9 17.5H23V20.5H9Z"/><g class="ik-d"><path class="sl" d="M6.4 13V11.2"/></g></svg>`}
             label={t('view.keystrokes')}
             active={keystrokeOverlayVisible()}
             onClick={toggleKeystrokeOverlay} />

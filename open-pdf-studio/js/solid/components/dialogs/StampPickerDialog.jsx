@@ -6,10 +6,11 @@ import { useTranslation } from '../../../i18n/useTranslation.js';
 import { stampTemplates } from '../../../annotations/stamp-template-backend.js';
 import StampTemplatePreview from './StampTemplatePreview.jsx';
 import { stempelKiezerInhoud } from '../../../annotations/stamp-picker-filter.js';
+import { stempelTaal } from '../../../annotations/stamp-defaults.js';
 import { state } from '../../../core/state.js';
 
 export default function StampPickerDialog(props) {
-  const { t } = useTranslation('dialogs');
+  const { t, language } = useTranslation('dialogs');
 
   // Closed without a choice: the opener may want to know (the Stamp tool
   // then goes back to Select).
@@ -39,6 +40,7 @@ export default function StampPickerDialog(props) {
     builtInStamps: BUILT_IN_STAMPS,
     templates: templates(),
     geladen: loaded(),
+    taal: stempelTaal(language()),
   }));
 
   function handleDynamicClick(template) {

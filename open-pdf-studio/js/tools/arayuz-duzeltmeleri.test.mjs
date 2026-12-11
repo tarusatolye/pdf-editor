@@ -95,9 +95,9 @@ test('de statusmelding rechts wordt afgekapt in plaats van het midden te verschu
 
 test('het veelhoek-pictogram is geen ster', () => {
   const src = lees('../solid/data/ribbonIcons.js');
-  const m = src.match(/export const polygonIcon = `[^`]*d="([^"]+)"/);
+  const m = src.match(/export const polygonIcon = `[^`]*?d="([^"]+)"/);
   assert.ok(m);
-  // De ster had tien punten met breuken als 3.09; de zeshoek heeft er zes.
+  // De ster had tien punten met breuken als 3.09; de zeshoek (eerste pad) heeft er zes.
   assert.ok(!m[1].includes('3.09'));
-  assert.equal((m[1].match(/[MlLvVhHz]/g) || []).length, 8);
+  assert.equal((m[1].match(/[MlLvVhHz]/g) || []).length, 6);
 });

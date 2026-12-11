@@ -14,21 +14,21 @@ import { openDialog } from '../../stores/dialogStore.js';
 import { compareActive, exitCompare } from '../../../compare/compare-store.js';
 import { compressIcon, splitDocumentIcon, openOcr, openDeletePages, openCompress } from './pagina-acties.js';
 
-const reorderIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="6" height="4"/><rect x="3" y="10" width="6" height="4"/><rect x="3" y="17" width="6" height="4"/><path d="M14 5l4 4-4 4M14 13l4 4-4 4M18 9H10M18 17H10" stroke-linecap="round"/></svg>`;
+const reorderIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M4.5 3H8.5a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H4.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M6.5 15V6H10.5V13a2 2 0 0 1-2 2Z"/><path class="sk" d="M4.5 3H8.5a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H4.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fp" d="M14 3H18a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M16 15V6H20V13a2 2 0 0 1-2 2Z"/><path class="sk" d="M14 3H18a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fp" d="M23.5 3H27.5a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H23.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M25.5 15V6H29.5V13a2 2 0 0 1-2 2Z"/><path class="sk" d="M23.5 3H27.5a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H23.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><g class="ik-d"><path class="sa" d="M4.5 7H8.5M14 7H18M23.5 7H27.5"/></g><path class="xdk" d="M7 23.5C7 30 25 30 25 23.5"/><path class="xda" d="M7 23.5C7 30 25 30 25 23.5"/><path class="xa" d="M3.5 24H10.5L7 19Z"/><path class="xa" d="M21.5 24H28.5L25 19Z"/></svg>`;
 // Edit Pages (#764): a grid of pages with a pencil — the visual page organizer.
-const editPagesIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="3" width="7" height="8"/><rect x="12" y="3" width="7" height="8"/><rect x="2.5" y="13.5" width="7" height="8"/><path d="M13 21.5l.6-3 6.2-6.2 2.4 2.4-6.2 6.2z"/></svg>`;
+const editPagesIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 3H12L15 6V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M11 15V7H15V13a2 2 0 0 1-2 2Z"/><path class="sk" d="M5 3H12L15 6V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M12 3V4a2 2 0 0 0 2 2H15Z"/><path class="fp" d="M19 3H26L29 6V13a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M25 15V7H29V13a2 2 0 0 1-2 2Z"/><path class="sk" d="M19 3H26L29 6V13a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M26 3V4a2 2 0 0 0 2 2H29Z"/><path class="fp" d="M5 18H12L15 21V28a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"/><path class="fq" d="M11 30V22H15V28a2 2 0 0 1-2 2Z"/><path class="sk" d="M5 18H12L15 21V28a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M12 18V19a2 2 0 0 0 2 2H15Z"/><g class="ik-d"><path class="sa" d="M6 8H11"/><path class="sa" d="M20 8H25"/><path class="sa" d="M6 23H11"/></g><g transform="translate(23 23) rotate(40) scale(.8)"><path class="fa sk" d="M-4 -10H4V3H-4Z"/><path class="xa" d="M-4 -10H4V-6.5H-4Z"/><path class="fp sk" d="M-4 3H4L2.4 11H-2.4Z"/><path class="xf" d="M-1 8H1L0 11Z"/><g class="ik-d"><path class="sl" d="M-2.1 -4.5V1.5"/></g></g></svg>`;
 
 
 // Een slot: documentbeveiliging (#378).
-const securityIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7.5a4 4 0 018 0v3" stroke-linecap="round"/><path d="M12 14.5v2.5" stroke-linecap="round"/></svg>`;
+const securityIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M10.5 14V10.5a5.5 5.5 0 0 1 11 0V14"/><path class="da" d="M10.5 14V10.5a5.5 5.5 0 0 1 11 0V14"/><path class="fa" d="M7 14H25a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2Z"/><path class="fk" d="M20 14H25a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H20Z"/><path class="sk" d="M7 14H25a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2Z"/><g class="ik-d"><path class="sl" d="M7.5 16.5V25"/></g><circle class="xf" cx="16" cy="19.5" r="2.3"/><path class="xs" d="M16 20V24"/></svg>`;
 
-const scanTextIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8.5 9.5h7M12 9.5v6"/></svg>`;
+const scanTextIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M3 10V5a2 2 0 0 1 2-2h5"/><path class="da" d="M3 10V5a2 2 0 0 1 2-2h5"/><path class="dk" d="M22 3h5a2 2 0 0 1 2 2v5"/><path class="da" d="M22 3h5a2 2 0 0 1 2 2v5"/><path class="dk" d="M29 22v5a2 2 0 0 1-2 2h-5"/><path class="da" d="M29 22v5a2 2 0 0 1-2 2h-5"/><path class="dk" d="M10 29H5a2 2 0 0 1-2-2v-5"/><path class="da" d="M10 29H5a2 2 0 0 1-2-2v-5"/><path class="xdk" d="M10.5 11H21.5M16 11V22"/><path class="xda" d="M10.5 11H21.5M16 11V22"/></svg>`;
 
 // Scanner en map-OCR (#382).
-const scanIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 14h18v5H3z"/><path d="M6 14V5h9l3 3v6" /><path d="M15 5v3h3"/><path d="M6 16.5h4" stroke-linecap="round"/></svg>`;
-const batchOcrIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/><path d="M8 12h8M8 15h5" stroke-linecap="round"/></svg>`;
-const batesIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h4M11 16h5" stroke-linecap="round"/></svg>`;
-const redactIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6" y="9" width="12" height="5" fill="currentColor"/><path d="M6 17h7" stroke-linecap="round"/></svg>`;
+const scanIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M10 3H19L24 8V20a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M20 22V9H24V20a2 2 0 0 1-2 2Z"/><path class="sk" d="M10 3H19L24 8V20a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M19 3V6a2 2 0 0 0 2 2H24Z"/><g class="ik-d"><path class="sa" d="M12 10H20"/><path class="sa" d="M12 14H18"/></g><path class="fa" d="M3 20a2 2 0 0 1 2-2H27a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="fk" d="M3 24H29V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="sk" d="M3 20a2 2 0 0 1 2-2H27a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="xdk" d="M7 21.5H25"/><path class="xda" d="M7 21.5H25"/><g class="ik-d"><path class="sl" d="M5 20A1 1 0 0 1 6 19.5H12"/></g></svg>`;
+const batchOcrIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fk sk" d="M3 8a2 2 0 0 1 2-2H12L15 9H27a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="fp" d="M10 7H22a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path class="fq" d="M20 21V10H24V19a2 2 0 0 1-2 2Z"/><path class="sk" d="M10 7H22a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><g class="ik-d"><path class="sa" d="M11 11H21"/></g><path class="fa" d="M3 14a2 2 0 0 1 2-2H27a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="fk" d="M3 22H29V25a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="sk" d="M3 14a2 2 0 0 1 2-2H27a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path class="xdk" d="M11 23L16 14L21 23M12.8 19.5H19.2"/><path class="xda" d="M11 23L16 14L21 23M12.8 19.5H19.2"/></svg>`;
+const batesIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M7 3H19L25 9V27a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M21 29V10H25V27a2 2 0 0 1-2 2Z"/><path class="sk" d="M7 3H19L25 9V27a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M19 3V7a2 2 0 0 0 2 2H25Z"/><path class="sa" d="M9 12H21"/><path class="sa" d="M9 16H18"/><path class="xa" d="M12 21H24a1.5 1.5 0 0 1 1.5 1.5V25a1.5 1.5 0 0 1-1.5 1.5H12A1.5 1.5 0 0 1 10.5 25V22.5A1.5 1.5 0 0 1 12 21Z"/><path class="sb" d="M13 23.8H15M17 23.8H19M21 23.8H22.5"/></svg>`;
+const redactIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M7 3H19L25 9V27a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M21 29V10H25V27a2 2 0 0 1-2 2Z"/><path class="sk" d="M7 3H19L25 9V27a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M19 3V7a2 2 0 0 0 2 2H25Z"/><path class="sa" d="M9 9H17"/><path class="fk sk" d="M8 13H24V19H8Z"/><path class="sa" d="M9 24H16"/><circle class="ea" cx="24" cy="24" r="6"/><path class="el" d="M20.3 22.7A3.9 3.9 0 0 1 23.5 20.1"/><path class="sb" d="M21.624 21.624L26.376 26.376M26.376 21.624L21.624 26.376"/></svg>`;
 
 export default function OrganizeTab() {
   const { t } = useTranslation('ribbon');
@@ -59,7 +59,7 @@ export default function OrganizeTab() {
     <div class="ribbon-content active" id="tab-organize">
       <AdaptiveGroups>
         {/* Edit group — moved here from the Home tab */}
-        <RibbonGroup label={t('home.edit')}>
+        <RibbonGroup label={t('home.edit')} fam="edit">
           <RibbonButton id="ep-edit-text" title={t('home.editText')} icon={editTextIcon} label={t('home.editText')}
             disabled={ro()} active={state.currentTool === 'editText'} onClick={() => setTool('editText')} />
           <RibbonButton id="ep-add-text" title={t('home.addText')} icon={addTextIcon} label={t('home.addText')}
@@ -97,7 +97,7 @@ export default function OrganizeTab() {
             disabled={ro()} onClick={() => rotateCurrentPage(90)} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('organize.pages')}>
+        <RibbonGroup label={t('organize.pages')} fam="page">
           <RibbonButton id="edit-pages" title={t('organize.editPagesTitle')} icon={editPagesIcon} label={t('organize.editPages')}
             disabled={ro()} onClick={openEditPages} />
           <RibbonButton id="insert-page" title={t('organize.insertPage')} icon={insertPageIcon} label={t('organize.insert')}
@@ -116,14 +116,14 @@ export default function OrganizeTab() {
             disabled={ro()} onClick={openPageReorder} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('organize.scanGroup')}>
+        <RibbonGroup label={t('organize.scanGroup')} fam="doc">
           <RibbonButton id="ep-scan" title={t('organize.scanTitle')} icon={scanIcon} label={t('organize.scan')}
             onClick={() => openDialog('scan', {})} />
           <RibbonButton id="ep-batch-ocr" title={t('organize.batchOcrTitle')} icon={batchOcrIcon} label={t('organize.batchOcr')}
             onClick={() => openDialog('batch-ocr', {})} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('organize.combine')}>
+        <RibbonGroup label={t('organize.combine')} fam="page">
           <RibbonButton id="merge-pdfs" title={t('organize.mergePdfs')} icon={mergePdfsIcon} label={t('organize.mergeLabel')}
             disabled={noPdf() || isPdfAReadOnly()} onClick={() => showMergePdfsDialog()} />
           {/* Zelfde knop als op het Beeld-tabblad (ribbon-compare); hier met
@@ -131,7 +131,7 @@ export default function OrganizeTab() {
               knoppen-rooktest meetellen. */}
           <RibbonButton id="organize-compare"
             title={t('compare.title') || 'Compare PDFs'}
-            icon={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="16"/><line x1="11" y1="12" x2="13" y2="12"/></svg>`}
+            icon={`<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M4 5H10L14 9V25a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="fq" d="M10 27V10H14V25a2 2 0 0 1-2 2Z"/><path class="sk" d="M4 5H10L14 9V25a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M10 5V7a2 2 0 0 0 2 2H14Z"/><path class="fp" d="M20 5H26L30 9V25a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="fq" d="M26 27V10H30V25a2 2 0 0 1-2 2Z"/><path class="sk" d="M20 5H26L30 9V25a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M26 5V7a2 2 0 0 0 2 2H30Z"/><path class="sa" d="M5 14H10"/><path class="sa" d="M5 18H10"/><path class="sa" d="M5 22H10"/><path class="sa" d="M21 14H26"/><path class="sa" d="M21 18H26"/><path class="xs" d="M21 22H26"/><path class="xs" d="M14.4 18H17.6"/></svg>`}
             label={t('compare.title') || 'Compare'}
             disabled={(state.documents?.length || 0) < 1}
             active={compareActive()}
@@ -144,7 +144,7 @@ export default function OrganizeTab() {
         {/* Three small buttons with their names under each other: narrower
             than three large ones, so the names still fit on a window where
             this group used to fall back to icons only. */}
-        <RibbonGroup label={t('organize.watermark')}>
+        <RibbonGroup label={t('organize.watermark')} fam="markup">
           <RibbonButtonStack>
             <RibbonButton size="small" id="add-watermark" title={t('organize.addWatermark')} icon={watermarkIcon} label={t('organize.watermarkLabel')}
               disabled={noPdf() || isPdfAReadOnly()} onClick={async () => { const { showWatermarkDialog } = await import('../../../watermark/watermark-dialog.js'); showWatermarkDialog(); }} />
@@ -161,7 +161,7 @@ export default function OrganizeTab() {
 
         {/* Documentbeveiliging (#378): ook voor een alleen-lezen beveiligd
             document, want daar wordt de beveiliging juist vervangen. */}
-        <RibbonGroup label={t('organize.protect')}>
+        <RibbonGroup label={t('organize.protect')} fam="secure">
           <RibbonButton id="document-security" title={t('organize.securityTitle')} icon={securityIcon} label={t('organize.security')}
             disabled={noPdf()} onClick={() => showSecurityDialog()} />
           <RibbonButton id="permanent-redaction" title="Kalıcı Redaksiyon (Hassas verileri kalıcı olarak sil)" icon={redactIcon} label="Redaksiyon"

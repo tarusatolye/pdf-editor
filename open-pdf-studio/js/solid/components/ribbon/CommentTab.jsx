@@ -43,9 +43,9 @@ import { startLink, LINK_TOOL } from '../../../annotations/link/link-maken.js';
 import { openDialog } from '../../stores/dialogStore.js';
 
 // Proofreading (#508): lines of text, a struck word (red) and an insert caret (blue).
-const proofreadIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><line x1="3" y1="5" x2="21" y2="5" stroke-width="1.5"/><line x1="3" y1="11" x2="8" y2="11" stroke-width="1.5"/><line x1="10" y1="11" x2="21" y2="11" stroke-width="1.5"/><line x1="10" y1="11" x2="16" y2="11" stroke="#FF0000" stroke-width="2"/><line x1="3" y1="17" x2="21" y2="17" stroke-width="1.5"/><path d="M6 21.5 L8.5 17.5 L11 21.5" stroke="#0066FF" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const proofreadIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M6 3H18L24 9V27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M20 29V10H24V27a2 2 0 0 1-2 2Z"/><path class="sk" d="M6 3H18L24 9V27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M18 3V7a2 2 0 0 0 2 2H24Z"/><path class="sa" d="M8 11H20"/><path class="sa" d="M8 15H12"/><path class="sa" d="M8 19H20"/><path class="el" d="M15 15H21"/><path class="xs" d="M8 28L11 23.6L14 28"/></svg>`;
 
-const scheduleIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5" stroke-width="1.5"/><line x1="3" y1="8" x2="21" y2="8" stroke-width="1.5"/><line x1="3" y1="13" x2="21" y2="13" stroke-width="1"/><line x1="3" y1="18" x2="21" y2="18" stroke-width="1"/><line x1="9" y1="8" x2="9" y2="21" stroke-width="1"/><line x1="15" y1="8" x2="15" y2="21" stroke-width="1"/></svg>`;
+const scheduleIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M6 5H26a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="fa" d="M4 7a2 2 0 0 1 2-2H26a2 2 0 0 1 2 2V12H4Z"/><path class="fq" d="M22 12H28V26a2 2 0 0 1-2 2H22Z"/><path class="sk" d="M6 5H26a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path class="sk" d="M4 12H28"/><path class="sa" d="M4 18.5H28M4 24H28M12 12V28M20 12V28"/><path class="xf" d="M13 19.5H19V23H13Z"/><path class="dk" d="M10.5 2.5V7M21.5 2.5V7"/><path class="da" d="M10.5 2.5V7M21.5 2.5V7"/></svg>`;
 
 // The comment groups are exported as a standalone fragment so the merged
 // "Tekenen & annotatie" tab (AnnotateTab) can compose them alongside the
@@ -66,7 +66,7 @@ export function CommentGroups() {
         {/* Drawing tools (line/arrow/polyline/arc/spline/rect/ellipse/polygon/cloud/cloudPolyline/filledArea/freehand)
             were moved to the dedicated Drawing tab. Comment tab keeps only
             comment-style annotations (highlight, callout, note, stamp, etc.). */}
-        <RibbonGroup label={t('comment.drawing')}>
+        <RibbonGroup label={t('comment.drawing')} fam="markup">
           {/* Markeren (#927): gebied (vak trekken) of tekst (over tekst
               slepen). De hoofdknop gebruikt de laatst gekozen modus en
               wisselt als hij al aan staat; het menu kiest een modus. */}
@@ -100,7 +100,7 @@ export function CommentGroups() {
           </SplitButton>
         </RibbonGroup>
 
-        <RibbonGroup label={t('comment.text')}>
+        <RibbonGroup label={t('comment.text')} fam="edit">
           <RibbonButton id="tool-textbox" title={t('comment.textBox')} icon={textboxIcon} label={t('comment.textBox')}
             disabled={noPdf() || isPdfAReadOnly()} active={state.currentTool === 'textbox'} onClick={() => setTool('textbox')} />
           <RibbonButton id="tool-callout" title={t('comment.callout')} icon={calloutIcon} label={t('comment.callout')}
@@ -129,12 +129,12 @@ export function CommentGroups() {
           </SplitButton>
         </RibbonGroup>
 
-        <RibbonGroup label={t('proofread.group')}>
+        <RibbonGroup label={t('proofread.group')} fam="edit">
           <RibbonButton id="tool-proofread" title={t('proofread.tooltip')} icon={proofreadIcon} label={t('proofread.button')}
             disabled={noPdf() || isPdfAReadOnly()} active={state.currentTool === PROOFREAD_TOOL} onClick={() => toggleProofreading()} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('comment.stamp')}>
+        <RibbonGroup label={t('comment.stamp')} fam="markup">
           <RibbonButton id="tool-stamp" title={t('comment.stamp')} icon={stampIcon} label={t('comment.stamp')}
             disabled={noPdf() || isPdfAReadOnly()} active={state.currentTool === 'stamp'} onClick={() => setTool('stamp')} />
           <RibbonButton id="tool-signature" title={t('comment.signature')} icon={signatureIcon} label={t('comment.signature')}
@@ -154,7 +154,7 @@ export function CommentGroups() {
             onClick={() => setParametricPickerOpen(true)} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('comment.redaction')}>
+        <RibbonGroup label={t('comment.redaction')} fam="danger">
           <RibbonButton id="tool-redaction" title={t('comment.markForRedaction')} icon={redactionIcon} label={t('comment.redact')}
             disabled={noPdf() || isPdfAReadOnly()} active={state.currentTool === 'redaction'} onClick={() => setTool('redaction')} />
           <RibbonButton id="btn-apply-redactions" title={t('comment.applyRedactions')} icon={applyRedactionsIcon} label={t('comment.applyLabel')}
@@ -165,7 +165,7 @@ export function CommentGroups() {
             }} />
         </RibbonGroup>
 
-        <RibbonGroup label={t('comment.properties')}>
+        <RibbonGroup label={t('comment.properties')} fam="markup">
           <RibbonButtonStack>
             <div class="ribbon-input-row">
               <label class="ribbon-input-label">{t('comment.color')}</label>
@@ -212,7 +212,7 @@ export function CommentGroups() {
           </RibbonButtonStack>
         </RibbonGroup>
 
-        <RibbonGroup label={t('comment.edit')}>
+        <RibbonGroup label={t('comment.edit')} fam="edit">
           <RibbonButtonStack>
             <RibbonButton size="small" id="tool-clear" title={t('comment.clearPageAnnotations')} icon={clearPageIcon} label={t('comment.clearPage')}
               disabled={noPdf() || isPdfAReadOnly()} onClick={async () => {
@@ -259,7 +259,7 @@ export function CommentGroups() {
           </RibbonButtonStack>
         </RibbonGroup>
 
-        <RibbonGroup label={t('measure.tools') || 'METEN'}>
+        <RibbonGroup label={t('measure.tools') || 'METEN'} fam="measure">
           <RibbonButtonStack>
             <RibbonButton size="small" id="tool-measure-distance" title={t('measure.measureDistance') || 'Afstand meten'} icon={measureDistanceIcon} label={t('measure.distance') || 'Afstand'}
               disabled={noPdf() || isPdfAReadOnly()} active={state.currentTool === 'measureDistance'} onClick={() => setTool('measureDistance')} />
@@ -283,7 +283,7 @@ export function CommentGroups() {
         {/* Schaal group (Schaalgebied / Schaalgebied op pagina) moved to the
             Tekenen tab — see DrawingTab.jsx. */}
 
-        <RibbonGroup label={t('measure.schedule') || 'HOEVEELHEDEN'}>
+        <RibbonGroup label={t('measure.schedule') || 'HOEVEELHEDEN'} fam="measure">
           <RibbonButton id="btn-open-schedule"
             title={t('measure.openSchedule') || 'Hoeveelheden'}
             icon={scheduleIcon}

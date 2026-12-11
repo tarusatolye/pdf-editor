@@ -86,7 +86,6 @@ export const EXTERNE_DIENSTEN = Object.freeze({
   'send-feedback': 'feedback', // feedbackdienst
   'symbol-library-download': 'symbolLibrary', // GitHub: index en collecties
   'ribbon-whats-new': 'whatsNew', // GitHub: release-notes
-  'menu-whats-new': 'whatsNew',
 });
 
 /** Welke dienst op een andere host hangt achter deze knop? `null` = geen. */

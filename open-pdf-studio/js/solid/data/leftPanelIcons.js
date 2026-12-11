@@ -1,85 +1,31 @@
-export const thumbnailsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <rect x="3" y="3" width="7" height="9" rx="1"/>
-  <rect x="14" y="3" width="7" height="9" rx="1"/>
-  <rect x="3" y="15" width="7" height="6" rx="1"/>
-  <rect x="14" y="15" width="7" height="6" rx="1"/>
-</svg>`;
+export const thumbnailsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 3H12L15 6V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M11 15V7H15V13a2 2 0 0 1-2 2Z"/><path class="sk" d="M5 3H12L15 6V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M12 3V4a2 2 0 0 0 2 2H15Z"/><path class="fp" d="M19 3H26L29 6V13a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M25 15V7H29V13a2 2 0 0 1-2 2Z"/><path class="sk" d="M19 3H26L29 6V13a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M26 3V4a2 2 0 0 0 2 2H29Z"/><path class="fp" d="M5 18H12L15 21V28a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"/><path class="fq" d="M11 30V22H15V28a2 2 0 0 1-2 2Z"/><path class="sk" d="M5 18H12L15 21V28a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M12 18V19a2 2 0 0 0 2 2H15Z"/><path class="fp" d="M19 18H26L29 21V28a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"/><path class="fq" d="M25 30V22H29V28a2 2 0 0 1-2 2Z"/><path class="sk" d="M19 18H26L29 21V28a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M26 18V19a2 2 0 0 0 2 2H29Z"/><g class="ik-d"><path class="sa" d="M6 9H12"/><path class="sa" d="M20 9H26"/><path class="sa" d="M6 24H12"/></g><path class="xs" d="M20.5 24H25.5"/></svg>`;
 
-export const bookmarksIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-</svg>`;
+export const bookmarksIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M8 3H24a1 1 0 0 1 1 1V29L16 22L7 29V4a1 1 0 0 1 1-1Z"/><path class="fk" d="M21 3H24a1 1 0 0 1 1 1V29L16 22L21 23Z"/><path class="sk" d="M8 3H24a1 1 0 0 1 1 1V29L16 22L7 29V4a1 1 0 0 1 1-1Z"/><path class="xa" d="M7.6 4A.6.6 0 0 1 8.2 3.4H23.8A.6.6 0 0 1 24.4 4V9H7.6Z"/><g class="ik-d"><path class="sl" d="M9.5 12V22"/></g></svg>`;
 
-export const annotationsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-</svg>`;
+export const annotationsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 4H27a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H13L7 27V21H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fq" d="M24 4H27a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H13L10 24L22 21Z"/><path class="sk" d="M5 4H27a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H13L7 27V21H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="sa" d="M8 10H24"/><path class="xs" d="M8 15H17"/></svg>`;
 
-export const attachmentsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-</svg>`;
+export const attachmentsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M22 8L11.5 18.5a3.2 3.2 0 0 0 4.5 4.5L26 13a5.6 5.6 0 0 0-7.9-7.9L7.6 15.6a8.2 8.2 0 0 0 11.6 11.6L27 19.4"/><path class="da" d="M22 8L11.5 18.5a3.2 3.2 0 0 0 4.5 4.5L26 13a5.6 5.6 0 0 0-7.9-7.9L7.6 15.6a8.2 8.2 0 0 0 11.6 11.6L27 19.4"/><g class="ik-d"><path class="xdk" d="M15.5 17.5L20 13"/><path class="xda" d="M15.5 17.5L20 13"/></g></svg>`;
 
-export const signaturesIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-</svg>`;
+export const signaturesIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M16 3L27 7V16C27 23 22.5 27.5 16 29C9.5 27.5 5 23 5 16V7Z"/><path class="fk" d="M16 3L27 7V16C27 23 22.5 27.5 16 29Z"/><path class="fa" d="M16 3L5 7V16C5 23 9.5 27.5 16 29"/><path class="sk" d="M16 3L27 7V16C27 23 22.5 27.5 16 29C9.5 27.5 5 23 5 16V7Z"/><g class="ik-d"><path class="sl" d="M7.2 8.6V16"/></g><path class="xdk" d="M10.5 16L14.5 20L21.5 11.5"/><path class="xda" d="M10.5 16L14.5 20L21.5 11.5"/></svg>`;
 
-export const layersIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-  <polyline points="2 17 12 22 22 17"/>
-  <polyline points="2 12 12 17 22 12"/>
-</svg>`;
+export const layersIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fk sk" d="M16 14L29 21L16 28L3 21Z"/><path class="fa sk" d="M16 8.5L29 15.5L16 22.5L3 15.5Z"/><path class="fp sk" d="M16 3L29 10L16 17L3 10Z"/><path class="xa" d="M16 6.6L20.4 10L16 13.4L11.6 10Z"/><g class="ik-d"><path class="sl" d="M7 9L14 5"/></g></svg>`;
 
-export const formFieldsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <rect x="3" y="3" width="18" height="18" rx="1"/>
-  <line x1="7" y1="8" x2="17" y2="8"/>
-  <line x1="7" y1="12" x2="17" y2="12"/>
-  <line x1="7" y1="16" x2="12" y2="16"/>
-</svg>`;
+export const formFieldsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M6 3H22L28 9V27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fq" d="M24 29V10H28V27a2 2 0 0 1-2 2Z"/><path class="sk" d="M6 3H22L28 9V27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path class="fa sk" d="M22 3V7a2 2 0 0 0 2 2H28Z"/><path class="sa" d="M8 9H14"/><path class="fk sk" d="M8 12H24V17H8Z"/><path class="fp xs" d="M8 20H24V26H8Z"/><g class="ik-d"><path class="sl" d="M10 14.5H15"/></g></svg>`;
 
-export const destinationsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <circle cx="12" cy="10" r="3"/>
-  <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/>
-</svg>`;
+export const destinationsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M16 29C9 22.5 6 17.5 6 13a10 10 0 0 1 20 0c0 4.5-3 9.500-10 16Z"/><path class="fk" d="M26 13c0 4.500-3 9.500-10 16C20 23 22.500 18 22 10Z"/><path class="sk" d="M16 29C9 22.5 6 17.5 6 13a10 10 0 0 1 20 0c0 4.500-3 9.500-10 16Z"/><circle class="fp sk" cx="16" cy="13" r="4.2"/><circle class="xf" cx="16" cy="13" r="1.8"/><g class="ik-d"><path class="sl" d="M8.5 10A8 8 0 0 1 13 5.500"/></g></svg>`;
 
-export const tagsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-  <line x1="7" y1="7" x2="7.01" y2="7"/>
-</svg>`;
+export const tagsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M4 6a2 2 0 0 1 2-2H15L28 17a2 2 0 0 1 0 2.800L19.800 28a2 2 0 0 1-2.800 0L4 15Z"/><path class="fk" d="M28 17a2 2 0 0 1 0 2.800L19.800 28a2 2 0 0 1-2.800 0L15 26L26 16Z"/><path class="sk" d="M4 6a2 2 0 0 1 2-2H15L28 17a2 2 0 0 1 0 2.800L19.800 28a2 2 0 0 1-2.800 0L4 15Z"/><circle class="fp sk" cx="10" cy="10" r="2.5"/><circle class="xf" cx="10" cy="10" r="1"/><g class="ik-d"><path class="sl" d="M7 14V8"/></g></svg>`;
 
-export const linksIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-</svg>`;
+export const linksIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><g transform="rotate(-45 16 16)"><path class="dk" d="M14 10.500H9a5.500 5.500 0 0 0 0 11H14"/><path class="da" d="M14 10.500H9a5.500 5.500 0 0 0 0 11H14"/><path class="dk" d="M18 10.500H23a5.500 5.500 0 0 1 0 11H18"/><path class="da" d="M18 10.500H23a5.500 5.500 0 0 1 0 11H18"/><path class="xdk" d="M11 16H21"/><path class="xda" d="M11 16H21"/></g></svg>`;
 
-export const measurementsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M2 12h20"/>
-  <path d="M6 8v8"/>
-  <path d="M18 8v8"/>
-  <path d="M10 10v4"/>
-  <path d="M14 10v4"/>
-</svg>`;
+export const measurementsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><g transform="rotate(-38 16 16)"><path class="fa" d="M3 10H29a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/><path class="fk" d="M1 18.500H31V21a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2Z"/><path class="sk" d="M3 10H29a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/><path class="sa" d="M7 10V15M15 10V15M23 10V15"/><path class="sa" d="M11 10V13M19 10V13M27 10V13"/><path class="xs" d="M15 10V15"/><g class="ik-d"><path class="sl" d="M3 12H5"/></g></g></svg>`;
 
-export const schedulesIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <rect x="3" y="3" width="18" height="18" rx="0"/>
-  <line x1="3" y1="9" x2="21" y2="9"/>
-  <line x1="3" y1="15" x2="21" y2="15"/>
-  <line x1="9" y1="3" x2="9" y2="21"/>
-</svg>`;
+export const schedulesIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fp" d="M5 4H27a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="fk" d="M5 4H27a2 2 0 0 1 2 2V11H3V6a2 2 0 0 1 2-2Z"/><path class="fq" d="M25 11H29V26a2 2 0 0 1-2 2H25Z"/><path class="sk" d="M5 4H27a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="sk" d="M3 11H29M3 19.500H29M12 11V28"/><path class="xa" d="M13 20.500H20V27H13Z"/></svg>`;
 
-export const toggleIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <polyline points="15 18 9 12 15 6"/>
-</svg>`;
+export const toggleIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M20.500 6L10.500 16L20.500 26"/><path class="da" d="M20.500 6L10.500 16L20.500 26"/></svg>`;
 
 // Stamp palette: a stamp.
-export const stampsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <path d="M9 3h6v6l2 3H7l2-3z"/>
-  <rect x="5" y="12" width="14" height="4" rx="0"/>
-  <line x1="4" y1="21" x2="20" y2="21"/>
-</svg>`;
+export const stampsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="fa" d="M16 2.500a4.500 4.500 0 0 1 3 7.900V13.500L23.500 17H8.500L13 13.500V10.400A4.500 4.500 0 0 1 16 2.500Z"/><path class="fk" d="M19.500 7A4.500 4.500 0 0 1 19 10.400V13.500L23.500 17H17.500L17.500 13Z"/><path class="sk" d="M16 2.500a4.500 4.500 0 0 1 3 7.900V13.500L23.500 17H8.500L13 13.500V10.400A4.500 4.500 0 0 1 16 2.500Z"/><path class="fp sk" d="M5 17H27a1 1 0 0 1 1 1V22a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V18a1 1 0 0 1 1-1Z"/><path class="fq" d="M24 17H27a1 1 0 0 1 1 1V22a1 1 0 0 1-1 1H24Z"/><path class="xdk" d="M3 28H29"/><path class="xda" d="M3 28H29"/><g class="ik-d"><path class="sl" d="M6.500 20H12"/></g></svg>`;
 
 // Tool Sets (#311): a toolbox.
-export const toolSetsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <rect x="2" y="8" width="20" height="12" rx="0"/>
-  <path d="M8 8V5h8v3"/>
-  <line x1="2" y1="13" x2="22" y2="13"/>
-  <line x1="10" y1="13" x2="10" y2="15"/>
-  <line x1="14" y1="13" x2="14" y2="15"/>
-</svg>`;
+export const toolSetsIcon = `<svg class="ik" viewBox="0 0 32 32" fill="none"><path class="dk" d="M11 10V6a1 1 0 0 1 1-1H20a1 1 0 0 1 1 1V10"/><path class="da" d="M11 10V6a1 1 0 0 1 1-1H20a1 1 0 0 1 1 1V10"/><path class="fa" d="M4 10H28a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/><path class="fk" d="M2 21H30V26a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path class="sk" d="M4 10H28a2 2 0 0 1 2 2V26a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/><path class="sk" d="M2 17H30"/><path class="xa" d="M13.500 15H18.500V20H13.500Z"/><g class="ik-d"><path class="sl" d="M4.500 13H8"/></g></svg>`;

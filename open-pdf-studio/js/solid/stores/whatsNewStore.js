@@ -36,7 +36,7 @@ export function setVersions({ since = '', current = '' } = {}) {
 }
 
 /**
- * Open the dialog. If `data` contains releases / activeLang they override the
+ * Open the About dialog on its "What's new" tab. If `data` contains releases / activeLang they override the
  * current store values. Triggered both automatically (after detecting a newer
  * version on startup) and manually (Help → "What's new").
  */
@@ -51,9 +51,10 @@ export function openWhatsNew(data = {}) {
   if (data.activeLang) setActiveLangSig(data.activeLang === 'nl' ? 'nl' : 'en');
   if (typeof data.loading === 'boolean') setLoadingSig(data.loading);
   if (data.error !== undefined) setErrorSig(data.error);
-  openDialog('whats-new', data);
+  // One window: the About dialog, on its "What's new" tab.
+  openDialog('about', { ...data, tab: 'whats-new' });
 }
 
 export function closeWhatsNew() {
-  closeDialog('whats-new');
+  closeDialog('about');
 }

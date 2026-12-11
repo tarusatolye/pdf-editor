@@ -1,13 +1,22 @@
-import { createSignal, onMount, Show } from 'solid-js';
+import { createSignal, onMount, onCleanup, Show, For } from 'solid-js';
 import Dialog from '../Dialog.jsx';
+import WhatsNewPanel from './WhatsNewDialog.jsx';
 import { closeDialog } from '../../stores/dialogStore.js';
 import { getAppVersion, isTauri } from '../../../core/platform.js';
+import { state } from '../../../core/state.js';
+import { savePreferences } from '../../../core/preferences.js';
+import { resetWhatsNewList } from '../../../help/whats-new-trigger.js';
 import { openVirusscannerMelding } from '../../../help/virusscanner-melding.js';
 import { openExtern } from '../../../core/extern-openen.js';
 import { useTranslation } from '../../../i18n/useTranslation.js';
 import appIcoon from '/icon.png';
 
-export default function AboutDialog() {
+// The one About window: tab "About" and tab "What's new". Every way of opening
+// the release notes (ribbon, start-up check) opens this window on the second
+// tab: openDialog('about', { tab: 'whats-new' }), see stores/whatsNewStore.js.
+const TABS = ['about', 'whats-new'];
+
+function AboutPanel() {
   const { t } = useTranslation('appMenu');
   const [version, setVersion] = createSignal(t('aboutPanel.version'));
 
@@ -16,14 +25,7 @@ export default function AboutDialog() {
     if (v) setVersion(`${t('aboutPanel.version')} ${String(v).replace(/^v/i, '')}`);
   });
 
-  const close = () => closeDialog('about');
-
   return (
-    <Dialog
-      title={t('aboutPanel.title')}
-      dialogClass="about-dialog"
-      onClose={close}
-    >
       <div class="bs-about-panel">
         <div class="bs-about-app">
           <div class="bs-about-logo">
@@ -105,6 +107,93 @@ export default function AboutDialog() {
           <p class="bs-about-license">{t('aboutPanel.license')}</p>
         </div>
       </div>
+  );
+}
+
+export default function AboutDialog(props) {
+  const { t } = useTranslation('appMenu');
+  const [tab, setTab] = createSignal(props.data?.tab === 'whats-new' ? 'whats-new' : 'about');
+  // The notes are only mounted (and fetched) once their tab has been shown.
+  const [notesShown, setNotesShown] = createSignal(tab() === 'whats-new');
+  const [dontShow, setDontShow] = createSignal(true);
+
+  const selectTab = (id) => {
+    setTab(id);
+    if (id === 'whats-new') setNotesShown(true);
+  };
+
+  // A new opening starts its release list afresh.
+  onCleanup(resetWhatsNewList);
+
+  const close = async () => {
+    // Looking at the notes and leaving the box ticked marks this version as seen.
+    if (notesShown() && dontShow()) {
+      try {
+        const v = await getAppVersion();
+        if (v) {
+          state.preferences.lastSeenReleaseVersion = v;
+          savePreferences();
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+    closeDialog('about');
+  };
+
+  const tabLabel = (id) => (id === 'about' ? t('aboutPanel.title') : t('whatsNew.title'));
+
+  // The footer is the same on both tabs so the Close button never moves; the
+  // checkbox only has a meaning on the notes tab and is invisible on the other.
+  const footer = (
+    <>
+      <label class="wn-dont-show" classList={{ 'is-hidden': tab() !== 'whats-new' }}>
+        <input
+          type="checkbox"
+          checked={dontShow()}
+          disabled={tab() !== 'whats-new'}
+          onChange={(e) => setDontShow(e.currentTarget.checked)}
+        />
+        {t('whatsNew.dontShowAgain')}
+      </label>
+      <button type="button" class="wn-close-btn" onClick={close}>
+        {t('whatsNew.close')}
+      </button>
+    </>
+  );
+
+  return (
+    <Dialog
+      title={t('aboutPanel.title')}
+      dialogClass="about-dialog whats-new-dialog"
+      onClose={close}
+      footer={footer}
+      footerClass="whats-new-footer"
+      bodyClass="whats-new-body"
+    >
+      <div class="optimize-tabs" role="tablist">
+        <For each={TABS}>
+          {(id) => (
+            <button
+              type="button"
+              id={`about-tab-${id}`}
+              class="optimize-tab"
+              classList={{ 'is-active': tab() === id }}
+              role="tab"
+              aria-selected={tab() === id}
+              onClick={() => selectTab(id)}
+            >{tabLabel(id)}</button>
+          )}
+        </For>
+      </div>
+      <div class="about-pane about-pane-scroll" id="about-pane-about" role="tabpanel" hidden={tab() !== 'about'}>
+        <AboutPanel />
+      </div>
+      <Show when={notesShown()}>
+        <div class="about-pane" id="about-pane-whats-new" role="tabpanel" hidden={tab() !== 'whats-new'}>
+          <WhatsNewPanel onClose={close} />
+        </div>
+      </Show>
     </Dialog>
   );
 }

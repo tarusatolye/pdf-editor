@@ -521,7 +521,9 @@
     "characters": "characters"
   },
   "stampPalette": {
-    "hint": "Choose a stamp, then click on the page to place it."
+    "hint": "Choose a stamp, then click on the page to place it.",
+    "set_tr": "Türkçe",
+    "set_en": "English"
   },
   "stampPicker": {
     "title": "Select Stamp",

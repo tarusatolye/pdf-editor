@@ -148,7 +148,7 @@ export default function FormatTab() {
     <div class="ribbon-content active" id="tab-format">
       <AdaptiveGroups>
         <Show when={isSingleSymbolStamp() && !invoegen()}>
-          <RibbonGroup label={t('format.symbolTypeGroup')}>
+          <RibbonGroup label={t('format.symbolTypeGroup')} fam="edit">
             <div class="ribbon-grid-col">
               <button class="ribbon-row-btn" id="fmt-edit-type" title={t('format.editTypeHint')}
                 onClick={() => {
@@ -162,7 +162,7 @@ export default function FormatTab() {
           </RibbonGroup>
         </Show>
 
-        <RibbonGroup label="" wide={true}>
+        <RibbonGroup label="" wide={true} fam="markup">
           <div class="ribbon-style-gallery-wrap" ref={moreRef}>
             <div class="ribbon-style-gallery" id="fmt-style-gallery">
               <For each={STYLE_GALLERY}>
@@ -236,7 +236,7 @@ export default function FormatTab() {
           </div>
         </RibbonGroup>
 
-        <RibbonGroup label="">
+        <RibbonGroup label="" fam="markup">
           <div class="ribbon-btn-stack">
             <ColorPickerButton
               id="fmt-fill-color"
@@ -284,7 +284,7 @@ export default function FormatTab() {
         </RibbonGroup>
 
         <Show when={hasTextColor()}>
-          <RibbonGroup label={tp('textFormat.title')}>
+          <RibbonGroup label={tp('textFormat.title')} fam="edit">
             <div class="ribbon-btn-stack">
               <ColorPickerButton
                 id="fmt-text-color"
@@ -324,7 +324,7 @@ export default function FormatTab() {
           </RibbonGroup>
         </Show>
 
-        <RibbonGroup label="">
+        <RibbonGroup label="" fam="markup">
           <div class="ribbon-form-grid ribbon-form-grid-2col">
             <div class="ribbon-form-row">
               <label>{t('format.widthLabel')}</label>
@@ -421,7 +421,7 @@ export default function FormatTab() {
           </div>
         </RibbonGroup>
 
-        <RibbonGroup label="">
+        <RibbonGroup label="" fam="markup">
           <div class="ribbon-form-grid ribbon-form-grid-2col">
             <div class="ribbon-form-row">
               <label>{t('format.startLabel')}</label>
@@ -464,7 +464,7 @@ export default function FormatTab() {
           </div>
         </RibbonGroup>
 
-        <RibbonGroup label="">
+        <RibbonGroup label="" fam="markup">
           <div class="ribbon-grid-col">
             <div class="ribbon-menu-wrapper" ref={toolsRef}>
               <button class="ribbon-row-btn ribbon-dropdown-btn" id="fmt-style-tools" title={t('format.styleTools')} ref={toolsBtnRef}
@@ -541,7 +541,7 @@ export default function FormatTab() {
           </div>
         </RibbonGroup>
 
-        <RibbonGroup label={t('format.propertiesGroup')}>
+        <RibbonGroup label={t('format.propertiesGroup')} fam="markup">
           <div class="ribbon-grid-col">
             <button class="ribbon-row-btn" id="fmt-open" title={t('format.openProperties')}
               disabled={invoegen()}

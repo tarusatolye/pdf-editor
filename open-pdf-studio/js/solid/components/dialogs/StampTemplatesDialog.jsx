@@ -14,6 +14,8 @@ import {
 import { showConfirm } from '../../../ui/chrome/confirm-dialog.js';
 import { leesGetal } from '../../../core/getal-invoer.js';
 import i18next from '../../../i18n/config.js';
+import { sjablonenVoorTaal } from '../../../annotations/stamp-picker-filter.js';
+import { stempelTaal } from '../../../annotations/stamp-defaults.js';
 import StampTemplatePreview from './StampTemplatePreview.jsx';
 import { fieldLabel } from './DynamicStampFieldsDialog.jsx';
 
@@ -23,7 +25,7 @@ function emptyTemplate(name) {
   return {
     id: null, name, scope: 'personal', readOnly: false,
     lines: [
-      { text: 'APPROVED', fontSize: 16, bold: true, align: 'center' },
+      { text: stempelTaal(i18next.language) === 'tr' ? 'ONAYLANDI' : 'APPROVED', fontSize: 16, bold: true, align: 'center' },
       { text: '{user} · {date}', fontSize: 9, bold: false, align: 'center' },
     ],
     color: '#c00000', fillColor: null, border: 'rounded', borderWidth: 2,
@@ -38,7 +40,7 @@ function bytesToBase64(bytes) {
 }
 
 export default function StampTemplatesDialog() {
-  const { t } = useTranslation('dialogs');
+  const { t, language } = useTranslation('dialogs');
   const { t: tc } = useTranslation('common');
   const { t: tp } = useTranslation('properties');
   const tx = (k, o) => t(`stampTemplates.${k}`, o);
@@ -54,8 +56,10 @@ export default function StampTemplatesDialog() {
   const [sharedError, setSharedError] = createSignal(null);
   const [activeLine, setActiveLine] = createSignal(0);
 
+  // Built-in templates of the UI language first; the other set only in Turkish UI.
+  const visible = () => sjablonenVoorTaal(store.list(), stempelTaal(language()));
   const refresh = () => {
-    setList(store.list());
+    setList(visible());
     setFolder(store.sharedFolder());
     setSharedError(store.sharedError());
   };
@@ -73,7 +77,7 @@ export default function StampTemplatesDialog() {
     if (closed) return;
     unsubscribe = store.onChange(refresh);
     refresh();
-    const first = store.list()[0];
+    const first = visible()[0];
     if (first) select(first);
   });
 
@@ -102,7 +106,7 @@ export default function StampTemplatesDialog() {
     try {
       if (draft.scope === 'shared') await store.removeShared(selected());
       else await store.deletePersonal(selected());
-      const first = store.list()[0];
+      const first = visible()[0];
       if (first) select(first);
     } catch (e) { fail(e); }
   }

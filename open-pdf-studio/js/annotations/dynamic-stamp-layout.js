@@ -9,6 +9,8 @@
 import { StandardFontEmbedder, StandardFonts } from 'pdf-lib';
 import { resolveLines } from './dynamic-stamp.js';
 
+const TURKS_BASIS = { 'Ğ': 'G', 'ğ': 'g', 'Ş': 'S', 'ş': 's', 'İ': 'I', 'ı': 'i' };
+
 let embedders = null;
 const widthCache = new Map();
 
@@ -29,7 +31,9 @@ function charWidth(ch, bold) {
   let w = widthCache.get(k);
   if (w === undefined) {
     try {
-      w = embedder(bold).widthOfTextAtSize(ch, 1000);
+      // Turkish letters Ğ Ş İ ı ğ ş: the PDF draws them with the width of
+      // their base letter (they are not in WinAnsi itself).
+      w = embedder(bold).widthOfTextAtSize(TURKS_BASIS[ch] || ch, 1000);
     } catch (_) {
       const cp = ch.codePointAt(0);
       w = cp >= 0x2e80 ? 1000 : 600;

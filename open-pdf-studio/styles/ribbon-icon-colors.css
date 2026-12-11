@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Lint-pictogrammen: sober, zakelijk. Een kleine, vaste kleurset.
+   - Lichaam: een neutrale staalblauwe familie (--ik-gv); donker en licht
+     worden daaruit afgeleid met color-mix (kant/schaduw en highlight).
+   - Accent: een kleur, die van het thema (--theme-active), iets ontdaan van
+     verzadiging. Alleen op een klein detail (pijlpunt, plus, potloodpunt).
+   - Betekeniskleuren, smal en gedempt: toevoegen = groen (--ik-ok),
+     wissen/bijsnijden = rood (--ik-er), markeren/waarschuwen = amber (--ik-ye).
+   De enige plek met vaste kleurwaarden zijn de --ik-* paletvariabelen hieronder.
+   Licht komt linksboven: highlight links/boven, schaduw rechts/onder.
+   Elk pictogram is een <svg class="ik" viewBox="0 0 32 32"> met alleen klassen
+   uit dit bestand (fa fk fl fp fq sk sl sa sp dk da xa xf xs xdk xda xg yl oa ea
+   ...). Details die op 16 px niet leesbaar zijn staan in <g class="ik-d">.
+   Hoog contrast blijft eenkleurig (effen vulling).
+   ========================================================================== */
+
+:root {
+  --ik-gv: #9aa9bb;
+  --ik-ok: #5fae83;
+  --ik-er: #ee7da0;
+  --ik-ye: #d3a43e;
+  --ik-gri: #8c929c;
+  --ik-gri-acik: #c3ccd8;
+  --ik-zwart: #0b1220;
+  --ik-wit: #ffffff;
+}
+
+[data-theme="light"] {
+  --ik-gri-acik: #8c929c;
+  --ik-gv: #5a6a80;
+  --ik-ok: #3f8f5f;
+  --ik-er: #a8234f;
+  --ik-ye: #a47510;
+}
+
+[data-theme="blue"] {
+  --ik-gv: #adbdd1;
+  --ik-ok: #6fbd92;
+  --ik-er: #f2a3bf;
+  --ik-ye: #dcb04c;
+}
+
+/* Hoog contrast: een tint, de vaste pictogramkleur van het thema. */
+[data-theme="highContrast"] {
+  --ik-gv: var(--theme-ribbon-icon-stroke);
+  --ik-ok: var(--theme-ribbon-icon-stroke);
+  --ik-er: var(--theme-ribbon-icon-stroke);
+  --ik-ye: var(--theme-ribbon-icon-stroke);
+}
+
+/* ---- afleiding uit de paletvariabelen ----------------------------------- */
+svg.ik {
+  --ic-ana: var(--ik-gv);
+  --ic-koyu: color-mix(in srgb, var(--ic-ana) 52%, var(--ik-zwart));
+  --ic-acik: color-mix(in srgb, var(--ic-ana) 50%, var(--ik-wit));
+  --ic-kagit: color-mix(in srgb, var(--ic-ana) 7%, var(--ik-wit));
+  --ic-kagit2: color-mix(in srgb, var(--ic-ana) 24%, var(--ik-wit));
+  /* accent: themakleur, verzadiging ca. 25% lager */
+  --ik-ac: color-mix(in srgb, var(--theme-active, var(--ik-gv)) 70%, var(--ik-gri-acik));
+  --ac-ana: var(--ik-ac);
+  --ac-koyu: color-mix(in srgb, var(--ac-ana) 55%, var(--ik-zwart));
+  --ac-acik: color-mix(in srgb, var(--ac-ana) 55%, var(--ik-wit));
+  --ok-ana: var(--ik-ok); --ok-koyu: color-mix(in srgb, var(--ok-ana) 50%, var(--ik-zwart)); --ok-acik: color-mix(in srgb, var(--ok-ana) 50%, var(--ik-wit));
+  --er-ana: var(--ik-er); --er-koyu: color-mix(in srgb, var(--er-ana) 50%, var(--ik-zwart)); --er-acik: color-mix(in srgb, var(--er-ana) 50%, var(--ik-wit));
+  --ye-ana: var(--ik-ye); --ye-koyu: color-mix(in srgb, var(--ye-ana) 50%, var(--ik-zwart));
+  display: block; fill: none; stroke: none !important; overflow: visible;
+  stroke-linecap: round; stroke-linejoin: round;
+  --sw: 2; /* standaard compact (16 px): 1 px lijn */
+}
+/* Blauw thema: accent iets lichter voor 3:1 op de blauwe lintachtergrond. */
+[data-theme="blue"] svg.ik { --ik-ac: color-mix(in srgb, var(--theme-active, var(--ik-gv)) 50%, var(--ik-wit)); }
+
+/* Hoog contrast: effen, een tint (kagit = zwart). */
+[data-theme="highContrast"] svg.ik {
+  --ic-ana: var(--ik-gv); --ic-koyu: var(--ik-gv); --ic-acik: var(--ik-gv);
+  --ic-kagit: var(--theme-ribbon-content-bg); --ic-kagit2: var(--theme-ribbon-content-bg);
+  --ac-ana: var(--ik-gv); --ac-koyu: var(--ik-gv); --ac-acik: var(--ik-gv);
+  --ok-ana: var(--ik-gv); --ok-koyu: var(--ik-gv); --ok-acik: var(--ik-gv);
+  --er-ana: var(--ik-gv); --er-koyu: var(--ik-gv); --er-acik: var(--ik-gv);
+  --ye-ana: var(--ik-gv); --ye-koyu: var(--ik-gv);
+}
+
+/* Groot lintknop (32 px): volle lijndikte (1,5 px) en alle details. */
+.ribbon-btn:not(.small):not(.medium) svg.ik { --sw: 1.5; }
+.ribbon-btn:not(.small):not(.medium) .ribbon-btn-icon { width: 32px; height: 32px; }
+.ribbon-btn:not(.small):not(.medium) .ribbon-btn-icon svg.ik { width: 32px; height: 32px; }
+.ribbon-btn.small .ribbon-btn-icon svg.ik { width: 16px; height: 16px; }
+.ribbon-btn.medium .ribbon-btn-icon svg.ik { width: 20px; height: 20px; }
+.ribbon-row-btn svg.ik, .ribbon-split-btn-menu-item svg.ik, .ribbon-split-btn-menu-icon svg.ik { width: 16px; height: 16px; }
+/* Compact: details weg (op 16 px onleesbaar) */
+svg.ik .ik-d { display: none; }
+.ribbon-btn:not(.small):not(.medium) svg.ik .ik-d { display: inline; }
+
+/* ---- klassen ------------------------------------------------------------- */
+.fa { fill: var(--ic-ana) } .fk { fill: var(--ic-koyu) } .fl { fill: var(--ic-acik) } .fp { fill: var(--ic-kagit) } .fq { fill: var(--ic-kagit2) }
+.sk { stroke: var(--ic-koyu); stroke-width: var(--sw) }
+.sl { stroke: var(--ic-acik); stroke-width: var(--sw) }
+.sa { stroke: var(--ic-ana); stroke-width: var(--sw) }
+.sp { stroke: var(--ic-kagit); stroke-width: calc(var(--sw) * 1.2) }
+.dk { stroke: var(--ic-koyu); stroke-width: calc(var(--sw) * 2.5) }
+.da { stroke: var(--ic-ana); stroke-width: calc(var(--sw) * 1.1) }
+.hk { stroke: var(--ic-koyu); stroke-width: calc(var(--sw) * 3.8) }
+.ha { stroke: var(--ic-ana); stroke-width: calc(var(--sw) * 1.8) }
+.oa { fill: var(--ok-ana); stroke: var(--ok-koyu); stroke-width: var(--sw) } .ol { stroke: var(--ok-acik); stroke-width: var(--sw) }
+.ea { fill: var(--er-ana); stroke: var(--er-koyu); stroke-width: var(--sw) } .el { stroke: var(--er-acik); stroke-width: var(--sw) }
+.yl { fill: var(--ye-ana); stroke: var(--ic-koyu); stroke-width: var(--sw) }
+.xa { fill: var(--ac-ana); stroke: var(--ac-koyu); stroke-width: var(--sw) } .xf { fill: var(--ac-ana) }
+.xs { stroke: var(--ac-ana); stroke-width: var(--sw) }
+.xdk { stroke: var(--ic-koyu); stroke-width: calc(var(--sw) * 2.5) } .xda { stroke: var(--ac-ana); stroke-width: calc(var(--sw) * 1.1) }
+.xg { stroke: color-mix(in srgb, var(--ac-ana) 82%, var(--ik-zwart)); stroke-width: calc(var(--sw) * 1.5) }
+.sb { stroke: var(--ik-wit); stroke-width: calc(var(--sw) * 1.7) }
+
+/* Uitgeschakeld: grijs en vervaagd, nooit kleur. */
+.ribbon-btn:disabled .ribbon-btn-icon,
+.ribbon-row-btn:disabled svg,
+.ribbon-split-btn-menu-item:disabled svg {
+  filter: grayscale(1);
+}

@@ -21,7 +21,7 @@ export default function HelpTab() {
   return (
     <div class="ribbon-content active" id="tab-help">
       <AdaptiveGroups>
-        <RibbonGroup label={t('help.settings')}>
+        <RibbonGroup label={t('help.settings')} fam="help">
           <RibbonButton
             id="ribbon-extensions"
             title={t('help.extensionsTitle')}
@@ -38,7 +38,7 @@ export default function HelpTab() {
           />
         </RibbonGroup>
 
-        <RibbonGroup label={t('help.help')}>
+        <RibbonGroup label={t('help.help')} fam="help">
           <RibbonButton
             id="ribbon-shortcuts"
             title={t('help.keyboardShortcutsTitle')}

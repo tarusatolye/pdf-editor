@@ -1053,3 +1053,7 @@ js/pdf/optimize-ayarlar.test.mjs
 js/pdf/optimize-resim-rust.test.mjs
 js/bim/mahal-kurallari.test.mjs
 js/tools/arayuz-duzeltmeleri.test.mjs
+js/annotations/stamp-turks.test.mjs
+js/pdf/stamp-turks-rondgang.test.mjs
+js/solid/components/about-whats-new-tabs.test.mjs
+js/solid/components/ribbon/ribbon-ikon-kleur.test.mjs

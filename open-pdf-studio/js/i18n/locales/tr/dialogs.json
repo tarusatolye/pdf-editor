@@ -516,7 +516,9 @@
     "characters": "karakter"
   },
   "stampPalette": {
-    "hint": "Bir damga seçin, ardından yerleştirmek için sayfaya tıklayın."
+    "hint": "Bir damga seçin, ardından yerleştirmek için sayfaya tıklayın.",
+    "set_tr": "Türkçe",
+    "set_en": "English"
   },
   "stampPicker": {
     "title": "Damga Seç",
